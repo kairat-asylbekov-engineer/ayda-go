@@ -1,0 +1,33 @@
+{
+  "headerTag": "Prototypes · Genesis Hub",
+  "badge": "Interactive prototypes",
+  "titleLine1": "How the platform",
+  "titleHighlight": "Ayda Go will work",
+  "subtitle": "Clickable prototypes on mock data. Courier mobile app — mobile-first, admin panel and partner cabinet — desktop.",
+  "footer": "Genesis Hub · 2026",
+  "statusReady": "Ready",
+  "statusQueued": "Queued",
+  "open": "Open",
+  "prototypes": {
+    "courier": {
+      "title": "Courier mobile app",
+      "description": "Scooter management, battery-swap station map, QR scanning, anti-fraud battery exchange.",
+      "tags": ["Flutter → web demo", "Mobile 390×844"]
+    },
+    "delivery": {
+      "title": "\"Work\" mode — delivery",
+      "description": "Accepting orders, route navigation with map, item photo and recipient PIN.",
+      "tags": ["Flutter → web demo", "Mobile 390×844"]
+    },
+    "admin": {
+      "title": "Ayda Go web admin panel",
+      "description": "Dashboard, couriers, scooters with GPS tracking, battery-swap station monitoring.",
+      "tags": ["Desktop"]
+    },
+    "partner": {
+      "title": "Partner cabinet",
+      "description": "Creating delivery orders, monitoring active orders with map and timeline, balance top-ups.",
+      "tags": ["Desktop", "On behalf of partner Zoomart"]
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import {
   MapPin, ArrowLeft, Zap, Battery, AlertCircle, Check, X,
   Activity, Clock, ExternalLink, RotateCw, Terminal, Lock, Unlock
@@ -7,6 +8,7 @@ import {
 import { stations, getStationCells } from '../../mocks/data';
 
 export default function StationsPage() {
+  const { t } = useTranslation('admin');
   const [selected, setSelected] = useState(null);
 
   if (selected) {
@@ -19,21 +21,21 @@ export default function StationsPage() {
       <div className="col-span-2 rounded-3xl bg-white border border-surface-border overflow-hidden">
         <div className="p-5 flex items-center justify-between border-b border-surface-border">
           <div>
-            <div className="text-xs text-ink-medium mb-0.5">Все станции Бишкека</div>
-            <div className="text-lg font-bold text-ink">Сеть замены аккумуляторов</div>
+            <div className="text-xs text-ink-medium mb-0.5">{t('stationsPage.subtitle')}</div>
+            <div className="text-lg font-bold text-ink">{t('stationsPage.title')}</div>
           </div>
           <div className="flex items-center gap-3 text-xs">
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-state-success" />
-              <span className="text-ink-medium">Работает</span>
+              <span className="text-ink-medium">{t('stationsPage.status.ok')}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-state-warning" />
-              <span className="text-ink-medium">Внимание</span>
+              <span className="text-ink-medium">{t('stationsPage.status.warn')}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-state-error" />
-              <span className="text-ink-medium">Пусто</span>
+              <span className="text-ink-medium">{t('stationsPage.status.empty')}</span>
             </div>
           </div>
         </div>
@@ -99,7 +101,7 @@ export default function StationsPage() {
       {/* Right: stations list */}
       <div className="space-y-3">
         <div className="text-xs font-semibold text-ink-medium uppercase tracking-wider px-1">
-          Список станций
+          {t('stationsPage.listTitle')}
         </div>
         {stations.map((st, i) => (
           <StationListItem key={st.id} station={st} onClick={() => setSelected(st)} index={i} />
@@ -154,6 +156,7 @@ function StationListItem({ station, onClick, index }) {
 
 // ─── Detail view ───
 function StationDetail({ station, onBack }) {
+  const { t } = useTranslation('admin');
   const [cells] = useState(() => getStationCells(station).sort((a, b) => a.number - b.number));
   const [openingCell, setOpeningCell] = useState(null);
 
@@ -163,6 +166,11 @@ function StationDetail({ station, onBack }) {
   };
 
   const color = station.status === 'ok' ? '#27ae60' : station.status === 'warn' ? '#f2994a' : '#eb5757';
+  const statusLabel = station.status === 'ok'
+    ? t('stationsPage.status.ok')
+    : station.status === 'warn'
+      ? t('stationsPage.status.warn')
+      : t('stationsPage.status.empty');
 
   return (
     <div className="space-y-5">
@@ -183,7 +191,7 @@ function StationDetail({ station, onBack }) {
                 style={{ background: `${color}20`, color }}
               >
                 <span className="w-1.5 h-1.5 rounded-full" style={{ background: color }} />
-                {station.status === 'ok' ? 'Работает' : station.status === 'warn' ? 'Внимание' : 'Пусто'}
+                {statusLabel}
               </span>
             </div>
             <div className="text-sm text-ink-medium mt-0.5 flex items-center gap-2">
@@ -198,21 +206,21 @@ function StationDetail({ station, onBack }) {
         <div className="flex items-center gap-2">
           <button className="h-10 px-4 rounded-xl border border-surface-border text-sm font-semibold text-ink hover:bg-surface-soft transition-colors flex items-center gap-2">
             <RotateCw size={14} />
-            Перезагрузить
+            {t('stationsPage.detail.rebootButton')}
           </button>
           <button className="h-10 px-4 rounded-xl bg-ink text-white text-sm font-semibold hover:bg-ink-soft transition-colors flex items-center gap-2">
             <ExternalLink size={14} />
-            На карте
+            {t('stationsPage.detail.onMapButton')}
           </button>
         </div>
       </div>
 
       {/* Summary cards */}
       <div className="grid grid-cols-4 gap-4">
-        <SummaryCard icon={Battery} label="Всего ячеек" value={station.totalCells} />
-        <SummaryCard icon={Check} label="Заряжены" value={station.chargedCells} color="#27ae60" />
-        <SummaryCard icon={Zap} label="Заряжаются" value={station.chargingCells} color="#f2994a" />
-        <SummaryCard icon={X} label="Пустые" value={station.emptyCells} color="#999" />
+        <SummaryCard icon={Battery} label={t('stationsPage.detail.summary.totalCells')} value={station.totalCells} />
+        <SummaryCard icon={Check} label={t('stationsPage.detail.summary.charged')} value={station.chargedCells} color="#27ae60" />
+        <SummaryCard icon={Zap} label={t('stationsPage.detail.summary.charging')} value={station.chargingCells} color="#f2994a" />
+        <SummaryCard icon={X} label={t('stationsPage.detail.summary.empty')} value={station.emptyCells} color="#999" />
       </div>
 
       {/* Grid: cells + log */}
@@ -221,12 +229,12 @@ function StationDetail({ station, onBack }) {
         <div className="col-span-2 rounded-3xl bg-white border border-surface-border p-6">
           <div className="flex items-center justify-between mb-5">
             <div>
-              <div className="text-xs text-ink-medium mb-0.5">Ячейки станции</div>
-              <div className="text-lg font-bold text-ink">Живое состояние</div>
+              <div className="text-xs text-ink-medium mb-0.5">{t('stationsPage.detail.cellsSubtitle')}</div>
+              <div className="text-lg font-bold text-ink">{t('stationsPage.detail.cellsTitle')}</div>
             </div>
             <div className="flex items-center gap-1.5 text-[11px] text-ink-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-state-success animate-pulse" />
-              Обновлено сейчас
+              {t('stationsPage.detail.updatedNow')}
             </div>
           </div>
 
@@ -262,9 +270,9 @@ function StationDetail({ station, onBack }) {
                     <span className="absolute inset-0 rounded-full bg-brand/40 animate-ping" />
                     <Unlock size={32} className="text-ink relative z-10" />
                   </div>
-                  <div className="text-lg font-bold text-ink mb-1">Отправка команды</div>
+                  <div className="text-lg font-bold text-ink mb-1">{t('stationsPage.detail.sendingCommand')}</div>
                   <div className="text-sm text-ink-medium">
-                    Открытие ячейки №{openingCell}
+                    {t('stationsPage.detail.openingCellText', { number: openingCell })}
                   </div>
                   <div className="mt-4 text-[10px] font-mono text-ink-light">
                     ST-01/CELL-{openingCell}/UNLOCK
@@ -280,9 +288,9 @@ function StationDetail({ station, onBack }) {
           <div className="p-5 border-b border-surface-border">
             <div className="flex items-center gap-2">
               <Activity size={14} className="text-ink-medium" />
-              <div className="text-lg font-bold text-ink">Журнал событий</div>
+              <div className="text-lg font-bold text-ink">{t('stationsPage.detail.eventLogTitle')}</div>
             </div>
-            <div className="text-xs text-ink-medium mt-0.5">Последние действия на станции</div>
+            <div className="text-xs text-ink-medium mt-0.5">{t('stationsPage.detail.eventLogSubtitle')}</div>
           </div>
           <div className="flex-1 overflow-y-auto no-scrollbar">
             <EventLog />
@@ -295,24 +303,25 @@ function StationDetail({ station, onBack }) {
 
 // ─── Cell card ───
 function CellCard({ cell, onOpen, opening, index }) {
+  const { t } = useTranslation('admin');
   const config = {
     charged: {
       bg: 'bg-state-success/5',
       border: 'border-state-success/30',
       color: '#27ae60',
-      label: 'Заряжен',
+      label: t('stationsPage.cellState.charged'),
     },
     charging: {
       bg: 'bg-state-warning/5',
       border: 'border-state-warning/30',
       color: '#f2994a',
-      label: 'Заряжается',
+      label: t('stationsPage.cellState.charging'),
     },
     empty: {
       bg: 'bg-surface-soft',
       border: 'border-surface-border',
       color: '#999',
-      label: 'Пусто',
+      label: t('stationsPage.cellState.empty'),
     },
   }[cell.state];
 
@@ -325,7 +334,7 @@ function CellCard({ cell, onOpen, opening, index }) {
     >
       {/* Cell number */}
       <div className="flex items-center justify-between mb-2">
-        <div className="text-[10px] font-bold text-ink-medium">Ячейка</div>
+        <div className="text-[10px] font-bold text-ink-medium">{t('stationsPage.cellCard.cellLabel')}</div>
         <div
           className="w-6 h-6 rounded-md text-[10px] font-bold flex items-center justify-center"
           style={{ background: config.color, color: 'white' }}
@@ -374,7 +383,7 @@ function CellCard({ cell, onOpen, opening, index }) {
         className="mt-2 w-full h-7 rounded-lg bg-white border border-surface-border text-[10px] font-semibold text-ink hover:bg-ink hover:text-white transition-colors flex items-center justify-center gap-1"
       >
         <Unlock size={10} />
-        Открыть
+        {t('stationsPage.cellCard.openButton')}
       </button>
     </motion.div>
   );
@@ -382,18 +391,22 @@ function CellCard({ cell, onOpen, opening, index }) {
 
 // ─── Event log ───
 function EventLog() {
-  const events = [
-    { time: '15:42:18', type: 'swap',    text: 'Обмен: SC-1042 сдал BAT-8891, взял BAT-2317' },
-    { time: '15:38:04', type: 'unlock',  text: 'Курьер SC-1156 открыл ячейку №2' },
-    { time: '15:24:11', type: 'swap',    text: 'Обмен: SC-1301 сдал BAT-8104, взял BAT-2308' },
-    { time: '15:18:52', type: 'warning', text: 'Ячейка №7 не отвечает > 5 мин' },
-    { time: '15:02:33', type: 'unlock',  text: 'Оператор Айсулуу открыла ячейку №4 вручную' },
-    { time: '14:48:19', type: 'swap',    text: 'Обмен: SC-1418 сдал BAT-8804, взял BAT-2301' },
-    { time: '14:31:07', type: 'antifraud', text: 'ПОПЫТКА ПОДМЕНЫ: SC-1088. Ячейка №5 заблокирована' },
-    { time: '14:22:44', type: 'swap',    text: 'Обмен: SC-1345 сдал BAT-8712, взял BAT-2320' },
-    { time: '14:15:28', type: 'unlock',  text: 'Курьер SC-1201 открыл ячейку №1' },
-    { time: '14:02:11', type: 'system',  text: 'Станция запустилась после перезагрузки' },
+  const { t } = useTranslation('admin');
+  const rawEvents = [
+    { time: '15:42:18', type: 'swap' },
+    { time: '15:38:04', type: 'unlock' },
+    { time: '15:24:11', type: 'swap' },
+    { time: '15:18:52', type: 'warning' },
+    { time: '15:02:33', type: 'unlock' },
+    { time: '14:48:19', type: 'swap' },
+    { time: '14:31:07', type: 'antifraud' },
+    { time: '14:22:44', type: 'swap' },
+    { time: '14:15:28', type: 'unlock' },
+    { time: '14:02:11', type: 'system' },
   ];
+
+  const eventTexts = t('stationsPage.eventLog.events', { returnObjects: true });
+  const events = rawEvents.map((e, i) => ({ ...e, text: eventTexts[i] }));
 
   const iconMap = {
     swap:      { icon: Battery,     color: '#27ae60' },

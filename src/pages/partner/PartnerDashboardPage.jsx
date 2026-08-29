@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import {
   Package, Clock, TrendingUp, CheckCircle2, Wallet,
   ArrowUpRight, PlusCircle, Code, ChevronRight,
@@ -7,19 +8,20 @@ import {
 } from 'lucide-react';
 import { partner, partnerStats, partnerOrders } from '../../mocks/data';
 
-// Local status detail (partner-facing labels)
-const STATUS_MAP = {
-  accepted:    { label: 'Курьер назначен',    color: '#2d9cdb' },
-  to_pickup:   { label: 'Курьер едет к нам',  color: '#2d9cdb' },
-  at_pickup:   { label: 'Курьер на точке',    color: '#f2994a' },
-  picked_up:   { label: 'Товар в пути',       color: '#f5ca49' },
-  to_dropoff:  { label: 'Едет к получателю',  color: '#f5ca49' },
-  at_dropoff:  { label: 'У получателя',       color: '#f2994a' },
-  delivered:   { label: 'Доставлено',         color: '#27ae60' },
-  cancelled:   { label: 'Отменён',            color: '#eb5757' },
+// Local status color map (partner-facing labels come from the `data` namespace)
+const STATUS_COLOR = {
+  accepted:    '#2d9cdb',
+  to_pickup:   '#2d9cdb',
+  at_pickup:   '#f2994a',
+  picked_up:   '#f5ca49',
+  to_dropoff:  '#f5ca49',
+  at_dropoff:  '#f2994a',
+  delivered:   '#27ae60',
+  cancelled:   '#eb5757',
 };
 
 export default function PartnerDashboardPage({ onNav }) {
+  const { t } = useTranslation('partner');
   const activeOrders = partnerOrders.filter(o => !['delivered', 'cancelled'].includes(o.status));
   const recentDelivered = partnerOrders.filter(o => o.status === 'delivered').slice(0, 4);
 
@@ -33,13 +35,13 @@ export default function PartnerDashboardPage({ onNav }) {
           <div className="absolute -right-2 -bottom-8 w-32 h-32 rounded-full bg-brand/10 blur-xl" />
 
           <div className="relative">
-            <div className="text-xs text-white/60 mb-1">Добро пожаловать,</div>
+            <div className="text-xs text-white/60 mb-1">{t('dashboardPage.welcome')}</div>
             <h1 className="text-2xl font-bold mb-4">{partner.contact.split(' ')[0]}!</h1>
 
             <div className="grid grid-cols-3 gap-6 mb-6">
-              <HeroStat label="Сегодня заказов" value={partnerStats.todayOrders} />
-              <HeroStat label="За неделю" value={partnerStats.weekOrders} />
-              <HeroStat label="Успешно доставлено" value={`${partnerStats.successRate}%`} highlight />
+              <HeroStat label={t('dashboardPage.heroStats.todayOrders')} value={partnerStats.todayOrders} />
+              <HeroStat label={t('dashboardPage.heroStats.weekOrders')} value={partnerStats.weekOrders} />
+              <HeroStat label={t('dashboardPage.heroStats.successRate')} value={`${partnerStats.successRate}%`} highlight />
             </div>
 
             <div className="flex items-center gap-3">
@@ -48,13 +50,13 @@ export default function PartnerDashboardPage({ onNav }) {
                 className="h-11 px-5 rounded-xl bg-brand text-ink font-bold text-sm flex items-center gap-2 hover:bg-brand-dark transition-colors"
               >
                 <PlusCircle size={16} />
-                Создать заказ
+                {t('dashboardPage.createOrder')}
               </button>
               <button
                 onClick={() => onNav?.('orders')}
                 className="h-11 px-5 rounded-xl bg-white/10 text-white font-semibold text-sm hover:bg-white/15 transition-colors"
               >
-                Все заказы
+                {t('dashboardPage.allOrders')}
               </button>
             </div>
           </div>
@@ -64,21 +66,21 @@ export default function PartnerDashboardPage({ onNav }) {
         <div className="space-y-4">
           <StatCard
             icon={Clock}
-            title="Среднее время доставки"
+            title={t('dashboardPage.avgDeliveryTime.title')}
             value={partnerStats.avgDeliveryTime}
-            unit="мин"
+            unit={t('dashboardPage.avgDeliveryTime.unit')}
             trend="-5%"
             trendUp
-            caption="быстрее, чем в июле"
+            caption={t('dashboardPage.avgDeliveryTime.caption')}
           />
           <StatCard
             icon={Wallet}
-            title="Сэкономлено за месяц"
+            title={t('dashboardPage.monthlySavings.title')}
             value={partnerStats.monthlySavings}
-            unit="сом"
+            unit={t('dashboardPage.monthlySavings.unit')}
             trend="+18%"
             trendUp
-            caption="против своего курьера"
+            caption={t('dashboardPage.monthlySavings.caption')}
             highlight
           />
         </div>
@@ -88,9 +90,9 @@ export default function PartnerDashboardPage({ onNav }) {
       <div>
         <div className="flex items-center justify-between mb-3">
           <div>
-            <div className="text-xs text-ink-medium mb-0.5">В работе прямо сейчас</div>
+            <div className="text-xs text-ink-medium mb-0.5">{t('dashboardPage.activeOrdersSection.eyebrow')}</div>
             <div className="text-lg font-bold text-ink">
-              Активные заказы <span className="text-ink-medium font-normal">· {activeOrders.length}</span>
+              {t('dashboardPage.activeOrdersSection.title')} <span className="text-ink-medium font-normal">· {activeOrders.length}</span>
             </div>
           </div>
         </div>
@@ -108,14 +110,14 @@ export default function PartnerDashboardPage({ onNav }) {
         <div className="col-span-2 rounded-3xl bg-white border border-surface-border p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <div className="text-xs text-ink-medium mb-0.5">Успешные доставки</div>
-              <div className="text-lg font-bold text-ink">Последние завершённые</div>
+              <div className="text-xs text-ink-medium mb-0.5">{t('dashboardPage.recentDeliveredSection.eyebrow')}</div>
+              <div className="text-lg font-bold text-ink">{t('dashboardPage.recentDeliveredSection.title')}</div>
             </div>
             <button
               onClick={() => onNav?.('orders')}
               className="text-xs font-semibold text-brand-dark flex items-center gap-1"
             >
-              Все
+              {t('dashboardPage.recentDeliveredSection.viewAll')}
               <ArrowUpRight size={12} />
             </button>
           </div>
@@ -124,11 +126,11 @@ export default function PartnerDashboardPage({ onNav }) {
             <table className="w-full text-sm">
               <thead className="bg-surface-soft">
                 <tr>
-                  <Th>ID</Th>
-                  <Th>Получатель</Th>
-                  <Th>Курьер</Th>
-                  <Th align="right">Стоимость</Th>
-                  <Th align="right">Время</Th>
+                  <Th>{t('dashboardPage.table.id')}</Th>
+                  <Th>{t('dashboardPage.table.recipient')}</Th>
+                  <Th>{t('dashboardPage.table.courier')}</Th>
+                  <Th align="right">{t('dashboardPage.table.cost')}</Th>
+                  <Th align="right">{t('dashboardPage.table.time')}</Th>
                 </tr>
               </thead>
               <tbody>
@@ -149,7 +151,7 @@ export default function PartnerDashboardPage({ onNav }) {
                       <div className="text-xs text-ink">{o.courier.name}</div>
                       <div className="text-[10px] text-ink-medium">★ {o.courier.rating}</div>
                     </Td>
-                    <Td align="right"><span className="font-semibold text-ink tabular-nums">{o.cost} с</span></Td>
+                    <Td align="right"><span className="font-semibold text-ink tabular-nums">{o.cost} {t('data:units.som')}</span></Td>
                     <Td align="right"><span className="text-xs text-ink-medium">{o.deliveredAt}</span></Td>
                   </tr>
                 ))}
@@ -162,10 +164,10 @@ export default function PartnerDashboardPage({ onNav }) {
         <div className="rounded-3xl bg-ink text-white p-5 relative overflow-hidden">
           <div className="flex items-center gap-2 mb-3">
             <Code size={16} className="text-brand" />
-            <div className="text-sm font-bold text-white">API интеграция</div>
+            <div className="text-sm font-bold text-white">{t('dashboardPage.apiCard.title')}</div>
           </div>
           <div className="text-xs text-white/60 mb-4">
-            Автоматизируйте создание заказов из вашей CRM или сайта.
+            {t('dashboardPage.apiCard.description')}
           </div>
 
           {/* Code block */}
@@ -182,7 +184,7 @@ export default function PartnerDashboardPage({ onNav }) {
             onClick={() => onNav?.('api')}
             className="w-full h-10 rounded-xl bg-brand text-ink text-xs font-bold hover:bg-brand-dark transition-colors flex items-center justify-center gap-2"
           >
-            Открыть документацию
+            {t('dashboardPage.apiCard.cta')}
             <ArrowUpRight size={12} />
           </button>
         </div>
@@ -245,7 +247,9 @@ function StatCard({ icon: Icon, title, value, unit, trend, trendUp, caption, hig
 
 // ─── Active order card ───
 function ActiveOrderCard({ order, onClick, index }) {
-  const status = STATUS_MAP[order.status];
+  const { t } = useTranslation('partner');
+  const color = STATUS_COLOR[order.status];
+  const etaText = order.etaMinutes != null ? t('data:relativeTime.min', { value: order.etaMinutes }) : '—';
   return (
     <motion.button
       onClick={onClick}
@@ -259,10 +263,10 @@ function ActiveOrderCard({ order, onClick, index }) {
         <div className="flex items-center gap-1.5">
           <span
             className="w-2 h-2 rounded-full animate-pulse"
-            style={{ background: status.color }}
+            style={{ background: color }}
           />
-          <span className="text-[11px] font-semibold" style={{ color: status.color }}>
-            {status.label}
+          <span className="text-[11px] font-semibold" style={{ color }}>
+            {t(`data:orderStatuses.${order.status}.short`)}
           </span>
         </div>
         <span className="text-[10px] font-mono text-ink-light">{order.id}</span>
@@ -274,9 +278,9 @@ function ActiveOrderCard({ order, onClick, index }) {
       </div>
 
       <div className="pt-3 border-t border-surface-border grid grid-cols-3 gap-2">
-        <MiniStat label="Курьер" value={order.courier?.name.split(' ')[0] || '—'} />
-        <MiniStat label="ETA" value={order.eta} />
-        <MiniStat label="Сумма" value={`${order.cost} с`} bold />
+        <MiniStat label={t('dashboardPage.miniStat.courier')} value={order.courier?.name.split(' ')[0] || '—'} />
+        <MiniStat label={t('dashboardPage.miniStat.eta')} value={etaText} />
+        <MiniStat label={t('dashboardPage.miniStat.amount')} value={`${order.cost} ${t('data:units.som')}`} bold />
       </div>
     </motion.button>
   );

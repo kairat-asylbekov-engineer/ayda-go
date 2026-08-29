@@ -1,4 +1,10 @@
 // Mock data for prototypes
+//
+// Text that is shown to the user (status labels, captions, relative time, etc.)
+// is stored here as a stable KEY, not literal text — the actual RU/EN strings
+// live in src/i18n/locales/{ru,en}/data.json and are looked up with t('data:...').
+// Proper nouns (people, companies, addresses, model names) are kept as-is since
+// they aren't translated between locales.
 
 export const courier = {
   id: 'CR-0247',
@@ -111,21 +117,21 @@ export const getStationById = (id) => stations.find(s => s.id === id);
 export const incomingOrder = {
   id: 'ORD-24891',
   partner: { name: 'Zoomart', logo: null },
-  cargo: { type: 'Продукты', weight: '2.4 кг', size: 'Средний пакет' },
-  tariff: 'Стандарт',
+  cargo: { typeKey: 'groceries', weightKg: 2.4, sizeKey: 'mediumPackage' },
+  tariffId: 'standard',
   distance: 3.2,        // km
   estimatedMinutes: 18,
   payout: 180,          // сом курьеру
   requiresPin: true,
   pointA: {
-    label: 'Забрать',
+    labelKey: 'pickup',
     address: 'ул. Киевская 95, магазин Zoomart',
     contact: 'Айгуль (кассир)',
     phone: '+996 555 123 456',
     mapPos: { x: 25, y: 30 },
   },
   pointB: {
-    label: 'Доставить',
+    labelKey: 'dropoff',
     address: 'ул. Байтик Баатыра 44, кв. 12',
     contact: 'Марат Осмонов',
     phone: '+996 700 987 654',
@@ -149,78 +155,79 @@ export const recentOrders = [
   { id: 'ORD-24851', from: 'Frunze Market', to: 'пр. Чуй 88', payout: 180, time: '11:02', status: 'done' },
 ];
 
-// Order status timeline
+// Order status timeline — labels are looked up via t(`data:orderStatuses.${key}.label`) / `.short`
 export const ORDER_STATUSES = [
-  { key: 'accepted',        label: 'Принят',              short: 'Принят' },
-  { key: 'to_pickup',       label: 'Еду к точке А',       short: 'К точке А' },
-  { key: 'at_pickup',       label: 'Прибыл в точку А',    short: 'На месте' },
-  { key: 'picked_up',       label: 'Товар забран',        short: 'Забрал' },
-  { key: 'to_dropoff',      label: 'Еду к получателю',    short: 'К точке Б' },
-  { key: 'at_dropoff',      label: 'Прибыл в точку Б',    short: 'На месте' },
-  { key: 'delivered',       label: 'Доставлено',          short: 'Готово' },
+  { key: 'accepted' },
+  { key: 'to_pickup' },
+  { key: 'at_pickup' },
+  { key: 'picked_up' },
+  { key: 'to_dropoff' },
+  { key: 'at_dropoff' },
+  { key: 'delivered' },
 ];
 
 // ─────────────────────────────────────────
 // ADMIN PANEL (Flow 7, 9, 10)
 // ─────────────────────────────────────────
 
-// KPI for dashboard
+// KPI for dashboard — caption looked up via t(`data:kpi.${key}.caption`)
 export const kpi = {
-  activeCouriers:   { value: 189, delta: '+12', trend: 'up',   caption: 'из 250 в парке' },
-  scootersInUse:    { value: 174, delta: '+8',  trend: 'up',   caption: 'из 189 активных' },
-  revenueWeek:      { value: 567000, unit: 'сом', delta: '+9.2%', trend: 'up', caption: 'аренда + доставка' },
-  activeDeliveries: { value: 42,  delta: '+5',  trend: 'up',   caption: 'сейчас в пути' },
-  batterySwaps:     { value: 328, delta: '-4',  trend: 'down', caption: 'сегодня, средн. 42/ч' },
-  overdue:          { value: 7,   delta: '-2',  trend: 'up',   caption: 'аренд просрочено' },
+  activeCouriers:   { value: 189, delta: '+12', trend: 'up' },
+  scootersInUse:    { value: 174, delta: '+8',  trend: 'up' },
+  revenueWeek:      { value: 567000, unitKey: 'som', delta: '+9.2%', trend: 'up' },
+  activeDeliveries: { value: 42,  delta: '+5',  trend: 'up' },
+  batterySwaps:     { value: 328, delta: '-4',  trend: 'down' },
+  overdue:          { value: 7,   delta: '-2',  trend: 'up' },
 };
 
-// Weekly revenue chart data (values in thousand сом)
+// Weekly revenue chart data (values in thousand сом) — day looked up via t(`data:days.${day}`)
 export const revenueChart = [
-  { day: 'Пн', rental: 62, delivery: 18 },
-  { day: 'Вт', rental: 71, delivery: 24 },
-  { day: 'Ср', rental: 68, delivery: 28 },
-  { day: 'Чт', rental: 75, delivery: 32 },
-  { day: 'Пт', rental: 88, delivery: 41 },
-  { day: 'Сб', rental: 95, delivery: 52 },
-  { day: 'Вс', rental: 78, delivery: 44 },
+  { day: 'mon', rental: 62, delivery: 18 },
+  { day: 'tue', rental: 71, delivery: 24 },
+  { day: 'wed', rental: 68, delivery: 28 },
+  { day: 'thu', rental: 75, delivery: 32 },
+  { day: 'fri', rental: 88, delivery: 41 },
+  { day: 'sat', rental: 95, delivery: 52 },
+  { day: 'sun', rental: 78, delivery: 44 },
 ];
 
-// System alerts
+// System alerts — title/text/time looked up via t(`data:alerts.${id}.title|text|time`)
 export const alerts = [
-  { id: 1, severity: 'error',   type: 'antifraud', title: 'Антифрод на ST-02', text: 'Курьер SC-1088 попытался вставить чужой аккумулятор', time: '2 мин назад' },
-  { id: 2, severity: 'warning', type: 'station',   title: 'Станция ST-04 пуста', text: 'Все ячейки разряжаются, заряженных нет', time: '18 мин назад' },
-  { id: 3, severity: 'warning', type: 'rental',    title: 'Просрочка оплаты',   text: 'Курьер Мирлан С. — 2 дня без оплаты', time: '1 ч назад' },
-  { id: 4, severity: 'info',    type: 'station',   title: 'ST-03 работает нестабильно', text: 'Ячейка №7 не отвечает на команды', time: '3 ч назад' },
+  { id: 1, severity: 'error',   type: 'antifraud' },
+  { id: 2, severity: 'warning', type: 'station' },
+  { id: 3, severity: 'warning', type: 'rental' },
+  { id: 4, severity: 'info',    type: 'station' },
 ];
 
-// Recent deliveries feed
+// Recent deliveries feed — time looked up via t(`data:recentDeliveries.${id}.time`)
 export const recentDeliveries = [
-  { id: 'ORD-24891', partner: 'Zoomart',       courier: 'Азамат К.',   status: 'to_dropoff',  payout: 180, time: 'сейчас' },
-  { id: 'ORD-24890', partner: 'Pharma+',       courier: 'Нурболот Т.', status: 'picked_up',   payout: 220, time: '4 мин назад' },
-  { id: 'ORD-24889', partner: 'Frunze Market', courier: 'Максат М.',   status: 'delivered',   payout: 160, time: '12 мин назад' },
-  { id: 'ORD-24888', partner: 'Sulpak',        courier: 'Азизбек Дж.', status: 'delivered',   payout: 340, time: '18 мин назад' },
-  { id: 'ORD-24887', partner: 'Zoomart',       courier: 'Тилек И.',    status: 'delivered',   payout: 180, time: '25 мин назад' },
+  { id: 'ORD-24891', partner: 'Zoomart',       courier: 'Азамат К.',   status: 'to_dropoff',  payout: 180 },
+  { id: 'ORD-24890', partner: 'Pharma+',       courier: 'Нурболот Т.', status: 'picked_up',   payout: 220 },
+  { id: 'ORD-24889', partner: 'Frunze Market', courier: 'Максат М.',   status: 'delivered',   payout: 160 },
+  { id: 'ORD-24888', partner: 'Sulpak',        courier: 'Азизбек Дж.', status: 'delivered',   payout: 340 },
+  { id: 'ORD-24887', partner: 'Zoomart',       courier: 'Тилек И.',    status: 'delivered',   payout: 180 },
 ];
 
 // Extended scooter list for admin
 export const scooters = [
-  { id: 'SC-1042', model: 'Yadea G5 Pro', status: 'active',    courier: 'Азамат Кулов',      battery: 74, rental: 'paid',     daysLeft: 4, lastSeen: '1 мин',  location: { lat: 42.8746, lng: 74.5698 }, mapPos: { x: 48, y: 52 } },
-  { id: 'SC-1088', model: 'Yadea G5 Pro', status: 'blocked',   courier: 'Мирлан Сатыбалды',  battery: 12, rental: 'overdue',  daysLeft: -2, lastSeen: '2 ч',    location: null, mapPos: { x: 30, y: 40 } },
-  { id: 'SC-1156', model: 'NIU MQi+',     status: 'active',    courier: 'Нурболот Токтогул', battery: 68, rental: 'paid',     daysLeft: 6, lastSeen: '2 мин',  location: null, mapPos: { x: 65, y: 35 } },
-  { id: 'SC-1201', model: 'Yadea G5 Pro', status: 'active',    courier: 'Максат Мамбетов',   battery: 45, rental: 'expiring', daysLeft: 1, lastSeen: '30 сек', location: null, mapPos: { x: 55, y: 68 } },
-  { id: 'SC-1233', model: 'NIU MQi+',     status: 'maintenance', courier: null,              battery: 0,  rental: null,       daysLeft: 0,  lastSeen: '1 д',    location: null, mapPos: { x: 20, y: 20 } },
-  { id: 'SC-1278', model: 'Yadea G5 Pro', status: 'active',    courier: 'Азизбек Джолдошев', battery: 88, rental: 'paid',     daysLeft: 5, lastSeen: '1 мин',  location: null, mapPos: { x: 72, y: 60 } },
-  { id: 'SC-1301', model: 'Yadea G5 Pro', status: 'active',    courier: 'Тилек Исаков',      battery: 55, rental: 'paid',     daysLeft: 3, lastSeen: '4 мин',  location: null, mapPos: { x: 40, y: 30 } },
-  { id: 'SC-1345', model: 'NIU MQi+',     status: 'active',    courier: 'Данияр Абдыкадыр',  battery: 91, rental: 'paid',     daysLeft: 7, lastSeen: '1 мин',  location: null, mapPos: { x: 60, y: 45 } },
-  { id: 'SC-1402', model: 'Yadea G5 Pro', status: 'free',      courier: null,                battery: 100, rental: null,      daysLeft: 0, lastSeen: '5 ч',    location: null, mapPos: { x: 50, y: 78 } },
-  { id: 'SC-1418', model: 'Yadea G5 Pro', status: 'active',    courier: 'Уланбек Тынычбек',  battery: 32, rental: 'paid',     daysLeft: 2, lastSeen: '2 мин',  location: null, mapPos: { x: 35, y: 55 } },
+  { id: 'SC-1042', model: 'Yadea G5 Pro', status: 'active',    courier: 'Азамат Кулов',      battery: 74, rental: 'paid',     daysLeft: 4, lastSeen: { value: 1, unit: 'min' },  location: { lat: 42.8746, lng: 74.5698 }, mapPos: { x: 48, y: 52 } },
+  { id: 'SC-1088', model: 'Yadea G5 Pro', status: 'blocked',   courier: 'Мирлан Сатыбалды',  battery: 12, rental: 'overdue',  daysLeft: -2, lastSeen: { value: 2, unit: 'hour' },  location: null, mapPos: { x: 30, y: 40 } },
+  { id: 'SC-1156', model: 'NIU MQi+',     status: 'active',    courier: 'Нурболот Токтогул', battery: 68, rental: 'paid',     daysLeft: 6, lastSeen: { value: 2, unit: 'min' },  location: null, mapPos: { x: 65, y: 35 } },
+  { id: 'SC-1201', model: 'Yadea G5 Pro', status: 'active',    courier: 'Максат Мамбетов',   battery: 45, rental: 'expiring', daysLeft: 1, lastSeen: { value: 30, unit: 'sec' }, location: null, mapPos: { x: 55, y: 68 } },
+  { id: 'SC-1233', model: 'NIU MQi+',     status: 'maintenance', courier: null,              battery: 0,  rental: null,       daysLeft: 0,  lastSeen: { value: 1, unit: 'day' },  location: null, mapPos: { x: 20, y: 20 } },
+  { id: 'SC-1278', model: 'Yadea G5 Pro', status: 'active',    courier: 'Азизбек Джолдошев', battery: 88, rental: 'paid',     daysLeft: 5, lastSeen: { value: 1, unit: 'min' },  location: null, mapPos: { x: 72, y: 60 } },
+  { id: 'SC-1301', model: 'Yadea G5 Pro', status: 'active',    courier: 'Тилек Исаков',      battery: 55, rental: 'paid',     daysLeft: 3, lastSeen: { value: 4, unit: 'min' },  location: null, mapPos: { x: 40, y: 30 } },
+  { id: 'SC-1345', model: 'NIU MQi+',     status: 'active',    courier: 'Данияр Абдыкадыр',  battery: 91, rental: 'paid',     daysLeft: 7, lastSeen: { value: 1, unit: 'min' },  location: null, mapPos: { x: 60, y: 45 } },
+  { id: 'SC-1402', model: 'Yadea G5 Pro', status: 'free',      courier: null,                battery: 100, rental: null,      daysLeft: 0, lastSeen: { value: 5, unit: 'hour' },  location: null, mapPos: { x: 50, y: 78 } },
+  { id: 'SC-1418', model: 'Yadea G5 Pro', status: 'active',    courier: 'Уланбек Тынычбек',  battery: 32, rental: 'paid',     daysLeft: 2, lastSeen: { value: 2, unit: 'min' },  location: null, mapPos: { x: 35, y: 55 } },
 ];
 
+// label looked up via t(`data:scooterStatus.${key}.label`)
 export const scooterStatusMap = {
-  active:      { label: 'В аренде',    color: '#27ae60', bg: 'rgba(39, 174, 96, 0.1)' },
-  free:        { label: 'Свободен',    color: '#2d9cdb', bg: 'rgba(45, 156, 219, 0.1)' },
-  maintenance: { label: 'На ТО',       color: '#f2994a', bg: 'rgba(242, 153, 74, 0.1)' },
-  blocked:     { label: 'Заблокирован', color: '#eb5757', bg: 'rgba(235, 87, 87, 0.1)' },
+  active:      { color: '#27ae60', bg: 'rgba(39, 174, 96, 0.1)' },
+  free:        { color: '#2d9cdb', bg: 'rgba(45, 156, 219, 0.1)' },
+  maintenance: { color: '#f2994a', bg: 'rgba(242, 153, 74, 0.1)' },
+  blocked:     { color: '#eb5757', bg: 'rgba(235, 87, 87, 0.1)' },
 };
 
 // Route history for a scooter (last 24h) — normalized 0-100
@@ -251,7 +258,7 @@ export const partner = {
   name: 'Zoomart',
   legalName: 'ОсОО «Зоомарт»',
   contact: 'Айсулуу Кубанычбекова',
-  contactRole: 'Менеджер логистики',
+  contactRoleKey: 'logisticsManager',
   email: 'logistics@zoomart.kg',
   phone: '+996 555 100 200',
   balance: 47500, // сом
@@ -270,92 +277,92 @@ export const partnerStats = {
   monthlySavings: 32600, // сом
 };
 
-// Tariffs (from partner point of view)
+// Tariffs (from partner point of view) — label/time/description looked up via t(`data:tariffs.${id}.*`)
 export const tariffs = [
-  { id: 'express',  label: 'Экспресс', time: 'до 60 мин',      basePrice: 220, description: 'Приоритетное назначение курьера' },
-  { id: 'standard', label: 'Стандарт', time: 'до 3 часов',     basePrice: 150, description: 'Оптимальное соотношение цены и скорости' },
-  { id: 'planned',  label: 'Плановый', time: 'в течение дня',  basePrice: 100, description: 'Утренние или вечерние слоты' },
+  { id: 'express',  basePrice: 220 },
+  { id: 'standard', basePrice: 150 },
+  { id: 'planned',  basePrice: 100 },
 ];
 
-// Partner's orders (extended list)
+// Partner's orders (extended list) — tariffId reuses `tariffs` translations
 export const partnerOrders = [
   {
-    id: 'ORD-24891', createdAt: '15:24', status: 'to_dropoff', tariff: 'Стандарт',
+    id: 'ORD-24891', createdAt: '15:24', status: 'to_dropoff', tariffId: 'standard',
     recipient: { name: 'Марат Осмонов',   phone: '+996 700 987 654', address: 'ул. Байтик Баатыра 44, кв. 12' },
     pickup: { address: 'ул. Киевская 95, магазин Zoomart', contact: 'Айгуль (кассир)' },
     courier: { name: 'Азамат Кулов', phone: '+996 700 123 456', rating: 4.8, avatar: null },
-    cost: 180, distance: 3.2, eta: '12 мин', hasPin: true,
+    cost: 180, distance: 3.2, etaMinutes: 12, hasPin: true,
     trackingUrl: 'ayda.go/t/24891-abc',
   },
   {
-    id: 'ORD-24890', createdAt: '15:12', status: 'picked_up', tariff: 'Экспресс',
+    id: 'ORD-24890', createdAt: '15:12', status: 'picked_up', tariffId: 'express',
     recipient: { name: 'Айнура Асанова', phone: '+996 555 234 567', address: 'мкр. Джал 15, дом 8' },
     pickup: { address: 'ул. Киевская 95, магазин Zoomart', contact: 'Айгуль (кассир)' },
     courier: { name: 'Нурболот Токтогул', phone: '+996 700 234 567', rating: 4.9, avatar: null },
-    cost: 250, distance: 5.1, eta: '18 мин', hasPin: false,
+    cost: 250, distance: 5.1, etaMinutes: 18, hasPin: false,
     trackingUrl: 'ayda.go/t/24890-xyz',
   },
   {
-    id: 'ORD-24888', createdAt: '14:48', status: 'delivered', tariff: 'Стандарт',
+    id: 'ORD-24888', createdAt: '14:48', status: 'delivered', tariffId: 'standard',
     recipient: { name: 'Бакыт Абдиев',   phone: '+996 555 345 678', address: 'ул. Токтогула 88' },
     pickup: { address: 'ул. Киевская 95, магазин Zoomart', contact: 'Айгуль (кассир)' },
     courier: { name: 'Максат Мамбетов', phone: '+996 700 345 678', rating: 4.7, avatar: null },
-    cost: 160, distance: 2.8, eta: '—', hasPin: false, deliveredAt: '15:04',
+    cost: 160, distance: 2.8, etaMinutes: null, hasPin: false, deliveredAt: '15:04',
     trackingUrl: 'ayda.go/t/24888-def',
   },
   {
-    id: 'ORD-24886', createdAt: '14:32', status: 'delivered', tariff: 'Экспресс',
+    id: 'ORD-24886', createdAt: '14:32', status: 'delivered', tariffId: 'express',
     recipient: { name: 'Гульмира Т.',    phone: '+996 555 456 789', address: 'пр. Чуй 168, оф. 402' },
     pickup: { address: 'ул. Киевская 95, магазин Zoomart', contact: 'Мадина' },
     courier: { name: 'Азизбек Дж.', phone: '+996 700 456 789', rating: 4.6, avatar: null },
-    cost: 340, distance: 6.7, eta: '—', hasPin: true, deliveredAt: '14:58',
+    cost: 340, distance: 6.7, etaMinutes: null, hasPin: true, deliveredAt: '14:58',
     trackingUrl: 'ayda.go/t/24886-ghi',
   },
   {
-    id: 'ORD-24884', createdAt: '13:15', status: 'delivered', tariff: 'Стандарт',
+    id: 'ORD-24884', createdAt: '13:15', status: 'delivered', tariffId: 'standard',
     recipient: { name: 'Эрлан Мамытов',  phone: '+996 555 567 890', address: 'ул. Молодая Гвардия 44' },
     pickup: { address: 'ул. Киевская 95, магазин Zoomart', contact: 'Айгуль (кассир)' },
     courier: { name: 'Тилек Исаков', phone: '+996 700 567 890', rating: 4.8, avatar: null },
-    cost: 220, distance: 4.2, eta: '—', hasPin: false, deliveredAt: '13:52',
+    cost: 220, distance: 4.2, etaMinutes: null, hasPin: false, deliveredAt: '13:52',
     trackingUrl: 'ayda.go/t/24884-jkl',
   },
   {
-    id: 'ORD-24880', createdAt: '12:04', status: 'delivered', tariff: 'Плановый',
+    id: 'ORD-24880', createdAt: '12:04', status: 'delivered', tariffId: 'planned',
     recipient: { name: 'Асель Дуйшенова', phone: '+996 555 678 901', address: 'мкр. Асанбай 20, кв. 3' },
     pickup: { address: 'ул. Киевская 95, магазин Zoomart', contact: 'Мадина' },
     courier: { name: 'Данияр Абдыкадыр', phone: '+996 700 678 901', rating: 4.9, avatar: null },
-    cost: 130, distance: 3.9, eta: '—', hasPin: false, deliveredAt: '13:22',
+    cost: 130, distance: 3.9, etaMinutes: null, hasPin: false, deliveredAt: '13:22',
     trackingUrl: 'ayda.go/t/24880-mno',
   },
   {
-    id: 'ORD-24875', createdAt: '11:30', status: 'cancelled', tariff: 'Стандарт',
+    id: 'ORD-24875', createdAt: '11:30', status: 'cancelled', tariffId: 'standard',
     recipient: { name: 'Мирлан С.',      phone: '+996 555 789 012', address: 'ул. Байтик Баатыра 12' },
     pickup: { address: 'ул. Киевская 95, магазин Zoomart', contact: 'Айгуль (кассир)' },
     courier: null,
-    cost: 0, distance: 3.1, eta: '—', hasPin: false, cancelledReason: 'Отменён отправителем',
+    cost: 0, distance: 3.1, etaMinutes: null, hasPin: false, cancelledReasonKey: 'cancelledBySender',
     trackingUrl: 'ayda.go/t/24875-pqr',
   },
 ];
 
-// Balance history (for balance top-ups panel)
+// Balance history (for balance top-ups panel) — month looked up via t(`data:months.${month}`)
 export const balanceHistory = [
-  { type: 'topup',   amount: 25000, date: '25 авг 14:20', method: 'Finik', balanceAfter: 47500 },
-  { type: 'spend',   amount: -180,  date: '25 авг 15:24', orderId: 'ORD-24891', balanceAfter: 22500 },
-  { type: 'spend',   amount: -250,  date: '25 авг 15:12', orderId: 'ORD-24890', balanceAfter: 22680 },
-  { type: 'spend',   amount: -160,  date: '25 авг 14:48', orderId: 'ORD-24888', balanceAfter: 22930 },
-  { type: 'topup',   amount: 50000, date: '24 авг 10:15', method: 'Finik', balanceAfter: 23090 },
+  { type: 'topup',   amount: 25000, day: 25, month: 'aug', time: '14:20', method: 'Finik', balanceAfter: 47500 },
+  { type: 'spend',   amount: -180,  day: 25, month: 'aug', time: '15:24', orderId: 'ORD-24891', balanceAfter: 22500 },
+  { type: 'spend',   amount: -250,  day: 25, month: 'aug', time: '15:12', orderId: 'ORD-24890', balanceAfter: 22680 },
+  { type: 'spend',   amount: -160,  day: 25, month: 'aug', time: '14:48', orderId: 'ORD-24888', balanceAfter: 22930 },
+  { type: 'topup',   amount: 50000, day: 24, month: 'aug', time: '10:15', method: 'Finik', balanceAfter: 23090 },
 ];
 
-// Order timeline events for detail page
+// Order timeline events for detail page — label looked up via t(`data:timeline.${status}.label`)
 export const orderTimeline = [
-  { status: 'created',     label: 'Заказ создан',           time: '15:24:03', done: true, actor: 'Zoomart (API)' },
-  { status: 'accepted',    label: 'Курьер назначен',        time: '15:24:47', done: true, actor: 'Азамат Кулов' },
-  { status: 'to_pickup',   label: 'Курьер едет к точке А', time: '15:25:12', done: true, actor: 'Азамат Кулов' },
-  { status: 'at_pickup',   label: 'Курьер прибыл на точку А', time: '15:29:08', done: true, actor: 'Азамат Кулов' },
-  { status: 'picked_up',   label: 'Товар забран',           time: '15:31:22', done: true, actor: 'Азамат Кулов' },
-  { status: 'to_dropoff',  label: 'Курьер едет к получателю', time: '15:31:44', done: true, actor: 'Азамат Кулов', active: true },
-  { status: 'at_dropoff',  label: 'Курьер прибыл к получателю', time: null, done: false },
-  { status: 'delivered',   label: 'Доставлено',             time: null, done: false },
+  { status: 'created',     time: '15:24:03', done: true, actor: 'Zoomart (API)' },
+  { status: 'accepted',    time: '15:24:47', done: true, actor: 'Азамат Кулов' },
+  { status: 'to_pickup',   time: '15:25:12', done: true, actor: 'Азамат Кулов' },
+  { status: 'at_pickup',   time: '15:29:08', done: true, actor: 'Азамат Кулов' },
+  { status: 'picked_up',   time: '15:31:22', done: true, actor: 'Азамат Кулов' },
+  { status: 'to_dropoff',  time: '15:31:44', done: true, actor: 'Азамат Кулов', active: true },
+  { status: 'at_dropoff',  time: null, done: false },
+  { status: 'delivered',   time: null, done: false },
 ];
 
 // Generate cells layout for a station

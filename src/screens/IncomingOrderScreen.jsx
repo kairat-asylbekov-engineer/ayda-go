@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Navigation, Package, Clock, Phone, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { incomingOrder } from '../mocks/data';
 
 const TIMEOUT_SEC = 20;
 
 export default function IncomingOrderScreen({ onAccept, onDecline }) {
+  const { t } = useTranslation('courier');
   const [seconds, setSeconds] = useState(TIMEOUT_SEC);
 
   useEffect(() => {
@@ -38,7 +40,7 @@ export default function IncomingOrderScreen({ onAccept, onDecline }) {
             <Package size={20} className="text-ink" />
           </motion.div>
           <div className="flex-1">
-            <div className="text-xs font-semibold text-ink-medium">Новый заказ</div>
+            <div className="text-xs font-semibold text-ink-medium">{t('incomingScreen.newOrder')}</div>
             <div className="text-sm font-bold text-ink">Ayda Go · {o.partner.name}</div>
           </div>
           <div className="relative w-11 h-11">
@@ -71,23 +73,23 @@ export default function IncomingOrderScreen({ onAccept, onDecline }) {
         {/* Payout */}
         <div className="text-center py-5">
           <div className="text-[11px] uppercase tracking-wider text-ink-light font-semibold mb-1">
-            Вы получите
+            {t('incomingScreen.youWillReceive')}
           </div>
           <div className="text-5xl font-bold text-ink tabular-nums">
-            {o.payout} <span className="text-2xl text-ink-medium font-semibold">сом</span>
+            {o.payout} <span className="text-2xl text-ink-medium font-semibold">{t('data:units.som')}</span>
           </div>
           <div className="flex items-center justify-center gap-4 mt-3 text-xs text-ink-medium">
             <div className="flex items-center gap-1">
               <Navigation size={12} />
-              <span className="font-semibold text-ink">{o.distance} км</span>
+              <span className="font-semibold text-ink">{t('incomingScreen.distanceKm', { value: o.distance })}</span>
             </div>
             <div className="w-1 h-1 rounded-full bg-ink-light" />
             <div className="flex items-center gap-1">
               <Clock size={12} />
-              <span className="font-semibold text-ink">~{o.estimatedMinutes} мин</span>
+              <span className="font-semibold text-ink">~{t('incomingScreen.minutes', { value: o.estimatedMinutes })}</span>
             </div>
             <div className="w-1 h-1 rounded-full bg-ink-light" />
-            <span className="font-semibold text-brand-dark">{o.tariff}</span>
+            <span className="font-semibold text-brand-dark">{t('data:tariffs.' + o.tariffId + '.label')}</span>
           </div>
         </div>
 
@@ -96,7 +98,7 @@ export default function IncomingOrderScreen({ onAccept, onDecline }) {
           <RoutePoint
             index="A"
             color="#f5ca49"
-            label={o.pointA.label}
+            label={t('data:points.' + o.pointA.labelKey)}
             address={o.pointA.address}
             contact={o.pointA.contact}
           />
@@ -105,7 +107,7 @@ export default function IncomingOrderScreen({ onAccept, onDecline }) {
           <RoutePoint
             index="B"
             color="#27ae60"
-            label={o.pointB.label}
+            label={t('data:points.' + o.pointB.labelKey)}
             address={o.pointB.address}
             contact={o.pointB.contact}
           />
@@ -114,20 +116,20 @@ export default function IncomingOrderScreen({ onAccept, onDecline }) {
         {/* Cargo details */}
         <div className="rounded-2xl bg-white border border-surface-border p-4 mb-4">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-ink-medium">Тип груза</span>
-            <span className="font-semibold text-ink">{o.cargo.type}</span>
+            <span className="text-ink-medium">{t('incomingScreen.cargoType')}</span>
+            <span className="font-semibold text-ink">{t('data:cargo.types.' + o.cargo.typeKey)}</span>
           </div>
           <div className="h-px bg-surface-border my-2.5" />
           <div className="flex items-center justify-between text-xs">
-            <span className="text-ink-medium">Размер</span>
-            <span className="font-semibold text-ink">{o.cargo.size} · {o.cargo.weight}</span>
+            <span className="text-ink-medium">{t('incomingScreen.size')}</span>
+            <span className="font-semibold text-ink">{t('data:cargo.sizes.' + o.cargo.sizeKey)} · {o.cargo.weightKg} {t('data:units.kgShort')}</span>
           </div>
           {o.requiresPin && (
             <>
               <div className="h-px bg-surface-border my-2.5" />
               <div className="flex items-center justify-between text-xs">
-                <span className="text-ink-medium">Подтверждение</span>
-                <span className="font-semibold text-state-warning">Фото + PIN получателя</span>
+                <span className="text-ink-medium">{t('incomingScreen.confirmation')}</span>
+                <span className="font-semibold text-state-warning">{t('incomingScreen.photoPinRequired')}</span>
               </div>
             </>
           )}
@@ -152,7 +154,7 @@ export default function IncomingOrderScreen({ onAccept, onDecline }) {
             transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
             className="absolute inset-y-0 w-1/3 bg-white/20 skew-x-12"
           />
-          Принять заказ
+          {t('incomingScreen.accept')}
         </button>
       </div>
     </div>

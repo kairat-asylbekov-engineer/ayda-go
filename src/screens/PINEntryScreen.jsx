@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Delete, Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const CORRECT_PIN = '4821';
 
 export default function PINEntryScreen({ onBack, onConfirmed }) {
+  const { t } = useTranslation('courier');
   const [pin, setPin] = useState('');
   const [error, setError] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -36,7 +38,7 @@ export default function PINEntryScreen({ onBack, onConfirmed }) {
         <button onClick={onBack} className="w-10 h-10 rounded-full bg-surface-soft flex items-center justify-center">
           <X size={20} className="text-ink" />
         </button>
-        <div className="text-sm font-semibold text-ink">Подтверждение доставки</div>
+        <div className="text-sm font-semibold text-ink">{t('pinScreen.title')}</div>
         <div className="w-10 h-10" />
       </div>
 
@@ -55,10 +57,10 @@ export default function PINEntryScreen({ onBack, onConfirmed }) {
         </motion.div>
 
         <h2 className="text-2xl font-bold text-ink text-center mb-2">
-          Введите PIN получателя
+          {t('pinScreen.heading')}
         </h2>
         <p className="text-sm text-ink-medium text-center mb-8 max-w-[280px]">
-          Получатель назовёт 4 цифры для подтверждения передачи товара
+          {t('pinScreen.subtitle')}
         </p>
 
         {/* PIN dots */}
@@ -94,7 +96,7 @@ export default function PINEntryScreen({ onBack, onConfirmed }) {
                 exit={{ opacity: 0 }}
                 className="text-xs text-state-error font-semibold"
               >
-                Неверный код. Уточните у получателя.
+                {t('pinScreen.wrongCode')}
               </motion.div>
             )}
             {success && (
@@ -104,7 +106,7 @@ export default function PINEntryScreen({ onBack, onConfirmed }) {
                 className="text-xs text-state-success font-semibold flex items-center gap-1"
               >
                 <Check size={12} />
-                Код принят
+                {t('pinScreen.codeAccepted')}
               </motion.div>
             )}
           </AnimatePresence>
@@ -126,7 +128,7 @@ export default function PINEntryScreen({ onBack, onConfirmed }) {
 
         {/* Demo hint */}
         <div className="mt-6 text-[11px] text-ink-light">
-          Демо: правильный код — <span className="font-mono font-semibold">4821</span>
+          {t('pinScreen.demoHint')} <span className="font-mono font-semibold">4821</span>
         </div>
       </div>
     </div>

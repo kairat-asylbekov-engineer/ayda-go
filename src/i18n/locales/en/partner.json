@@ -1,0 +1,218 @@
+{
+  "nav": {
+    "dashboard": "Overview",
+    "orders": "Orders",
+    "create": "Create order",
+    "balance": "Balance",
+    "api": "API & webhooks",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "cabinetLabel": "Partner cabinet",
+  "poweredBy": "Powered by",
+  "balanceLabel": "Balance",
+  "topUp": "+ Top up",
+  "environment": "Production",
+  "searchPlaceholder": "Search order by ID...",
+  "app": {
+    "dashboard": { "title": "Overview", "subtitle": "Partner cabinet · Zoomart" },
+    "orders": { "title": "My orders", "subtitle": "Flow 15 · Order monitoring" },
+    "create": { "title": "Create order", "subtitle": "Flow 14 · New delivery" },
+    "balance": { "title": "Balance and payments", "subtitle": "Top-ups and history" }
+  },
+  "dashboardPage": {
+    "welcome": "Welcome,",
+    "createOrder": "Create order",
+    "allOrders": "All orders",
+    "heroStats": {
+      "todayOrders": "Orders today",
+      "weekOrders": "This week",
+      "successRate": "Successfully delivered"
+    },
+    "avgDeliveryTime": {
+      "title": "Average delivery time",
+      "unit": "min",
+      "caption": "faster than in July"
+    },
+    "monthlySavings": {
+      "title": "Saved this month",
+      "unit": "som",
+      "caption": "vs. your own courier"
+    },
+    "activeOrdersSection": {
+      "eyebrow": "In progress right now",
+      "title": "Active orders"
+    },
+    "recentDeliveredSection": {
+      "eyebrow": "Successful deliveries",
+      "title": "Recently completed",
+      "viewAll": "All"
+    },
+    "table": {
+      "id": "ID",
+      "recipient": "Recipient",
+      "courier": "Courier",
+      "cost": "Cost",
+      "time": "Time"
+    },
+    "apiCard": {
+      "title": "API integration",
+      "description": "Automate order creation from your CRM or website.",
+      "cta": "Open documentation"
+    },
+    "miniStat": {
+      "courier": "Courier",
+      "eta": "ETA",
+      "amount": "Amount"
+    }
+  },
+  "ordersPage": {
+    "filters": {
+      "all": "All",
+      "active": "Active",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "newOrder": "+ New order",
+    "table": {
+      "idTime": "ID / Time",
+      "recipient": "Recipient",
+      "courier": "Courier",
+      "status": "Status",
+      "tariff": "Tariff",
+      "cost": "Amount"
+    },
+    "detail": {
+      "contactSupport": "Contact support",
+      "cancelOrder": "Cancel order",
+      "createdAtLine": "Created at {{time}} · {{tariff}} tariff",
+      "realtime": "Real-time",
+      "routeTitle": "Courier route",
+      "pointA": "Store",
+      "pointB": "Recipient",
+      "distanceValue": "{{value}} km",
+      "distanceLabel": "Distance",
+      "etaLabel": "ETA",
+      "costLabel": "Cost",
+      "publicTracking": "Public tracking",
+      "publicTrackingDesc": "Send this link to the recipient so they can see the status in real time",
+      "courierTitle": "Ayda Go courier",
+      "call": "Call",
+      "message": "Message",
+      "recipientTitle": "Recipient",
+      "deliveryAddress": "Delivery address",
+      "recipientPin": "Recipient PIN",
+      "timelineEyebrow": "Timeline",
+      "timelineTitle": "What's happening with the order",
+      "inProgress": "In progress"
+    }
+  },
+  "createOrderPage": {
+    "sections": {
+      "pickup": "Where to pick up",
+      "dropoff": "Where to deliver",
+      "cargo": "Cargo",
+      "tariff": "Tariff",
+      "extra": "Extras"
+    },
+    "fields": {
+      "pickupAddress": "Pickup address",
+      "contactPerson": "Contact person",
+      "phone": "Phone",
+      "dropoffAddress": "Delivery address",
+      "dropoffAddressPlaceholder": "Start typing an address...",
+      "recipientName": "Recipient full name",
+      "recipientNamePlaceholder": "e.g. Marat Osmonov",
+      "recipientPhone": "Recipient phone",
+      "cargoType": "Cargo type",
+      "cargoTypePlaceholder": "Select",
+      "itemValue": "Item value, som",
+      "itemValueHint": "For insurance",
+      "comment": "Comment for the courier",
+      "commentPlaceholder": "E.g.: call 5 minutes before arrival"
+    },
+    "cargoTypes": ["Groceries", "Clothing", "Electronics", "Documents", "Other"],
+    "options": {
+      "pinTitle": "Recipient PIN",
+      "pinDescription": "The courier will enter a 4-digit code from the recipient. For items with extra protection.",
+      "pinBadge": "Recommended for items over 3,000 som",
+      "insuranceTitle": "Cargo insurance",
+      "insuranceDescription": "Compensation up to 30,000 som if the item is damaged or lost.",
+      "insurancePrice": "+50 som"
+    },
+    "preview": {
+      "eyebrow": "Preview",
+      "title": "Delivery route",
+      "emptyStateLine1": "Enter the delivery address —",
+      "emptyStateLine2": "we'll show the route and price"
+    },
+    "priceBreakdown": {
+      "title": "Price breakdown",
+      "baseRate": "Base rate ({{tariff}})",
+      "distanceLabel": "Distance {{distance}} km",
+      "insurance": "Insurance",
+      "total": "Total",
+      "debitNote": "Charged from balance after a courier is assigned",
+      "balanceAfterLabel": "Balance after charge",
+      "emptyState": "Fill in the delivery address to see the estimate"
+    },
+    "estimate": {
+      "couriersNearby": "Free couriers nearby: 8",
+      "assignTime": "Expected assignment time: ~2 minutes"
+    },
+    "submit": {
+      "creating": "Creating order...",
+      "create": "Create order"
+    },
+    "success": {
+      "title": "Order created!",
+      "description": "Looking for the nearest available courier. Usually takes 1-2 minutes.",
+      "orderId": "Order ID",
+      "debited": "Debited from balance",
+      "goToOrder": "Go to order"
+    },
+    "tariffCard": {
+      "fromPrice": "from"
+    }
+  },
+  "balancePage": {
+    "currentBalance": "Current balance",
+    "stats": {
+      "monthlySpend": "Spent this month",
+      "avgCheck": "Average order",
+      "partnerTariff": "Partner plan",
+      "partnerTariffValue": "Standard B2B"
+    },
+    "topUpBalance": "Top up balance",
+    "history": {
+      "eyebrow": "Transaction history",
+      "title": "Recent transactions"
+    },
+    "autoTopup": {
+      "badge": "Auto top-up",
+      "title": "Never run low on balance during peak hours",
+      "description": "Set up automatic top-ups when your balance drops below a threshold",
+      "configure": "Configure"
+    },
+    "paymentMethods": {
+      "title": "Payment methods",
+      "bankAccount": "Bank account",
+      "cashOffice": "Cash at office",
+      "default": "Default"
+    },
+    "modal": {
+      "success": "Balance topped up",
+      "title": "Top up balance",
+      "subtitle": "How much?",
+      "otherAmount": "Other amount",
+      "paymentMethod": "Payment method",
+      "processing": "Processing payment...",
+      "submit": "Top up {{amount}} {{unit}}"
+    },
+    "transactions": {
+      "topupVia": "Top-up via {{method}}",
+      "deliveryOrder": "Delivery {{orderId}}",
+      "balancePrefix": "balance:"
+    }
+  }
+}

@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Zap } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function QRScanScreen({ onBack, onScanned }) {
+  const { t } = useTranslation('courier');
   const [scanned, setScanned] = useState(false);
 
   // Auto-scan simulation after 2s to make demo fluid
@@ -31,7 +33,7 @@ export default function QRScanScreen({ onBack, onScanned }) {
           <button onClick={onBack} className="w-10 h-10 rounded-full bg-white/10 backdrop-blur flex items-center justify-center">
             <X size={20} className="text-white" />
           </button>
-          <div className="text-white/80 text-sm font-semibold">Сканирование</div>
+          <div className="text-white/80 text-sm font-semibold">{t('qrScreen.title')}</div>
           <div className="w-10 h-10" />
         </div>
       </div>
@@ -113,16 +115,16 @@ export default function QRScanScreen({ onBack, onScanned }) {
             <motion.div key="hint" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-center">
               <div className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur px-4 py-2 mb-3">
                 <Zap size={14} className="text-brand" />
-                <span className="text-white text-xs font-semibold">Аюу Плаза</span>
+                <span className="text-white text-xs font-semibold">{t('qrScreen.stationName')}</span>
               </div>
               <div className="text-white/70 text-sm">
-                Наведите камеру на QR-код станции
+                {t('qrScreen.hint')}
               </div>
             </motion.div>
           ) : (
             <motion.div key="success" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="text-center">
-              <div className="text-white text-lg font-semibold mb-1">Станция определена</div>
-              <div className="text-white/60 text-xs">Проверяем свободные ячейки...</div>
+              <div className="text-white text-lg font-semibold mb-1">{t('qrScreen.stationDetected')}</div>
+              <div className="text-white/60 text-xs">{t('qrScreen.checkingCells')}</div>
             </motion.div>
           )}
         </AnimatePresence>

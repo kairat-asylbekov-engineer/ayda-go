@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import {
   Package, ArrowLeft, MapPin, Phone, MessageCircle, Copy,
   ExternalLink, Ban, Clock, Star, ShieldCheck, ChevronRight,
@@ -7,18 +8,19 @@ import {
 } from 'lucide-react';
 import { partnerOrders, orderTimeline } from '../../mocks/data';
 
-const STATUS_MAP = {
-  accepted:    { label: 'Курьер назначен',    color: '#2d9cdb', bg: 'rgba(45, 156, 219, 0.1)' },
-  to_pickup:   { label: 'Курьер едет к нам',  color: '#2d9cdb', bg: 'rgba(45, 156, 219, 0.1)' },
-  at_pickup:   { label: 'Курьер на точке',    color: '#f2994a', bg: 'rgba(242, 153, 74, 0.1)' },
-  picked_up:   { label: 'Товар в пути',       color: '#f5ca49', bg: 'rgba(245, 202, 73, 0.15)' },
-  to_dropoff:  { label: 'Едет к получателю',  color: '#f5ca49', bg: 'rgba(245, 202, 73, 0.15)' },
-  at_dropoff:  { label: 'У получателя',       color: '#f2994a', bg: 'rgba(242, 153, 74, 0.1)' },
-  delivered:   { label: 'Доставлено',         color: '#27ae60', bg: 'rgba(39, 174, 96, 0.1)' },
-  cancelled:   { label: 'Отменён',            color: '#eb5757', bg: 'rgba(235, 87, 87, 0.1)' },
+const STATUS_STYLE = {
+  accepted:    { color: '#2d9cdb', bg: 'rgba(45, 156, 219, 0.1)' },
+  to_pickup:   { color: '#2d9cdb', bg: 'rgba(45, 156, 219, 0.1)' },
+  at_pickup:   { color: '#f2994a', bg: 'rgba(242, 153, 74, 0.1)' },
+  picked_up:   { color: '#f5ca49', bg: 'rgba(245, 202, 73, 0.15)' },
+  to_dropoff:  { color: '#f5ca49', bg: 'rgba(245, 202, 73, 0.15)' },
+  at_dropoff:  { color: '#f2994a', bg: 'rgba(242, 153, 74, 0.1)' },
+  delivered:   { color: '#27ae60', bg: 'rgba(39, 174, 96, 0.1)' },
+  cancelled:   { color: '#eb5757', bg: 'rgba(235, 87, 87, 0.1)' },
 };
 
 export default function PartnerOrdersPage({ initialOrderId, onNav }) {
+  const { t } = useTranslation('partner');
   const [selectedId, setSelectedId] = useState(initialOrderId || null);
   const [filter, setFilter] = useState('all');
 
@@ -46,17 +48,17 @@ export default function PartnerOrdersPage({ initialOrderId, onNav }) {
       {/* Filter tabs */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <FilterTab active={filter === 'all'} onClick={() => setFilter('all')} count={counts.all}>Все</FilterTab>
-          <FilterTab active={filter === 'active'} onClick={() => setFilter('active')} count={counts.active} color="#f5ca49">Активные</FilterTab>
-          <FilterTab active={filter === 'delivered'} onClick={() => setFilter('delivered')} count={counts.delivered} color="#27ae60">Доставлены</FilterTab>
-          <FilterTab active={filter === 'cancelled'} onClick={() => setFilter('cancelled')} count={counts.cancelled} color="#eb5757">Отменены</FilterTab>
+          <FilterTab active={filter === 'all'} onClick={() => setFilter('all')} count={counts.all}>{t('ordersPage.filters.all')}</FilterTab>
+          <FilterTab active={filter === 'active'} onClick={() => setFilter('active')} count={counts.active} color="#f5ca49">{t('ordersPage.filters.active')}</FilterTab>
+          <FilterTab active={filter === 'delivered'} onClick={() => setFilter('delivered')} count={counts.delivered} color="#27ae60">{t('ordersPage.filters.delivered')}</FilterTab>
+          <FilterTab active={filter === 'cancelled'} onClick={() => setFilter('cancelled')} count={counts.cancelled} color="#eb5757">{t('ordersPage.filters.cancelled')}</FilterTab>
         </div>
 
         <button
           onClick={() => onNav?.('create')}
           className="h-9 px-4 rounded-xl bg-brand text-ink text-xs font-bold hover:bg-brand-dark transition-colors flex items-center gap-1.5"
         >
-          + Новый заказ
+          {t('ordersPage.newOrder')}
         </button>
       </div>
 
@@ -65,18 +67,18 @@ export default function PartnerOrdersPage({ initialOrderId, onNav }) {
         <table className="w-full text-sm">
           <thead className="bg-surface-soft border-b border-surface-border">
             <tr>
-              <Th>ID / Время</Th>
-              <Th>Получатель</Th>
-              <Th>Курьер</Th>
-              <Th>Статус</Th>
-              <Th>Тариф</Th>
-              <Th align="right">Сумма</Th>
+              <Th>{t('ordersPage.table.idTime')}</Th>
+              <Th>{t('ordersPage.table.recipient')}</Th>
+              <Th>{t('ordersPage.table.courier')}</Th>
+              <Th>{t('ordersPage.table.status')}</Th>
+              <Th>{t('ordersPage.table.tariff')}</Th>
+              <Th align="right">{t('ordersPage.table.cost')}</Th>
               <Th align="right"></Th>
             </tr>
           </thead>
           <tbody>
             {filtered.map((o, i) => {
-              const status = STATUS_MAP[o.status];
+              const style = STATUS_STYLE[o.status];
               return (
                 <motion.tr
                   key={o.id}
@@ -119,19 +121,19 @@ export default function PartnerOrdersPage({ initialOrderId, onNav }) {
                   <Td>
                     <span
                       className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-1 rounded-md"
-                      style={{ background: status.bg, color: status.color }}
+                      style={{ background: style.bg, color: style.color }}
                     >
                       {!['delivered', 'cancelled'].includes(o.status) && (
-                        <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: status.color }} />
+                        <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: style.color }} />
                       )}
-                      {status.label}
+                      {t(`data:orderStatuses.${o.status}.short`)}
                     </span>
                   </Td>
                   <Td>
-                    <span className="text-xs font-semibold text-ink">{o.tariff}</span>
+                    <span className="text-xs font-semibold text-ink">{t(`data:tariffs.${o.tariffId}.label`)}</span>
                   </Td>
                   <Td align="right">
-                    <span className="font-semibold text-ink tabular-nums">{o.cost} с</span>
+                    <span className="font-semibold text-ink tabular-nums">{o.cost} {t('data:units.som')}</span>
                   </Td>
                   <Td align="right">
                     <ChevronRight size={16} className="text-ink-light inline" />
@@ -148,9 +150,11 @@ export default function PartnerOrdersPage({ initialOrderId, onNav }) {
 
 // ─── Order Detail ───
 function OrderDetail({ order, onBack }) {
-  const status = STATUS_MAP[order.status];
+  const { t } = useTranslation('partner');
+  const style = STATUS_STYLE[order.status];
   const isActive = !['delivered', 'cancelled'].includes(order.status);
   const [copied, setCopied] = useState(false);
+  const etaText = order.etaMinutes != null ? t('data:relativeTime.min', { value: order.etaMinutes }) : '—';
 
   const copyTracking = () => {
     setCopied(true);
@@ -173,16 +177,16 @@ function OrderDetail({ order, onBack }) {
               <h1 className="text-2xl font-bold text-ink font-mono">{order.id}</h1>
               <span
                 className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-md"
-                style={{ background: status.bg, color: status.color }}
+                style={{ background: style.bg, color: style.color }}
               >
                 {isActive && (
-                  <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: status.color }} />
+                  <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: style.color }} />
                 )}
-                {status.label}
+                {t(`data:orderStatuses.${order.status}.label`)}
               </span>
             </div>
             <div className="text-sm text-ink-medium mt-0.5">
-              Создан в {order.createdAt} · Тариф «{order.tariff}»
+              {t('ordersPage.detail.createdAtLine', { time: order.createdAt, tariff: t(`data:tariffs.${order.tariffId}.label`) })}
             </div>
           </div>
         </div>
@@ -191,13 +195,13 @@ function OrderDetail({ order, onBack }) {
           {isActive && order.status !== 'accepted' && (
             <button className="h-10 px-4 rounded-xl border border-surface-border text-sm font-semibold text-ink hover:bg-surface-soft transition-colors flex items-center gap-2">
               <MessageCircle size={14} />
-              Связаться с поддержкой
+              {t('ordersPage.detail.contactSupport')}
             </button>
           )}
           {order.status === 'accepted' && (
             <button className="h-10 px-4 rounded-xl bg-state-error/10 text-state-error text-sm font-semibold hover:bg-state-error/20 transition-colors flex items-center gap-2">
               <Ban size={14} />
-              Отменить заказ
+              {t('ordersPage.detail.cancelOrder')}
             </button>
           )}
         </div>
@@ -209,13 +213,13 @@ function OrderDetail({ order, onBack }) {
         <div className="col-span-2 rounded-3xl bg-white border border-surface-border overflow-hidden">
           <div className="p-5 flex items-center justify-between border-b border-surface-border">
             <div>
-              <div className="text-xs text-ink-medium mb-0.5">В реальном времени</div>
-              <div className="text-lg font-bold text-ink">Маршрут курьера</div>
+              <div className="text-xs text-ink-medium mb-0.5">{t('ordersPage.detail.realtime')}</div>
+              <div className="text-lg font-bold text-ink">{t('ordersPage.detail.routeTitle')}</div>
             </div>
             {isActive && (
               <div className="flex items-center gap-2 text-xs">
                 <Clock size={12} className="text-ink-medium" />
-                <span className="font-semibold text-ink">ETA {order.eta}</span>
+                <span className="font-semibold text-ink">{t('ordersPage.detail.etaLabel')} {etaText}</span>
               </div>
             )}
           </div>
@@ -249,7 +253,7 @@ function OrderDetail({ order, onBack }) {
               <div className="absolute left-1/2 -bottom-1 -translate-x-1/2 w-3 h-3 rotate-45 bg-brand" />
               <div className="absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap">
                 <div className="bg-white shadow-md rounded-lg px-2 py-1 text-[10px] font-semibold text-ink">
-                  Магазин
+                  {t('ordersPage.detail.pointA')}
                 </div>
               </div>
             </div>
@@ -260,7 +264,7 @@ function OrderDetail({ order, onBack }) {
               <div className="absolute left-1/2 -bottom-1 -translate-x-1/2 w-3 h-3 rotate-45 bg-state-success" />
               <div className="absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap">
                 <div className="bg-white shadow-md rounded-lg px-2 py-1 text-[10px] font-semibold text-ink">
-                  Получатель
+                  {t('ordersPage.detail.pointB')}
                 </div>
               </div>
             </div>
@@ -288,9 +292,9 @@ function OrderDetail({ order, onBack }) {
 
           {/* Route info */}
           <div className="p-4 border-t border-surface-border bg-surface-soft/50 grid grid-cols-3 gap-3">
-            <MapInfoStat label="Расстояние" value={`${order.distance} км`} />
-            <MapInfoStat label="ETA" value={order.eta} />
-            <MapInfoStat label="Стоимость" value={`${order.cost} сом`} />
+            <MapInfoStat label={t('ordersPage.detail.distanceLabel')} value={t('ordersPage.detail.distanceValue', { value: order.distance })} />
+            <MapInfoStat label={t('ordersPage.detail.etaLabel')} value={etaText} />
+            <MapInfoStat label={t('ordersPage.detail.costLabel')} value={`${order.cost} ${t('data:units.som')}`} />
           </div>
         </div>
 
@@ -302,10 +306,10 @@ function OrderDetail({ order, onBack }) {
             <div className="relative">
               <div className="flex items-center gap-2 mb-2">
                 <ExternalLink size={14} className="text-brand" />
-                <div className="text-xs font-semibold uppercase tracking-wider text-white/80">Публичный трекинг</div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-white/80">{t('ordersPage.detail.publicTracking')}</div>
               </div>
               <div className="text-[11px] text-white/60 mb-3">
-                Отправьте эту ссылку получателю, чтобы он видел статус в реальном времени
+                {t('ordersPage.detail.publicTrackingDesc')}
               </div>
               <div className="flex items-center gap-2">
                 <div className="flex-1 rounded-lg bg-black/40 px-3 py-2 font-mono text-[11px] text-brand overflow-hidden">
@@ -325,7 +329,7 @@ function OrderDetail({ order, onBack }) {
           {order.courier && (
             <div className="rounded-3xl bg-white border border-surface-border p-5">
               <div className="text-xs font-semibold text-ink-medium mb-3 uppercase tracking-wider">
-                Курьер Ayda Go
+                {t('ordersPage.detail.courierTitle')}
               </div>
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-12 h-12 rounded-full bg-brand flex items-center justify-center text-ink font-bold text-sm">
@@ -344,11 +348,11 @@ function OrderDetail({ order, onBack }) {
               <div className="grid grid-cols-2 gap-2">
                 <button className="h-10 rounded-xl bg-state-success/10 text-state-success text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-state-success/20 transition-colors">
                   <Phone size={12} />
-                  Позвонить
+                  {t('ordersPage.detail.call')}
                 </button>
                 <button className="h-10 rounded-xl bg-ink/5 text-ink text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-ink/10 transition-colors">
                   <MessageCircle size={12} />
-                  Написать
+                  {t('ordersPage.detail.message')}
                 </button>
               </div>
             </div>
@@ -357,14 +361,14 @@ function OrderDetail({ order, onBack }) {
           {/* Recipient */}
           <div className="rounded-3xl bg-white border border-surface-border p-5">
             <div className="text-xs font-semibold text-ink-medium mb-3 uppercase tracking-wider">
-              Получатель
+              {t('ordersPage.detail.recipientTitle')}
             </div>
             <div className="text-sm font-bold text-ink">{order.recipient.name}</div>
             <div className="text-xs text-ink-medium mt-0.5">{order.recipient.phone}</div>
             <div className="mt-3 pt-3 border-t border-surface-border">
               <div className="text-xs text-ink-medium mb-1 flex items-center gap-1">
                 <MapPin size={11} />
-                Адрес доставки
+                {t('ordersPage.detail.deliveryAddress')}
               </div>
               <div className="text-xs text-ink">{order.recipient.address}</div>
             </div>
@@ -372,7 +376,7 @@ function OrderDetail({ order, onBack }) {
               <div className="mt-3 pt-3 border-t border-surface-border">
                 <div className="flex items-center gap-2 text-xs">
                   <ShieldCheck size={12} className="text-brand-dark" />
-                  <span className="text-ink-medium">PIN получателя</span>
+                  <span className="text-ink-medium">{t('ordersPage.detail.recipientPin')}</span>
                   <span className="ml-auto font-mono font-bold text-ink text-sm bg-brand-bg px-2 py-0.5 rounded">4821</span>
                 </div>
               </div>
@@ -385,8 +389,8 @@ function OrderDetail({ order, onBack }) {
       {order.status !== 'cancelled' && (
         <div className="rounded-3xl bg-white border border-surface-border p-6">
           <div className="mb-5">
-            <div className="text-xs text-ink-medium mb-0.5">Хронология</div>
-            <div className="text-lg font-bold text-ink">Что происходит с заказом</div>
+            <div className="text-xs text-ink-medium mb-0.5">{t('ordersPage.detail.timelineEyebrow')}</div>
+            <div className="text-lg font-bold text-ink">{t('ordersPage.detail.timelineTitle')}</div>
           </div>
 
           <div className="relative">
@@ -407,6 +411,7 @@ function OrderDetail({ order, onBack }) {
 
 // ─── Timeline Item ───
 function TimelineItem({ event, isLast, index }) {
+  const { t } = useTranslation('partner');
   return (
     <motion.div
       initial={{ opacity: 0, x: -8 }}
@@ -443,7 +448,7 @@ function TimelineItem({ event, isLast, index }) {
       <div className={`flex-1 pb-6 ${event.active ? '' : ''}`}>
         <div className="flex items-center justify-between">
           <div className={`text-sm font-semibold ${event.done ? 'text-ink' : 'text-ink-light'}`}>
-            {event.label}
+            {t(`data:timeline.${event.status}.label`)}
           </div>
           {event.time && (
             <div className="text-[11px] font-mono text-ink-medium">{event.time}</div>
@@ -456,7 +461,7 @@ function TimelineItem({ event, isLast, index }) {
         )}
         {event.active && (
           <div className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-semibold text-brand-dark bg-brand/20 px-2 py-0.5 rounded">
-            В процессе
+            {t('ordersPage.detail.inProgress')}
           </div>
         )}
       </div>

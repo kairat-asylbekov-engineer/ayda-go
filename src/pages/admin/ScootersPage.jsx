@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import {
   Zap, Search, Filter, MoreHorizontal, MapPin, Battery,
   User, Clock, ArrowLeft, Ban, Wrench, Navigation, Play,
@@ -8,6 +9,7 @@ import {
 import { scooters, scooterStatusMap, routeHistory } from '../../mocks/data';
 
 export default function ScootersPage() {
+  const { t } = useTranslation('admin');
   const [selected, setSelected] = useState(null);
   const [filter, setFilter] = useState('all');
 
@@ -29,11 +31,11 @@ export default function ScootersPage() {
     <div className="space-y-4">
       {/* Filter tabs */}
       <div className="flex items-center gap-2">
-        <FilterTab active={filter === 'all'} onClick={() => setFilter('all')} count={counts.all}>Все</FilterTab>
-        <FilterTab active={filter === 'active'} onClick={() => setFilter('active')} count={counts.active} color="#27ae60">В аренде</FilterTab>
-        <FilterTab active={filter === 'free'} onClick={() => setFilter('free')} count={counts.free} color="#2d9cdb">Свободны</FilterTab>
-        <FilterTab active={filter === 'maintenance'} onClick={() => setFilter('maintenance')} count={counts.maintenance} color="#f2994a">На ТО</FilterTab>
-        <FilterTab active={filter === 'blocked'} onClick={() => setFilter('blocked')} count={counts.blocked} color="#eb5757">Блок</FilterTab>
+        <FilterTab active={filter === 'all'} onClick={() => setFilter('all')} count={counts.all}>{t('scootersPage.filters.all')}</FilterTab>
+        <FilterTab active={filter === 'active'} onClick={() => setFilter('active')} count={counts.active} color="#27ae60">{t('scootersPage.filters.active')}</FilterTab>
+        <FilterTab active={filter === 'free'} onClick={() => setFilter('free')} count={counts.free} color="#2d9cdb">{t('scootersPage.filters.free')}</FilterTab>
+        <FilterTab active={filter === 'maintenance'} onClick={() => setFilter('maintenance')} count={counts.maintenance} color="#f2994a">{t('scootersPage.filters.maintenance')}</FilterTab>
+        <FilterTab active={filter === 'blocked'} onClick={() => setFilter('blocked')} count={counts.blocked} color="#eb5757">{t('scootersPage.filters.blocked')}</FilterTab>
       </div>
 
       {/* Table */}
@@ -41,12 +43,12 @@ export default function ScootersPage() {
         <table className="w-full text-sm">
           <thead className="bg-surface-soft border-b border-surface-border">
             <tr>
-              <Th>ID / Модель</Th>
-              <Th>Статус</Th>
-              <Th>Курьер</Th>
-              <Th>Аренда</Th>
-              <Th>Заряд</Th>
-              <Th>Последний сигнал</Th>
+              <Th>{t('scootersPage.columns.idModel')}</Th>
+              <Th>{t('scootersPage.columns.status')}</Th>
+              <Th>{t('scootersPage.columns.courier')}</Th>
+              <Th>{t('scootersPage.columns.rental')}</Th>
+              <Th>{t('scootersPage.columns.battery')}</Th>
+              <Th>{t('scootersPage.columns.lastSignal')}</Th>
               <Th align="right"></Th>
             </tr>
           </thead>
@@ -78,7 +80,7 @@ export default function ScootersPage() {
                   {s.courier ? (
                     <div className="text-sm text-ink">{s.courier}</div>
                   ) : (
-                    <span className="text-xs text-ink-light italic">не назначен</span>
+                    <span className="text-xs text-ink-light italic">{t('scootersPage.notAssigned')}</span>
                   )}
                 </Td>
                 <Td>
@@ -105,7 +107,7 @@ export default function ScootersPage() {
                 <Td>
                   <div className="flex items-center gap-1.5 text-xs text-ink-medium">
                     <Clock size={11} />
-                    {s.lastSeen}
+                    {t(`data:relativeTime.${s.lastSeen.unit}`, { value: s.lastSeen.value })}
                   </div>
                 </Td>
                 <Td align="right">
@@ -119,9 +121,9 @@ export default function ScootersPage() {
 
       {/* Footer info */}
       <div className="flex items-center justify-between text-xs text-ink-medium px-1">
-        <div>Показано {filtered.length} из {scooters.length} скутеров</div>
+        <div>{t('scootersPage.footer.shown', { shown: filtered.length, total: scooters.length })}</div>
         <div className="flex items-center gap-1">
-          Обновлено сейчас <span className="w-1.5 h-1.5 rounded-full bg-state-success animate-pulse ml-1" />
+          {t('scootersPage.footer.updatedNow')} <span className="w-1.5 h-1.5 rounded-full bg-state-success animate-pulse ml-1" />
         </div>
       </div>
     </div>
@@ -130,6 +132,7 @@ export default function ScootersPage() {
 
 // ─── Detail view ───
 function ScooterDetail({ scooter, onBack }) {
+  const { t } = useTranslation('admin');
   const s = scooter;
 
   return (
@@ -155,11 +158,11 @@ function ScooterDetail({ scooter, onBack }) {
         <div className="flex items-center gap-2">
           <button className="h-10 px-4 rounded-xl border border-surface-border text-sm font-semibold text-ink hover:bg-surface-soft transition-colors flex items-center gap-2">
             <Wrench size={14} />
-            Отправить на ТО
+            {t('scootersPage.detail.sendToServiceButton')}
           </button>
           <button className="h-10 px-4 rounded-xl bg-state-error/10 text-state-error text-sm font-semibold hover:bg-state-error/20 transition-colors flex items-center gap-2">
             <Ban size={14} />
-            {s.status === 'blocked' ? 'Разблокировать' : 'Заблокировать'}
+            {s.status === 'blocked' ? t('scootersPage.detail.unblockButton') : t('scootersPage.detail.blockButton')}
           </button>
         </div>
       </div>
@@ -170,15 +173,15 @@ function ScooterDetail({ scooter, onBack }) {
         <div className="col-span-2 rounded-3xl bg-white border border-surface-border overflow-hidden">
           <div className="p-5 flex items-center justify-between border-b border-surface-border">
             <div>
-              <div className="text-xs text-ink-medium mb-0.5">GPS-трекинг</div>
-              <div className="text-lg font-bold text-ink">Маршрут за сегодня</div>
+              <div className="text-xs text-ink-medium mb-0.5">{t('scootersPage.detail.gpsTrackingLabel')}</div>
+              <div className="text-lg font-bold text-ink">{t('scootersPage.detail.routeTitle')}</div>
             </div>
             <div className="flex items-center gap-3 text-xs text-ink-medium">
               <span className="flex items-center gap-1">
-                <div className="w-2 h-2 rounded-full bg-state-info" /> Курьер
+                <div className="w-2 h-2 rounded-full bg-state-info" /> {t('scootersPage.detail.legendCourier')}
               </span>
               <span className="flex items-center gap-1">
-                <span className="w-4 h-0.5 bg-brand" /> Маршрут
+                <span className="w-4 h-0.5 bg-brand" /> {t('scootersPage.detail.legendRoute')}
               </span>
             </div>
           </div>
@@ -251,7 +254,7 @@ function ScooterDetail({ scooter, onBack }) {
           <div className="p-4 border-t border-surface-border bg-surface-soft/50">
             <div className="flex items-center justify-between text-[11px] text-ink-medium mb-2">
               <span>{routeHistory[0].time}</span>
-              <span className="font-semibold text-ink">За последние 7 часов</span>
+              <span className="font-semibold text-ink">{t('scootersPage.detail.last7Hours')}</span>
               <span>{routeHistory[routeHistory.length - 1].time}</span>
             </div>
             <div className="h-1 rounded-full bg-white overflow-hidden">
@@ -263,10 +266,10 @@ function ScooterDetail({ scooter, onBack }) {
               />
             </div>
             <div className="mt-3 grid grid-cols-4 gap-3">
-              <MapStat label="Пройдено" value="24.3 км" />
-              <MapStat label="Точек" value={routeHistory.length} />
-              <MapStat label="Средняя" value="18 км/ч" />
-              <MapStat label="Простои" value="42 мин" />
+              <MapStat label={t('scootersPage.detail.mapStats.distanceLabel')} value={t('scootersPage.detail.mapStats.distanceValue')} />
+              <MapStat label={t('scootersPage.detail.mapStats.pointsLabel')} value={routeHistory.length} />
+              <MapStat label={t('scootersPage.detail.mapStats.avgSpeedLabel')} value={t('scootersPage.detail.mapStats.avgSpeedValue')} />
+              <MapStat label={t('scootersPage.detail.mapStats.idleLabel')} value={t('scootersPage.detail.mapStats.idleValue')} />
             </div>
           </div>
         </div>
@@ -278,7 +281,7 @@ function ScooterDetail({ scooter, onBack }) {
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <Battery size={14} className="text-ink-medium" />
-                <span className="text-xs font-semibold text-ink-medium">Аккумулятор</span>
+                <span className="text-xs font-semibold text-ink-medium">{t('scootersPage.detail.batteryLabel')}</span>
               </div>
               <span className="text-[10px] font-mono text-ink-medium">BAT-8891</span>
             </div>
@@ -296,7 +299,7 @@ function ScooterDetail({ scooter, onBack }) {
               />
             </div>
             <div className="mt-3 text-[11px] text-ink-medium">
-              Хватит на ~{Math.round(s.battery * 0.6)} км хода
+              {t('scootersPage.detail.batteryRangeEstimate', { km: Math.round(s.battery * 0.6) })}
             </div>
           </div>
 
@@ -305,7 +308,7 @@ function ScooterDetail({ scooter, onBack }) {
             <div className="rounded-3xl bg-white border border-surface-border p-5">
               <div className="text-xs font-semibold text-ink-medium mb-3 flex items-center gap-2">
                 <User size={14} />
-                Закреплённый курьер
+                {t('scootersPage.detail.assignedCourierLabel')}
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-11 h-11 rounded-full bg-brand flex items-center justify-center text-ink font-bold">
@@ -313,19 +316,19 @@ function ScooterDetail({ scooter, onBack }) {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="text-sm font-semibold text-ink truncate">{s.courier}</div>
-                  <div className="text-xs text-ink-medium">Рейтинг 4.8 ★</div>
+                  <div className="text-xs text-ink-medium">{t('scootersPage.detail.ratingLabel', { rating: 4.8 })}</div>
                 </div>
-                <button className="text-xs font-semibold text-brand-dark">Открыть</button>
+                <button className="text-xs font-semibold text-brand-dark">{t('scootersPage.detail.openButton')}</button>
               </div>
               {s.rental && (
                 <div className="mt-4 pt-4 border-t border-surface-border">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs text-ink-medium">Статус аренды</span>
+                    <span className="text-xs text-ink-medium">{t('scootersPage.detail.rentalStatusLabel')}</span>
                     <RentalChip status={s.rental} daysLeft={s.daysLeft} />
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-ink-medium">Тариф</span>
-                    <span className="text-xs font-semibold text-ink">3 000 сом / неделя</span>
+                    <span className="text-xs text-ink-medium">{t('scootersPage.detail.tariffLabel')}</span>
+                    <span className="text-xs font-semibold text-ink">{t('scootersPage.detail.weeklyPriceLabel')}</span>
                   </div>
                 </div>
               )}
@@ -338,9 +341,9 @@ function ScooterDetail({ scooter, onBack }) {
               <div className="flex items-start gap-3">
                 <AlertCircle size={18} className="text-state-error flex-shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-sm font-semibold text-state-error mb-1">Скутер заблокирован</div>
+                  <div className="text-sm font-semibold text-state-error mb-1">{t('scootersPage.detail.blockedWarningTitle')}</div>
                   <div className="text-xs text-ink-medium leading-relaxed">
-                    Курьер попытался вставить чужой аккумулятор в станцию ST-02. Антифрод сработал автоматически.
+                    {t('scootersPage.detail.blockedWarningText')}
                   </div>
                 </div>
               </div>
@@ -373,6 +376,7 @@ function FilterTab({ children, active, onClick, count, color }) {
 }
 
 function StatusChip({ status }) {
+  const { t } = useTranslation('admin');
   const c = scooterStatusMap[status];
   return (
     <span
@@ -380,16 +384,17 @@ function StatusChip({ status }) {
       style={{ background: c.bg, color: c.color }}
     >
       <span className="w-1.5 h-1.5 rounded-full" style={{ background: c.color }} />
-      {c.label}
+      {t(`data:scooterStatus.${status}.label`)}
     </span>
   );
 }
 
 function RentalChip({ status, daysLeft }) {
+  const { t } = useTranslation('admin');
   const map = {
-    paid:     { label: `${daysLeft} дн осталось`, color: 'text-state-success', bg: 'bg-state-success/10' },
-    expiring: { label: `Истекает завтра`,         color: 'text-state-warning', bg: 'bg-state-warning/10' },
-    overdue:  { label: `Просрочка ${Math.abs(daysLeft)} дн`, color: 'text-state-error',   bg: 'bg-state-error/10' },
+    paid:     { label: t('scootersPage.rentalStatus.paid', { days: daysLeft }), color: 'text-state-success', bg: 'bg-state-success/10' },
+    expiring: { label: t('scootersPage.rentalStatus.expiring'),                 color: 'text-state-warning', bg: 'bg-state-warning/10' },
+    overdue:  { label: t('scootersPage.rentalStatus.overdue', { days: Math.abs(daysLeft) }), color: 'text-state-error',   bg: 'bg-state-error/10' },
   };
   const c = map[status];
   return (

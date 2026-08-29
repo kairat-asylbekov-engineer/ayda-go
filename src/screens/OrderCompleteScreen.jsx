@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Star, Clock, Navigation, Wallet, TrendingUp } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { incomingOrder } from '../mocks/data';
 
 export default function OrderCompleteScreen({ onDone }) {
+  const { t } = useTranslation('courier');
   const [showConfetti, setShowConfetti] = useState(false);
   const o = incomingOrder;
 
@@ -47,8 +49,8 @@ export default function OrderCompleteScreen({ onDone }) {
           transition={{ delay: 0.35 }}
           className="text-center mb-8"
         >
-          <h2 className="text-3xl font-bold text-ink mb-2">Заказ завершён!</h2>
-          <p className="text-sm text-ink-medium">Партнёр получит уведомление автоматически</p>
+          <h2 className="text-3xl font-bold text-ink mb-2">{t('completeScreen.title')}</h2>
+          <p className="text-sm text-ink-medium">{t('completeScreen.partnerNotified')}</p>
         </motion.div>
 
         {/* Payout card */}
@@ -64,7 +66,7 @@ export default function OrderCompleteScreen({ onDone }) {
           <div className="relative">
             <div className="flex items-center gap-2 mb-1">
               <Wallet size={14} className="text-brand" />
-              <span className="text-[11px] uppercase tracking-wider text-white/60 font-semibold">Начислено</span>
+              <span className="text-[11px] uppercase tracking-wider text-white/60 font-semibold">{t('completeScreen.credited')}</span>
             </div>
             <div className="flex items-baseline gap-2 mb-3">
               <motion.span
@@ -75,10 +77,10 @@ export default function OrderCompleteScreen({ onDone }) {
               >
                 +{o.payout}
               </motion.span>
-              <span className="text-lg text-white/70 font-semibold">сом</span>
+              <span className="text-lg text-white/70 font-semibold">{t('data:units.som')}</span>
             </div>
             <div className="text-xs text-white/60">
-              Зачислено на ваш баланс. Выплата — по расписанию каждый вторник.
+              {t('completeScreen.creditedNote')}
             </div>
           </div>
         </motion.div>
@@ -91,9 +93,9 @@ export default function OrderCompleteScreen({ onDone }) {
           className="w-full rounded-3xl bg-white border border-surface-border p-4 mb-4"
         >
           <div className="grid grid-cols-3 gap-3">
-            <SummaryStat icon={<Navigation size={14} />} value={`${o.distance}`} unit="км" label="Расстояние" />
-            <SummaryStat icon={<Clock size={14} />} value="16" unit="мин" label="Время" />
-            <SummaryStat icon={<TrendingUp size={14} />} value="+5" unit="🎯" label="Опыт" />
+            <SummaryStat icon={<Navigation size={14} />} value={`${o.distance}`} unit={t('completeScreen.unitKm')} label={t('completeScreen.stats.distance')} />
+            <SummaryStat icon={<Clock size={14} />} value="16" unit={t('completeScreen.unitMin')} label={t('completeScreen.stats.time')} />
+            <SummaryStat icon={<TrendingUp size={14} />} value="+5" unit="🎯" label={t('completeScreen.stats.experience')} />
           </div>
         </motion.div>
 
@@ -104,7 +106,7 @@ export default function OrderCompleteScreen({ onDone }) {
           transition={{ delay: 0.85 }}
           className="w-full rounded-3xl bg-white border border-surface-border p-4 mb-6"
         >
-          <div className="text-xs text-ink-medium mb-2 text-center">Оцените получателя</div>
+          <div className="text-xs text-ink-medium mb-2 text-center">{t('completeScreen.rateRecipient')}</div>
           <div className="flex justify-center gap-2">
             {[1,2,3,4,5].map(i => (
               <button key={i} className="p-1 hover:scale-110 transition-transform">
@@ -126,7 +128,7 @@ export default function OrderCompleteScreen({ onDone }) {
           onClick={onDone}
           className="w-full h-14 rounded-2xl bg-brand text-ink font-bold text-base hover:bg-brand-dark transition-colors"
         >
-          Продолжить работу
+          {t('completeScreen.continueWork')}
         </button>
       </motion.div>
     </div>

@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Play, RotateCcw } from 'lucide-react';
 import PhoneFrame from '../components/PhoneFrame';
+import LanguageSwitcher from '../components/LanguageSwitcher';
 import HomeScreen from '../screens/HomeScreen';
 import StationsMapScreen from '../screens/StationsMapScreen';
 import QRScanScreen from '../screens/QRScanScreen';
@@ -16,14 +18,10 @@ const SCREENS = {
   exchange: BatteryExchangeScreen,
 };
 
-const SCREEN_META = {
-  home: { title: 'Главный экран', desc: 'Статус аренды, управление скутером, аккумулятор' },
-  stations: { title: 'Карта станций', desc: 'Все станции замены аккумуляторов в Бишкеке' },
-  scan: { title: 'Сканирование QR', desc: 'Курьер сканирует QR-код на корпусе станции' },
-  exchange: { title: 'Замена аккумулятора', desc: 'Обмен через одну ячейку + антифрод-проверка' },
-};
+const SCREEN_KEYS = ['home', 'stations', 'scan', 'exchange'];
 
 export default function CourierAppFlow() {
+  const { t } = useTranslation('courier');
   const [screen, setScreen] = useState('home');
   const [selectedStation, setSelectedStation] = useState(null);
 
@@ -40,7 +38,7 @@ export default function CourierAppFlow() {
   const goExchange = () => setScreen('exchange');
 
   const Screen = SCREENS[screen];
-  const meta = SCREEN_META[screen];
+  const meta = { title: t(`flow.screens.${screen}.title`), desc: t(`flow.screens.${screen}.desc`) };
 
   const screenProps = {
     home: { onNavigate: navigate },
@@ -59,11 +57,12 @@ export default function CourierAppFlow() {
               <ArrowLeft size={16} className="text-ink" />
             </Link>
             <div>
-              <div className="text-[11px] font-semibold text-ink-light uppercase tracking-wider">Мобильное приложение курьера</div>
-              <div className="text-sm font-semibold text-ink">Flow 2 + Flow 3 · Управление + Замена аккумулятора</div>
+              <div className="text-[11px] font-semibold text-ink-light uppercase tracking-wider">{t('flow.headerTag')}</div>
+              <div className="text-sm font-semibold text-ink">{t('flow.headerTitle')}</div>
             </div>
           </div>
           <div className="flex items-center gap-3">
+            <LanguageSwitcher />
             <img src="/logo.png" alt="" className="h-9" />
           </div>
         </div>
@@ -83,7 +82,7 @@ export default function CourierAppFlow() {
             >
               <div className="inline-flex items-center gap-2 rounded-full bg-brand-bg border border-brand/30 px-3 py-1 mb-3">
                 <span className="text-[11px] font-semibold text-ink uppercase tracking-wider">
-                  Экран {Object.keys(SCREENS).indexOf(screen) + 1} из {Object.keys(SCREENS).length}
+                  {t('flow.screenCounter', { current: Object.keys(SCREENS).indexOf(screen) + 1, total: Object.keys(SCREENS).length })}
                 </span>
               </div>
               <h2 className="text-3xl font-bold text-ink mb-3">{meta.title}</h2>
@@ -93,7 +92,7 @@ export default function CourierAppFlow() {
 
               {/* Flow steps navigator */}
               <div className="mt-8 space-y-2 max-w-sm lg:ml-auto">
-                {Object.entries(SCREEN_META).map(([key, m], i) => (
+                {SCREEN_KEYS.map((key, i) => (
                   <button
                     key={key}
                     onClick={() => setScreen(key)}
@@ -110,10 +109,10 @@ export default function CourierAppFlow() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className={`text-sm font-semibold ${screen === key ? 'text-white' : 'text-ink'}`}>
-                        {m.title}
+                        {t(`flow.screens.${key}.title`)}
                       </div>
                       <div className={`text-xs truncate ${screen === key ? 'text-white/60' : 'text-ink-medium'}`}>
-                        {m.desc}
+                        {t(`flow.screens.${key}.desc`)}
                       </div>
                     </div>
                   </button>
@@ -148,40 +147,30 @@ export default function CourierAppFlow() {
               <div className="w-8 h-8 rounded-lg bg-brand-bg flex items-center justify-center">
                 <Play size={14} className="text-brand-dark" fill="currentColor" />
               </div>
-              <div className="text-sm font-semibold text-ink">Как смотреть демо</div>
+              <div className="text-sm font-semibold text-ink">{t('flow.howToDemo')}</div>
             </div>
             <ul className="space-y-2 text-sm text-ink-medium">
-              <li className="flex gap-2">
-                <span className="text-brand-dark font-bold">1.</span>
-                На главном экране нажмите «Заменить аккумулятор» или таб «Станции»
-              </li>
-              <li className="flex gap-2">
-                <span className="text-brand-dark font-bold">2.</span>
-                Выберите станцию на карте, тапните «Сканировать QR»
-              </li>
-              <li className="flex gap-2">
-                <span className="text-brand-dark font-bold">3.</span>
-                Экран сканирования сработает автоматически через 2 секунды
-              </li>
-              <li className="flex gap-2">
-                <span className="text-brand-dark font-bold">4.</span>
-                Пройдите 5 шагов замены аккумулятора со всеми анимациями
-              </li>
+              {t('flow.steps', { returnObjects: true }).map((step, i) => (
+                <li key={i} className="flex gap-2">
+                  <span className="text-brand-dark font-bold">{i + 1}.</span>
+                  {step}
+                </li>
+              ))}
             </ul>
             <button
               onClick={() => setScreen('home')}
               className="mt-4 w-full py-2.5 rounded-xl border border-surface-border text-sm font-semibold text-ink hover:bg-surface-soft transition-colors flex items-center justify-center gap-2"
             >
               <RotateCcw size={14} />
-              Начать сначала
+              {t('flow.restart')}
             </button>
           </div>
 
           <div className="mt-4 rounded-3xl bg-ink text-white p-5 max-w-sm">
-            <div className="text-[11px] uppercase tracking-wider text-brand font-semibold mb-2">Ключевая механика</div>
-            <div className="text-sm font-semibold mb-2">Антифрод-связка аккумулятора</div>
+            <div className="text-[11px] uppercase tracking-wider text-brand font-semibold mb-2">{t('flow.keyMechanicLabel')}</div>
+            <div className="text-sm font-semibold mb-2">{t('flow.keyMechanicTitle')}</div>
             <div className="text-xs text-white/70 leading-relaxed">
-              При установке аккумулятора его ID автоматически связывается с ID скутера. Если курьер попытается положить в станцию чужой аккумулятор — ячейка заблокируется, оператор получит алерт, курьер получит штраф.
+              {t('flow.keyMechanicText')}
             </div>
           </div>
         </div>

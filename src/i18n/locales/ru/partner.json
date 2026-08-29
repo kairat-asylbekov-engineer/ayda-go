@@ -1,0 +1,218 @@
+{
+  "nav": {
+    "dashboard": "Обзор",
+    "orders": "Заказы",
+    "create": "Создать заказ",
+    "balance": "Баланс",
+    "api": "API и вебхуки",
+    "reports": "Отчёты",
+    "settings": "Настройки"
+  },
+  "cabinetLabel": "Партнёрский кабинет",
+  "poweredBy": "Работает на",
+  "balanceLabel": "Баланс",
+  "topUp": "+ Пополнить",
+  "environment": "Production",
+  "searchPlaceholder": "Поиск заказа по ID...",
+  "app": {
+    "dashboard": { "title": "Обзор", "subtitle": "Партнёрский кабинет · Zoomart" },
+    "orders": { "title": "Мои заказы", "subtitle": "Flow 15 · Мониторинг заказов" },
+    "create": { "title": "Создать заказ", "subtitle": "Flow 14 · Новая доставка" },
+    "balance": { "title": "Баланс и платежи", "subtitle": "Пополнение и история" }
+  },
+  "dashboardPage": {
+    "welcome": "Добро пожаловать,",
+    "createOrder": "Создать заказ",
+    "allOrders": "Все заказы",
+    "heroStats": {
+      "todayOrders": "Сегодня заказов",
+      "weekOrders": "За неделю",
+      "successRate": "Успешно доставлено"
+    },
+    "avgDeliveryTime": {
+      "title": "Среднее время доставки",
+      "unit": "мин",
+      "caption": "быстрее, чем в июле"
+    },
+    "monthlySavings": {
+      "title": "Сэкономлено за месяц",
+      "unit": "сом",
+      "caption": "против своего курьера"
+    },
+    "activeOrdersSection": {
+      "eyebrow": "В работе прямо сейчас",
+      "title": "Активные заказы"
+    },
+    "recentDeliveredSection": {
+      "eyebrow": "Успешные доставки",
+      "title": "Последние завершённые",
+      "viewAll": "Все"
+    },
+    "table": {
+      "id": "ID",
+      "recipient": "Получатель",
+      "courier": "Курьер",
+      "cost": "Стоимость",
+      "time": "Время"
+    },
+    "apiCard": {
+      "title": "API интеграция",
+      "description": "Автоматизируйте создание заказов из вашей CRM или сайта.",
+      "cta": "Открыть документацию"
+    },
+    "miniStat": {
+      "courier": "Курьер",
+      "eta": "ETA",
+      "amount": "Сумма"
+    }
+  },
+  "ordersPage": {
+    "filters": {
+      "all": "Все",
+      "active": "Активные",
+      "delivered": "Доставлены",
+      "cancelled": "Отменены"
+    },
+    "newOrder": "+ Новый заказ",
+    "table": {
+      "idTime": "ID / Время",
+      "recipient": "Получатель",
+      "courier": "Курьер",
+      "status": "Статус",
+      "tariff": "Тариф",
+      "cost": "Сумма"
+    },
+    "detail": {
+      "contactSupport": "Связаться с поддержкой",
+      "cancelOrder": "Отменить заказ",
+      "createdAtLine": "Создан в {{time}} · Тариф «{{tariff}}»",
+      "realtime": "В реальном времени",
+      "routeTitle": "Маршрут курьера",
+      "pointA": "Магазин",
+      "pointB": "Получатель",
+      "distanceValue": "{{value}} км",
+      "distanceLabel": "Расстояние",
+      "etaLabel": "ETA",
+      "costLabel": "Стоимость",
+      "publicTracking": "Публичный трекинг",
+      "publicTrackingDesc": "Отправьте эту ссылку получателю, чтобы он видел статус в реальном времени",
+      "courierTitle": "Курьер Ayda Go",
+      "call": "Позвонить",
+      "message": "Написать",
+      "recipientTitle": "Получатель",
+      "deliveryAddress": "Адрес доставки",
+      "recipientPin": "PIN получателя",
+      "timelineEyebrow": "Хронология",
+      "timelineTitle": "Что происходит с заказом",
+      "inProgress": "В процессе"
+    }
+  },
+  "createOrderPage": {
+    "sections": {
+      "pickup": "Откуда забрать",
+      "dropoff": "Куда доставить",
+      "cargo": "Груз",
+      "tariff": "Тариф",
+      "extra": "Дополнительно"
+    },
+    "fields": {
+      "pickupAddress": "Адрес забора",
+      "contactPerson": "Контактное лицо",
+      "phone": "Телефон",
+      "dropoffAddress": "Адрес доставки",
+      "dropoffAddressPlaceholder": "Начните вводить адрес...",
+      "recipientName": "ФИО получателя",
+      "recipientNamePlaceholder": "Например, Марат Осмонов",
+      "recipientPhone": "Телефон получателя",
+      "cargoType": "Тип груза",
+      "cargoTypePlaceholder": "Выберите",
+      "itemValue": "Стоимость товара, сом",
+      "itemValueHint": "Для страховки",
+      "comment": "Комментарий для курьера",
+      "commentPlaceholder": "Например: позвонить за 5 минут до прибытия"
+    },
+    "cargoTypes": ["Продукты", "Одежда", "Электроника", "Документы", "Другое"],
+    "options": {
+      "pinTitle": "PIN получателя",
+      "pinDescription": "Курьер введёт 4-значный код от получателя. Для товаров с повышенной защитой.",
+      "pinBadge": "Рекомендуется для товаров > 3 000 с",
+      "insuranceTitle": "Страхование груза",
+      "insuranceDescription": "Компенсация до 30 000 сом при повреждении или потере товара.",
+      "insurancePrice": "+50 сом"
+    },
+    "preview": {
+      "eyebrow": "Предпросмотр",
+      "title": "Маршрут доставки",
+      "emptyStateLine1": "Введите адрес доставки —",
+      "emptyStateLine2": "покажем маршрут и стоимость"
+    },
+    "priceBreakdown": {
+      "title": "Расчёт стоимости",
+      "baseRate": "Базовая ставка ({{tariff}})",
+      "distanceLabel": "Расстояние {{distance}} км",
+      "insurance": "Страхование",
+      "total": "Итого",
+      "debitNote": "Списание с баланса после назначения курьера",
+      "balanceAfterLabel": "Баланс после списания",
+      "emptyState": "Заполните адрес доставки, чтобы увидеть расчёт"
+    },
+    "estimate": {
+      "couriersNearby": "Свободных курьеров рядом: 8",
+      "assignTime": "Ожидаемое время назначения: ~2 минуты"
+    },
+    "submit": {
+      "creating": "Создаём заказ...",
+      "create": "Создать заказ"
+    },
+    "success": {
+      "title": "Заказ создан!",
+      "description": "Ищем ближайшего свободного курьера. Обычно занимает 1-2 минуты.",
+      "orderId": "ID заказа",
+      "debited": "Списано с баланса",
+      "goToOrder": "Перейти к заказу"
+    },
+    "tariffCard": {
+      "fromPrice": "от"
+    }
+  },
+  "balancePage": {
+    "currentBalance": "Текущий баланс",
+    "stats": {
+      "monthlySpend": "Потрачено за месяц",
+      "avgCheck": "Средний чек",
+      "partnerTariff": "Тариф партнёра",
+      "partnerTariffValue": "Стандарт B2B"
+    },
+    "topUpBalance": "Пополнить баланс",
+    "history": {
+      "eyebrow": "История операций",
+      "title": "Последние транзакции"
+    },
+    "autoTopup": {
+      "badge": "Автопополнение",
+      "title": "Не остаться без баланса в пиковые часы",
+      "description": "Настройте автоматическое пополнение при снижении баланса до порога",
+      "configure": "Настроить"
+    },
+    "paymentMethods": {
+      "title": "Способы оплаты",
+      "bankAccount": "Расчётный счёт",
+      "cashOffice": "Наличные в офисе",
+      "default": "По умолчанию"
+    },
+    "modal": {
+      "success": "Баланс пополнен",
+      "title": "Пополнение баланса",
+      "subtitle": "На какую сумму?",
+      "otherAmount": "Другая сумма",
+      "paymentMethod": "Способ оплаты",
+      "processing": "Обработка платежа...",
+      "submit": "Пополнить на {{amount}} {{unit}}"
+    },
+    "transactions": {
+      "topupVia": "Пополнение через {{method}}",
+      "deliveryOrder": "Доставка {{orderId}}",
+      "balancePrefix": "баланс:"
+    }
+  }
+}

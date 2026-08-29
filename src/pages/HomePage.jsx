@@ -1,52 +1,26 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { Smartphone, Monitor, Users, ArrowRight, Check, Clock } from 'lucide-react';
+import LanguageSwitcher from '../components/LanguageSwitcher';
 
-const prototypes = [
-  {
-    id: 'courier',
-    title: 'Мобильное приложение курьера',
-    subtitle: 'Flow 2 + Flow 3',
-    description: 'Управление скутером, карта станций замены, сканирование QR, замена аккумулятора с антифродом.',
-    icon: Smartphone,
-    status: 'ready',
-    href: '/courier',
-    tags: ['Flutter → веб-демо', 'Mobile 390×844'],
-  },
-  {
-    id: 'delivery',
-    title: 'Режим «Работа» — доставка',
-    subtitle: 'Flow 5',
-    description: 'Приём заказов, движение по маршруту с картой, фото товара и PIN получателя.',
-    icon: Smartphone,
-    status: 'ready',
-    href: '/courier/work',
-    tags: ['Flutter → веб-демо', 'Mobile 390×844'],
-  },
-  {
-    id: 'admin',
-    title: 'Веб-админка Ayda Go',
-    subtitle: 'Flow 7 + Flow 9 + Flow 10',
-    description: 'Дашборд, курьеры, скутеры с GPS-трекингом, мониторинг станций замены аккумуляторов.',
-    icon: Monitor,
-    status: 'ready',
-    href: '/admin',
-    tags: ['Desktop'],
-  },
-  {
-    id: 'partner',
-    title: 'Партнёрский кабинет',
-    subtitle: 'Flow 14 + Flow 15 + Flow 16',
-    description: 'Создание заказов доставки, мониторинг активных заказов с картой и timeline, пополнение баланса.',
-    icon: Users,
-    status: 'ready',
-    href: '/partner',
-    tags: ['Desktop', 'От лица партнёра Zoomart'],
-  },
+const PROTOTYPE_META = [
+  { id: 'courier', subtitle: 'Flow 2 + Flow 3', icon: Smartphone, status: 'ready', href: '/courier' },
+  { id: 'delivery', subtitle: 'Flow 5', icon: Smartphone, status: 'ready', href: '/courier/work' },
+  { id: 'admin', subtitle: 'Flow 7 + Flow 9 + Flow 10', icon: Monitor, status: 'ready', href: '/admin' },
+  { id: 'partner', subtitle: 'Flow 14 + Flow 15 + Flow 16', icon: Users, status: 'ready', href: '/partner' },
 ];
 
 export default function HomePage() {
+  const { t } = useTranslation('home');
+  const prototypes = PROTOTYPE_META.map(meta => ({
+    ...meta,
+    title: t(`prototypes.${meta.id}.title`),
+    description: t(`prototypes.${meta.id}.description`),
+    tags: t(`prototypes.${meta.id}.tags`, { returnObjects: true }),
+  }));
+
   return (
     <div className="min-h-screen bg-surface-soft">
       {/* Header */}
@@ -55,8 +29,11 @@ export default function HomePage() {
           <div className="flex items-center gap-3">
             <img src="/logo.png" alt="Ayda Go" className="h-10" />
           </div>
-          <div className="text-xs text-ink-medium">
-            Прототипы · Genesis Hub
+          <div className="flex items-center gap-4">
+            <div className="text-xs text-ink-medium">
+              {t('headerTag')}
+            </div>
+            <LanguageSwitcher />
           </div>
         </div>
       </div>
@@ -70,14 +47,14 @@ export default function HomePage() {
         >
           <div className="inline-flex items-center gap-2 rounded-full bg-brand-bg border border-brand/30 px-3 py-1 mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-brand-dark" />
-            <span className="text-[11px] font-semibold text-ink uppercase tracking-wider">Интерактивные прототипы</span>
+            <span className="text-[11px] font-semibold text-ink uppercase tracking-wider">{t('badge')}</span>
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-ink mb-4 leading-tight">
-            Как будет работать <br/>
-            <span className="bg-brand px-2 rounded-lg">платформа Ayda Go</span>
+            {t('titleLine1')} <br/>
+            <span className="bg-brand px-2 rounded-lg">{t('titleHighlight')}</span>
           </h1>
           <p className="text-ink-medium text-lg max-w-2xl">
-            Кликабельные прототипы на моковых данных. Мобильное приложение курьера — mobile-first, админка и партнёрский кабинет — desktop.
+            {t('subtitle')}
           </p>
         </motion.div>
       </div>
@@ -92,13 +69,14 @@ export default function HomePage() {
       </div>
 
       <div className="text-center pb-8 text-xs text-ink-light">
-        Genesis Hub · 2026
+        {t('footer')}
       </div>
     </div>
   );
 }
 
 function PrototypeCard({ proto, index }) {
+  const { t } = useTranslation('home');
   const Icon = proto.icon;
   const isReady = proto.status === 'ready';
 
@@ -123,12 +101,12 @@ function PrototypeCard({ proto, index }) {
         {isReady ? (
           <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-state-success bg-state-success/10 px-2.5 py-1 rounded-full">
             <Check size={12} />
-            Готов
+            {t('statusReady')}
           </span>
         ) : (
           <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-medium bg-surface-soft px-2.5 py-1 rounded-full">
             <Clock size={12} />
-            В очереди
+            {t('statusQueued')}
           </span>
         )}
       </div>
@@ -149,7 +127,7 @@ function PrototypeCard({ proto, index }) {
         </div>
         {isReady && (
           <div className="flex items-center gap-1 text-xs font-semibold text-ink">
-            Открыть
+            {t('open')}
             <ArrowRight size={14} />
           </div>
         )}

@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import {
   MapPin, User, Phone, Package, MessageSquare, Zap, Clock,
   Check, Info, ShieldCheck, Wallet, ArrowRight, Sparkles
@@ -7,6 +8,7 @@ import {
 import { tariffs, partner } from '../../mocks/data';
 
 export default function CreateOrderPage({ onCreated, onNav }) {
+  const { t } = useTranslation('partner');
   const [tariff, setTariff] = useState('standard');
   const [requirePin, setRequirePin] = useState(false);
   const [insurance, setInsurance] = useState(false);
@@ -25,9 +27,11 @@ export default function CreateOrderPage({ onCreated, onNav }) {
   const [creating, setCreating] = useState(false);
   const [created, setCreated] = useState(false);
 
+  const cargoTypeOptions = t('createOrderPage.cargoTypes', { returnObjects: true });
+
   // Simulated distance calculation
   const distance = form.dropoffAddress.length > 5 ? 3.4 : 0;
-  const activeTariff = tariffs.find(t => t.id === tariff);
+  const activeTariff = tariffs.find(t2 => t2.id === tariff);
   const basePrice = activeTariff.basePrice;
   const distancePrice = Math.round(distance * 25);
   const insurancePrice = insurance ? 50 : 0;
@@ -51,9 +55,9 @@ export default function CreateOrderPage({ onCreated, onNav }) {
       {/* Left: Form */}
       <div className="space-y-4">
         {/* Section: Pickup */}
-        <FormSection number="1" title="Откуда забрать" icon={<MapPin size={16} />} color="#f5ca49">
+        <FormSection number="1" title={t('createOrderPage.sections.pickup')} icon={<MapPin size={16} />} color="#f5ca49">
           <div className="grid grid-cols-1 gap-3">
-            <Field label="Адрес забора" required>
+            <Field label={t('createOrderPage.fields.pickupAddress')} required>
               <input
                 type="text"
                 value={form.pickupAddress}
@@ -62,7 +66,7 @@ export default function CreateOrderPage({ onCreated, onNav }) {
               />
             </Field>
             <div className="grid grid-cols-2 gap-3">
-              <Field label="Контактное лицо">
+              <Field label={t('createOrderPage.fields.contactPerson')}>
                 <input
                   type="text"
                   value={form.pickupContact}
@@ -70,7 +74,7 @@ export default function CreateOrderPage({ onCreated, onNav }) {
                   className="input"
                 />
               </Field>
-              <Field label="Телефон">
+              <Field label={t('createOrderPage.fields.phone')}>
                 <input
                   type="text"
                   value={form.pickupPhone}
@@ -83,28 +87,28 @@ export default function CreateOrderPage({ onCreated, onNav }) {
         </FormSection>
 
         {/* Section: Dropoff */}
-        <FormSection number="2" title="Куда доставить" icon={<MapPin size={16} />} color="#27ae60">
+        <FormSection number="2" title={t('createOrderPage.sections.dropoff')} icon={<MapPin size={16} />} color="#27ae60">
           <div className="grid grid-cols-1 gap-3">
-            <Field label="Адрес доставки" required>
+            <Field label={t('createOrderPage.fields.dropoffAddress')} required>
               <input
                 type="text"
                 value={form.dropoffAddress}
                 onChange={e => setForm({ ...form, dropoffAddress: e.target.value })}
-                placeholder="Начните вводить адрес..."
+                placeholder={t('createOrderPage.fields.dropoffAddressPlaceholder')}
                 className="input"
               />
             </Field>
             <div className="grid grid-cols-2 gap-3">
-              <Field label="ФИО получателя" required>
+              <Field label={t('createOrderPage.fields.recipientName')} required>
                 <input
                   type="text"
                   value={form.dropoffName}
                   onChange={e => setForm({ ...form, dropoffName: e.target.value })}
-                  placeholder="Например, Марат Осмонов"
+                  placeholder={t('createOrderPage.fields.recipientNamePlaceholder')}
                   className="input"
                 />
               </Field>
-              <Field label="Телефон получателя" required>
+              <Field label={t('createOrderPage.fields.recipientPhone')} required>
                 <input
                   type="text"
                   value={form.dropoffPhone}
@@ -118,24 +122,22 @@ export default function CreateOrderPage({ onCreated, onNav }) {
         </FormSection>
 
         {/* Section: Cargo */}
-        <FormSection number="3" title="Груз" icon={<Package size={16} />}>
+        <FormSection number="3" title={t('createOrderPage.sections.cargo')} icon={<Package size={16} />}>
           <div className="grid grid-cols-1 gap-3">
             <div className="grid grid-cols-2 gap-3">
-              <Field label="Тип груза">
+              <Field label={t('createOrderPage.fields.cargoType')}>
                 <select
                   value={form.cargoType}
                   onChange={e => setForm({ ...form, cargoType: e.target.value })}
                   className="input"
                 >
-                  <option value="">Выберите</option>
-                  <option>Продукты</option>
-                  <option>Одежда</option>
-                  <option>Электроника</option>
-                  <option>Документы</option>
-                  <option>Другое</option>
+                  <option value="">{t('createOrderPage.fields.cargoTypePlaceholder')}</option>
+                  {cargoTypeOptions.map(opt => (
+                    <option key={opt}>{opt}</option>
+                  ))}
                 </select>
               </Field>
-              <Field label="Стоимость товара, сом" hint="Для страховки">
+              <Field label={t('createOrderPage.fields.itemValue')} hint={t('createOrderPage.fields.itemValueHint')}>
                 <input
                   type="text"
                   value={form.itemValue}
@@ -145,12 +147,12 @@ export default function CreateOrderPage({ onCreated, onNav }) {
                 />
               </Field>
             </div>
-            <Field label="Комментарий для курьера">
+            <Field label={t('createOrderPage.fields.comment')}>
               <textarea
                 value={form.comment}
                 onChange={e => setForm({ ...form, comment: e.target.value })}
                 rows={2}
-                placeholder="Например: позвонить за 5 минут до прибытия"
+                placeholder={t('createOrderPage.fields.commentPlaceholder')}
                 className="input resize-none"
               />
             </Field>
@@ -158,37 +160,37 @@ export default function CreateOrderPage({ onCreated, onNav }) {
         </FormSection>
 
         {/* Section: Tariff */}
-        <FormSection number="4" title="Тариф" icon={<Zap size={16} />}>
+        <FormSection number="4" title={t('createOrderPage.sections.tariff')} icon={<Zap size={16} />}>
           <div className="grid grid-cols-3 gap-3">
-            {tariffs.map(t => (
+            {tariffs.map(tf => (
               <TariffCard
-                key={t.id}
-                tariff={t}
-                selected={tariff === t.id}
-                onClick={() => setTariff(t.id)}
+                key={tf.id}
+                tariff={tf}
+                selected={tariff === tf.id}
+                onClick={() => setTariff(tf.id)}
               />
             ))}
           </div>
         </FormSection>
 
         {/* Section: Options */}
-        <FormSection number="5" title="Дополнительно" icon={<ShieldCheck size={16} />}>
+        <FormSection number="5" title={t('createOrderPage.sections.extra')} icon={<ShieldCheck size={16} />}>
           <div className="grid grid-cols-1 gap-2">
             <OptionToggle
               icon={<ShieldCheck size={14} />}
-              title="PIN получателя"
-              description="Курьер введёт 4-значный код от получателя. Для товаров с повышенной защитой."
+              title={t('createOrderPage.options.pinTitle')}
+              description={t('createOrderPage.options.pinDescription')}
               value={requirePin}
               onChange={setRequirePin}
-              badge="Рекомендуется для товаров > 3 000 с"
+              badge={t('createOrderPage.options.pinBadge')}
             />
             <OptionToggle
               icon={<ShieldCheck size={14} />}
-              title="Страхование груза"
-              description="Компенсация до 30 000 сом при повреждении или потере товара."
+              title={t('createOrderPage.options.insuranceTitle')}
+              description={t('createOrderPage.options.insuranceDescription')}
               value={insurance}
               onChange={setInsurance}
-              price="+50 сом"
+              price={t('createOrderPage.options.insurancePrice')}
             />
           </div>
         </FormSection>
@@ -199,8 +201,8 @@ export default function CreateOrderPage({ onCreated, onNav }) {
         {/* Preview map */}
         <div className="rounded-3xl bg-white border border-surface-border overflow-hidden">
           <div className="p-4 border-b border-surface-border">
-            <div className="text-xs text-ink-medium mb-0.5">Предпросмотр</div>
-            <div className="text-sm font-bold text-ink">Маршрут доставки</div>
+            <div className="text-xs text-ink-medium mb-0.5">{t('createOrderPage.preview.eyebrow')}</div>
+            <div className="text-sm font-bold text-ink">{t('createOrderPage.preview.title')}</div>
           </div>
 
           <div className="relative h-40 map-grid overflow-hidden">
@@ -250,8 +252,8 @@ export default function CreateOrderPage({ onCreated, onNav }) {
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="text-center px-6">
                   <div className="text-[11px] text-ink-medium">
-                    Введите адрес доставки —<br/>
-                    покажем маршрут и стоимость
+                    {t('createOrderPage.preview.emptyStateLine1')}<br/>
+                    {t('createOrderPage.preview.emptyStateLine2')}
                   </div>
                 </div>
               </div>
@@ -262,19 +264,19 @@ export default function CreateOrderPage({ onCreated, onNav }) {
         {/* Price breakdown */}
         <div className="rounded-3xl bg-white border border-surface-border p-5">
           <div className="text-xs text-ink-medium mb-3 font-semibold uppercase tracking-wider">
-            Расчёт стоимости
+            {t('createOrderPage.priceBreakdown.title')}
           </div>
 
           {distance > 0 ? (
             <>
               <div className="space-y-2 mb-3">
-                <PriceRow label={`Базовая ставка (${activeTariff.label})`} value={`${basePrice} сом`} />
-                <PriceRow label={`Расстояние ${distance} км`} value={`${distancePrice} сом`} />
-                {insurance && <PriceRow label="Страхование" value={`${insurancePrice} сом`} />}
+                <PriceRow label={t('createOrderPage.priceBreakdown.baseRate', { tariff: t(`data:tariffs.${activeTariff.id}.label`) })} value={`${basePrice} ${t('data:units.som')}`} />
+                <PriceRow label={t('createOrderPage.priceBreakdown.distanceLabel', { distance })} value={`${distancePrice} ${t('data:units.som')}`} />
+                {insurance && <PriceRow label={t('createOrderPage.priceBreakdown.insurance')} value={`${insurancePrice} ${t('data:units.som')}`} />}
               </div>
               <div className="pt-3 border-t border-surface-border">
                 <div className="flex items-baseline justify-between">
-                  <span className="text-sm font-semibold text-ink">Итого</span>
+                  <span className="text-sm font-semibold text-ink">{t('createOrderPage.priceBreakdown.total')}</span>
                   <div className="flex items-baseline gap-1">
                     <motion.span
                       key={total}
@@ -285,26 +287,26 @@ export default function CreateOrderPage({ onCreated, onNav }) {
                     >
                       {total}
                     </motion.span>
-                    <span className="text-sm text-ink-medium font-semibold">сом</span>
+                    <span className="text-sm text-ink-medium font-semibold">{t('data:units.som')}</span>
                   </div>
                 </div>
                 <div className="text-[11px] text-ink-medium mt-1">
-                  Списание с баланса после назначения курьера
+                  {t('createOrderPage.priceBreakdown.debitNote')}
                 </div>
               </div>
 
               {/* Balance check */}
               <div className="mt-4 flex items-center gap-2 rounded-xl bg-surface-soft px-3 py-2">
                 <Wallet size={14} className="text-ink-medium" />
-                <div className="flex-1 text-[11px] text-ink-medium">Баланс после списания</div>
+                <div className="flex-1 text-[11px] text-ink-medium">{t('createOrderPage.priceBreakdown.balanceAfterLabel')}</div>
                 <div className="text-xs font-bold text-ink tabular-nums">
-                  {(partner.balance - total).toLocaleString('ru-RU')} с
+                  {(partner.balance - total).toLocaleString('ru-RU')} {t('data:units.som')}
                 </div>
               </div>
             </>
           ) : (
             <div className="text-xs text-ink-medium italic py-2">
-              Заполните адрес доставки, чтобы увидеть расчёт
+              {t('createOrderPage.priceBreakdown.emptyState')}
             </div>
           )}
         </div>
@@ -314,10 +316,10 @@ export default function CreateOrderPage({ onCreated, onNav }) {
           <div className="rounded-2xl bg-brand-bg border border-brand/30 p-4">
             <div className="flex items-center gap-2 mb-1">
               <Sparkles size={14} className="text-brand-dark" />
-              <span className="text-xs font-bold text-ink">Свободных курьеров рядом: 8</span>
+              <span className="text-xs font-bold text-ink">{t('createOrderPage.estimate.couriersNearby')}</span>
             </div>
             <div className="text-[11px] text-ink-medium">
-              Ожидаемое время назначения: ~2 минуты
+              {t('createOrderPage.estimate.assignTime')}
             </div>
           </div>
         )}
@@ -331,11 +333,11 @@ export default function CreateOrderPage({ onCreated, onNav }) {
           {creating ? (
             <>
               <div className="w-4 h-4 border-2 border-ink/30 border-t-ink rounded-full animate-spin" />
-              Создаём заказ...
+              {t('createOrderPage.submit.creating')}
             </>
           ) : (
             <>
-              Создать заказ
+              {t('createOrderPage.submit.create')}
               <ArrowRight size={18} />
             </>
           )}
@@ -372,6 +374,7 @@ export default function CreateOrderPage({ onCreated, onNav }) {
 
 // ─── Success screen ───
 function OrderCreatedSuccess({ onDone, total }) {
+  const { t } = useTranslation('partner');
   return (
     <div className="min-h-[60vh] flex items-center justify-center">
       <div className="max-w-md text-center">
@@ -399,7 +402,7 @@ function OrderCreatedSuccess({ onDone, total }) {
           transition={{ delay: 0.3 }}
           className="text-3xl font-bold text-ink mb-2"
         >
-          Заказ создан!
+          {t('createOrderPage.success.title')}
         </motion.h1>
 
         <motion.p
@@ -408,7 +411,7 @@ function OrderCreatedSuccess({ onDone, total }) {
           transition={{ delay: 0.4 }}
           className="text-sm text-ink-medium mb-6"
         >
-          Ищем ближайшего свободного курьера. Обычно занимает 1-2 минуты.
+          {t('createOrderPage.success.description')}
         </motion.p>
 
         <motion.div
@@ -418,12 +421,12 @@ function OrderCreatedSuccess({ onDone, total }) {
           className="rounded-2xl bg-white border border-surface-border p-4 mb-6"
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-ink-medium">ID заказа</span>
+            <span className="text-xs text-ink-medium">{t('createOrderPage.success.orderId')}</span>
             <span className="font-mono text-xs font-semibold text-ink">ORD-24892</span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-xs text-ink-medium">Списано с баланса</span>
-            <span className="text-sm font-bold text-ink">{total} сом</span>
+            <span className="text-xs text-ink-medium">{t('createOrderPage.success.debited')}</span>
+            <span className="text-sm font-bold text-ink">{total} {t('data:units.som')}</span>
           </div>
         </motion.div>
 
@@ -434,7 +437,7 @@ function OrderCreatedSuccess({ onDone, total }) {
           onClick={onDone}
           className="w-full h-12 rounded-xl bg-ink text-white font-semibold text-sm hover:bg-ink-soft transition-colors"
         >
-          Перейти к заказу
+          {t('createOrderPage.success.goToOrder')}
         </motion.button>
       </div>
     </div>
@@ -480,6 +483,7 @@ function Field({ label, required, hint, children }) {
 }
 
 function TariffCard({ tariff, selected, onClick }) {
+  const { t } = useTranslation('partner');
   return (
     <button
       onClick={onClick}
@@ -490,7 +494,7 @@ function TariffCard({ tariff, selected, onClick }) {
       }`}
     >
       <div className="flex items-start justify-between mb-2">
-        <div className="text-sm font-bold text-ink">{tariff.label}</div>
+        <div className="text-sm font-bold text-ink">{t(`data:tariffs.${tariff.id}.label`)}</div>
         <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
           selected ? 'border-brand-dark bg-brand-dark' : 'border-surface-border'
         }`}>
@@ -499,10 +503,10 @@ function TariffCard({ tariff, selected, onClick }) {
       </div>
       <div className="flex items-center gap-1 text-[11px] text-ink-medium mb-2">
         <Clock size={10} />
-        {tariff.time}
+        {t(`data:tariffs.${tariff.id}.time`)}
       </div>
       <div className="text-lg font-bold text-ink">
-        от {tariff.basePrice} <span className="text-xs text-ink-medium font-semibold">сом</span>
+        {t('createOrderPage.tariffCard.fromPrice')} {tariff.basePrice} <span className="text-xs text-ink-medium font-semibold">{t('data:units.som')}</span>
       </div>
     </button>
   );

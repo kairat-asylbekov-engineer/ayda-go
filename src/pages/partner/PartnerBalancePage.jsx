@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { Wallet, PlusCircle, TrendingUp, TrendingDown, Package, Check, ArrowRight } from 'lucide-react';
 import { partner, balanceHistory } from '../../mocks/data';
 
 const QUICK_AMOUNTS = [10000, 25000, 50000, 100000];
 
 export default function PartnerBalancePage() {
+  const { t } = useTranslation('partner');
   const [amount, setAmount] = useState(25000);
   const [showTopup, setShowTopup] = useState(false);
   const [processing, setProcessing] = useState(false);
@@ -39,17 +41,17 @@ export default function PartnerBalancePage() {
           <div className="relative">
             <div className="flex items-center gap-2 mb-2">
               <Wallet size={18} className="text-brand" />
-              <span className="text-xs font-semibold uppercase tracking-wider text-white/60">Текущий баланс</span>
+              <span className="text-xs font-semibold uppercase tracking-wider text-white/60">{t('balancePage.currentBalance')}</span>
             </div>
             <div className="flex items-baseline gap-3 mb-6">
               <span className="text-6xl font-bold text-brand tabular-nums">{partner.balance.toLocaleString('ru-RU')}</span>
-              <span className="text-2xl text-white/70 font-semibold">сом</span>
+              <span className="text-2xl text-white/70 font-semibold">{t('data:units.som')}</span>
             </div>
 
             <div className="grid grid-cols-3 gap-4 mb-6 pt-6 border-t border-white/10">
-              <BalanceStat label="Потрачено за месяц" value={`${partner.monthlySpend.toLocaleString('ru-RU')} с`} icon={<TrendingDown size={12} />} />
-              <BalanceStat label="Средний чек" value="184 с" icon={<Package size={12} />} />
-              <BalanceStat label="Тариф партнёра" value="Стандарт B2B" icon={<Check size={12} />} />
+              <BalanceStat label={t('balancePage.stats.monthlySpend')} value={`${partner.monthlySpend.toLocaleString('ru-RU')} ${t('data:units.som')}`} icon={<TrendingDown size={12} />} />
+              <BalanceStat label={t('balancePage.stats.avgCheck')} value={`184 ${t('data:units.som')}`} icon={<Package size={12} />} />
+              <BalanceStat label={t('balancePage.stats.partnerTariff')} value={t('balancePage.stats.partnerTariffValue')} icon={<Check size={12} />} />
             </div>
 
             <button
@@ -57,7 +59,7 @@ export default function PartnerBalancePage() {
               className="h-12 px-6 rounded-xl bg-brand text-ink font-bold text-sm hover:bg-brand-dark transition-colors flex items-center gap-2"
             >
               <PlusCircle size={16} />
-              Пополнить баланс
+              {t('balancePage.topUpBalance')}
             </button>
           </div>
         </motion.div>
@@ -65,12 +67,12 @@ export default function PartnerBalancePage() {
         {/* History */}
         <div className="rounded-3xl bg-white border border-surface-border p-5">
           <div className="mb-4">
-            <div className="text-xs text-ink-medium mb-0.5">История операций</div>
-            <div className="text-lg font-bold text-ink">Последние транзакции</div>
+            <div className="text-xs text-ink-medium mb-0.5">{t('balancePage.history.eyebrow')}</div>
+            <div className="text-lg font-bold text-ink">{t('balancePage.history.title')}</div>
           </div>
           <div className="space-y-2">
-            {balanceHistory.map((t, i) => (
-              <TransactionRow key={i} transaction={t} />
+            {balanceHistory.map((tr, i) => (
+              <TransactionRow key={i} transaction={tr} />
             ))}
           </div>
         </div>
@@ -80,28 +82,28 @@ export default function PartnerBalancePage() {
       <div className="space-y-4">
         <div className="rounded-3xl bg-brand-bg border border-brand/30 p-5">
           <div className="text-xs font-semibold text-brand-dark uppercase tracking-wider mb-2">
-            Автопополнение
+            {t('balancePage.autoTopup.badge')}
           </div>
           <div className="text-sm font-bold text-ink mb-2">
-            Не остаться без баланса в пиковые часы
+            {t('balancePage.autoTopup.title')}
           </div>
           <div className="text-xs text-ink-medium mb-3">
-            Настройте автоматическое пополнение при снижении баланса до порога
+            {t('balancePage.autoTopup.description')}
           </div>
           <button className="text-xs font-bold text-brand-dark flex items-center gap-1">
-            Настроить
+            {t('balancePage.autoTopup.configure')}
             <ArrowRight size={12} />
           </button>
         </div>
 
         <div className="rounded-3xl bg-white border border-surface-border p-5">
           <div className="text-xs font-semibold text-ink-medium uppercase tracking-wider mb-3">
-            Способы оплаты
+            {t('balancePage.paymentMethods.title')}
           </div>
           <div className="space-y-2">
             <PaymentMethod name="Finik" isDefault />
-            <PaymentMethod name="Расчётный счёт" />
-            <PaymentMethod name="Наличные в офисе" />
+            <PaymentMethod name={t('balancePage.paymentMethods.bankAccount')} />
+            <PaymentMethod name={t('balancePage.paymentMethods.cashOffice')} />
           </div>
         </div>
       </div>
@@ -133,14 +135,14 @@ export default function PartnerBalancePage() {
                   >
                     <Check size={28} className="text-white" strokeWidth={3} />
                   </motion.div>
-                  <div className="text-xl font-bold text-ink mb-1">Баланс пополнен</div>
-                  <div className="text-sm text-ink-medium">+{amount.toLocaleString('ru-RU')} сом</div>
+                  <div className="text-xl font-bold text-ink mb-1">{t('balancePage.modal.success')}</div>
+                  <div className="text-sm text-ink-medium">+{amount.toLocaleString('ru-RU')} {t('data:units.som')}</div>
                 </div>
               ) : (
                 <>
                   <div className="mb-5">
-                    <div className="text-xs text-ink-medium mb-0.5">Пополнение баланса</div>
-                    <div className="text-xl font-bold text-ink">На какую сумму?</div>
+                    <div className="text-xs text-ink-medium mb-0.5">{t('balancePage.modal.title')}</div>
+                    <div className="text-xl font-bold text-ink">{t('balancePage.modal.subtitle')}</div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 mb-4">
@@ -154,13 +156,13 @@ export default function PartnerBalancePage() {
                             : 'bg-surface-soft text-ink hover:bg-brand-bg'
                         }`}
                       >
-                        {a.toLocaleString('ru-RU')} с
+                        {a.toLocaleString('ru-RU')} {t('data:units.som')}
                       </button>
                     ))}
                   </div>
 
                   <div className="mb-5">
-                    <div className="text-xs font-semibold text-ink-medium mb-1.5">Другая сумма</div>
+                    <div className="text-xs font-semibold text-ink-medium mb-1.5">{t('balancePage.modal.otherAmount')}</div>
                     <div className="relative">
                       <input
                         type="number"
@@ -169,13 +171,13 @@ export default function PartnerBalancePage() {
                         className="w-full h-14 px-4 pr-16 rounded-xl border border-surface-border text-2xl font-bold text-ink outline-none focus:border-brand text-right tabular-nums"
                       />
                       <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-ink-medium font-semibold">
-                        сом
+                        {t('data:units.som')}
                       </span>
                     </div>
                   </div>
 
                   <div className="rounded-xl bg-surface-soft p-3 mb-5 flex items-center justify-between">
-                    <span className="text-xs text-ink-medium">Способ оплаты</span>
+                    <span className="text-xs text-ink-medium">{t('balancePage.modal.paymentMethod')}</span>
                     <span className="text-sm font-semibold text-ink">Finik</span>
                   </div>
 
@@ -187,11 +189,11 @@ export default function PartnerBalancePage() {
                     {processing ? (
                       <>
                         <div className="w-4 h-4 border-2 border-ink/30 border-t-ink rounded-full animate-spin" />
-                        Обработка платежа...
+                        {t('balancePage.modal.processing')}
                       </>
                     ) : (
                       <>
-                        Пополнить на {amount.toLocaleString('ru-RU')} сом
+                        {t('balancePage.modal.submit', { amount: amount.toLocaleString('ru-RU'), unit: t('data:units.som') })}
                       </>
                     )}
                   </button>
@@ -218,7 +220,9 @@ function BalanceStat({ label, value, icon }) {
 }
 
 function TransactionRow({ transaction }) {
+  const { t } = useTranslation('partner');
   const isTopup = transaction.type === 'topup';
+  const dateText = `${transaction.day} ${t('data:months.' + transaction.month)} ${transaction.time}`;
   return (
     <div className="flex items-center gap-3 p-3 rounded-2xl hover:bg-surface-soft transition-colors">
       <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
@@ -228,16 +232,16 @@ function TransactionRow({ transaction }) {
       </div>
       <div className="flex-1 min-w-0">
         <div className="text-sm font-semibold text-ink">
-          {isTopup ? `Пополнение через ${transaction.method}` : `Доставка ${transaction.orderId}`}
+          {isTopup ? t('balancePage.transactions.topupVia', { method: transaction.method }) : t('balancePage.transactions.deliveryOrder', { orderId: transaction.orderId })}
         </div>
-        <div className="text-[11px] text-ink-medium">{transaction.date}</div>
+        <div className="text-[11px] text-ink-medium">{dateText}</div>
       </div>
       <div className="text-right">
         <div className={`text-sm font-bold tabular-nums ${isTopup ? 'text-state-success' : 'text-ink'}`}>
-          {isTopup ? '+' : ''}{transaction.amount.toLocaleString('ru-RU')} с
+          {isTopup ? '+' : ''}{transaction.amount.toLocaleString('ru-RU')} {t('data:units.som')}
         </div>
         <div className="text-[10px] text-ink-medium tabular-nums">
-          баланс: {transaction.balanceAfter.toLocaleString('ru-RU')}
+          {t('balancePage.transactions.balancePrefix')} {transaction.balanceAfter.toLocaleString('ru-RU')}
         </div>
       </div>
     </div>
@@ -245,12 +249,13 @@ function TransactionRow({ transaction }) {
 }
 
 function PaymentMethod({ name, isDefault }) {
+  const { t } = useTranslation('partner');
   return (
     <div className="flex items-center justify-between p-3 rounded-xl border border-surface-border hover:border-brand transition-colors">
       <span className="text-sm font-semibold text-ink">{name}</span>
       {isDefault && (
         <span className="text-[10px] font-semibold text-state-success bg-state-success/10 px-2 py-0.5 rounded">
-          По умолчанию
+          {t('balancePage.paymentMethods.default')}
         </span>
       )}
     </div>

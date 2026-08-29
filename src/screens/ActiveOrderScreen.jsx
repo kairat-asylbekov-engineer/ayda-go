@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Phone, Navigation, MessageCircle, ChevronUp, ArrowRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { incomingOrder, ORDER_STATUSES } from '../mocks/data';
 
 export default function ActiveOrderScreen({ onFinishRequestPhoto }) {
+  const { t } = useTranslation('courier');
   const [statusIdx, setStatusIdx] = useState(1); // start at 'to_pickup'
   const [expanded, setExpanded] = useState(false);
   const o = incomingOrder;
@@ -21,13 +23,7 @@ export default function ActiveOrderScreen({ onFinishRequestPhoto }) {
     setStatusIdx(i => i + 1);
   };
 
-  const ctaLabel = {
-    to_pickup: 'Прибыл в точку А',
-    at_pickup: 'Товар забран',
-    picked_up: 'Еду к получателю',
-    to_dropoff: 'Прибыл в точку Б',
-    at_dropoff: 'Завершить доставку',
-  }[current.key];
+  const ctaLabel = t('activeScreen.cta.' + current.key);
 
   return (
     <div className="h-full flex flex-col bg-white relative overflow-hidden">
@@ -36,7 +32,7 @@ export default function ActiveOrderScreen({ onFinishRequestPhoto }) {
         <div className="px-4 pt-3 pb-3 flex items-center justify-between">
           <div className="rounded-full bg-white shadow-md px-3 h-9 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-state-success animate-pulse" />
-            <span className="text-xs font-semibold text-ink">Активный заказ</span>
+            <span className="text-xs font-semibold text-ink">{t('activeScreen.activeOrder')}</span>
           </div>
           <div className="rounded-full bg-white shadow-md px-3 h-9 flex items-center">
             <span className="text-[11px] font-mono text-ink-medium">{o.id}</span>
@@ -116,7 +112,7 @@ export default function ActiveOrderScreen({ onFinishRequestPhoto }) {
               style={{ background: isDropoffPhase ? '#27ae60' : '#f5ca49' }}
             />
             <span className="text-[11px] uppercase tracking-wider font-semibold text-ink-light">
-              Текущий этап
+              {t('activeScreen.currentStage')}
             </span>
           </div>
 
@@ -128,9 +124,9 @@ export default function ActiveOrderScreen({ onFinishRequestPhoto }) {
               exit={{ opacity: 0, y: -5 }}
               className="mb-4"
             >
-              <div className="text-xl font-bold text-ink mb-1">{current.label}</div>
+              <div className="text-xl font-bold text-ink mb-1">{t('data:orderStatuses.' + current.key + '.label')}</div>
               <div className="text-xs text-ink-medium">
-                {activePoint.label}: {activePoint.address}
+                {t('data:points.' + activePoint.labelKey)}: {activePoint.address}
               </div>
             </motion.div>
           </AnimatePresence>
@@ -180,7 +176,7 @@ export default function ActiveOrderScreen({ onFinishRequestPhoto }) {
           {/* Secondary action */}
           <button className="w-full mt-2 py-2 text-xs text-ink-medium font-medium flex items-center justify-center gap-1">
             <Navigation size={12} />
-            Открыть маршрут в 2GIS
+            {t('activeScreen.openRoute')}
           </button>
         </div>
       </motion.div>

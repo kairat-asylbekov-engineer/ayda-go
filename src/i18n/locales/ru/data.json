@@ -1,0 +1,84 @@
+{
+  "orderStatuses": {
+    "accepted": { "label": "Принят", "short": "Принят" },
+    "to_pickup": { "label": "Еду к точке А", "short": "К точке А" },
+    "at_pickup": { "label": "Прибыл в точку А", "short": "На месте" },
+    "picked_up": { "label": "Товар забран", "short": "Забрал" },
+    "to_dropoff": { "label": "Еду к получателю", "short": "К точке Б" },
+    "at_dropoff": { "label": "Прибыл в точку Б", "short": "На месте" },
+    "delivered": { "label": "Доставлено", "short": "Готово" },
+    "cancelled": { "label": "Отменён", "short": "Отменён" }
+  },
+  "timeline": {
+    "created": { "label": "Заказ создан" },
+    "accepted": { "label": "Курьер назначен" },
+    "to_pickup": { "label": "Курьер едет к точке А" },
+    "at_pickup": { "label": "Курьер прибыл на точку А" },
+    "picked_up": { "label": "Товар забран" },
+    "to_dropoff": { "label": "Курьер едет к получателю" },
+    "at_dropoff": { "label": "Курьер прибыл к получателю" },
+    "delivered": { "label": "Доставлено" }
+  },
+  "scooterStatus": {
+    "active": { "label": "В аренде" },
+    "free": { "label": "Свободен" },
+    "maintenance": { "label": "На ТО" },
+    "blocked": { "label": "Заблокирован" }
+  },
+  "tariffs": {
+    "express": { "label": "Экспресс", "time": "до 60 мин", "description": "Приоритетное назначение курьера" },
+    "standard": { "label": "Стандарт", "time": "до 3 часов", "description": "Оптимальное соотношение цены и скорости" },
+    "planned": { "label": "Плановый", "time": "в течение дня", "description": "Утренние или вечерние слоты" }
+  },
+  "kpi": {
+    "activeCouriers": { "caption": "из 250 в парке" },
+    "scootersInUse": { "caption": "из 189 активных" },
+    "revenueWeek": { "caption": "аренда + доставка" },
+    "activeDeliveries": { "caption": "сейчас в пути" },
+    "batterySwaps": { "caption": "сегодня, средн. 42/ч" },
+    "overdue": { "caption": "аренд просрочено" }
+  },
+  "days": {
+    "mon": "Пн", "tue": "Вт", "wed": "Ср", "thu": "Чт", "fri": "Пт", "sat": "Сб", "sun": "Вс"
+  },
+  "months": {
+    "aug": "авг"
+  },
+  "alerts": {
+    "1": { "title": "Антифрод на ST-02", "text": "Курьер SC-1088 попытался вставить чужой аккумулятор", "time": "2 мин назад" },
+    "2": { "title": "Станция ST-04 пуста", "text": "Все ячейки разряжаются, заряженных нет", "time": "18 мин назад" },
+    "3": { "title": "Просрочка оплаты", "text": "Курьер Мирлан С. — 2 дня без оплаты", "time": "1 ч назад" },
+    "4": { "title": "ST-03 работает нестабильно", "text": "Ячейка №7 не отвечает на команды", "time": "3 ч назад" }
+  },
+  "recentDeliveries": {
+    "ORD-24891": { "time": "сейчас" },
+    "ORD-24890": { "time": "4 мин назад" },
+    "ORD-24889": { "time": "12 мин назад" },
+    "ORD-24888": { "time": "18 мин назад" },
+    "ORD-24887": { "time": "25 мин назад" }
+  },
+  "relativeTime": {
+    "min": "{{value}} мин",
+    "hour": "{{value}} ч",
+    "sec": "{{value}} сек",
+    "day": "{{value}} д"
+  },
+  "cargo": {
+    "types": { "groceries": "Продукты" },
+    "sizes": { "mediumPackage": "Средний пакет" }
+  },
+  "units": {
+    "kgShort": "кг",
+    "som": "сом"
+  },
+  "points": {
+    "pickup": "Забрать",
+    "dropoff": "Доставить"
+  },
+  "contactRole": {
+    "logisticsManager": "Менеджер логистики"
+  },
+  "cancelReasons": {
+    "cancelledBySender": "Отменён отправителем"
+  }
+}

@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, RotateCcw, Check, Zap } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function PhotoConfirmScreen({ onBack, onConfirmed }) {
+  const { t } = useTranslation('courier');
   const [captured, setCaptured] = useState(false);
   const [flash, setFlash] = useState(false);
 
@@ -37,7 +39,7 @@ export default function PhotoConfirmScreen({ onBack, onConfirmed }) {
             <X size={20} className="text-white" />
           </button>
           <div className="text-white text-sm font-semibold">
-            {captured ? 'Проверьте фото' : 'Фото у получателя'}
+            {captured ? t('photoScreen.reviewPhoto') : t('photoScreen.photoAtRecipient')}
           </div>
           <div className="w-10 h-10" />
         </div>
@@ -81,7 +83,7 @@ export default function PhotoConfirmScreen({ onBack, onConfirmed }) {
               <div className="absolute top-24 inset-x-0 text-center px-8">
                 <div className="inline-flex items-center gap-2 rounded-full bg-black/50 backdrop-blur px-3 py-1.5">
                   <Zap size={12} className="text-brand" />
-                  <span className="text-white text-[11px]">Снимите товар в кадре получателя</span>
+                  <span className="text-white text-[11px]">{t('photoScreen.hint')}</span>
                 </div>
               </div>
             </motion.div>
@@ -173,11 +175,11 @@ export default function PhotoConfirmScreen({ onBack, onConfirmed }) {
                   className="flex-1 h-14 rounded-2xl bg-brand text-ink font-bold text-base flex items-center justify-center gap-2"
                 >
                   <Check size={20} />
-                  Использовать это фото
+                  {t('photoScreen.useThisPhoto')}
                 </button>
               </div>
               <div className="text-center mt-3 text-[11px] text-white/50">
-                Геометка и время фиксируются автоматически
+                {t('photoScreen.geoNote')}
               </div>
             </motion.div>
           )}

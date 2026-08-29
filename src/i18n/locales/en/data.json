@@ -1,0 +1,84 @@
+{
+  "orderStatuses": {
+    "accepted": { "label": "Accepted", "short": "Accepted" },
+    "to_pickup": { "label": "Heading to point A", "short": "To point A" },
+    "at_pickup": { "label": "Arrived at point A", "short": "On site" },
+    "picked_up": { "label": "Package picked up", "short": "Picked up" },
+    "to_dropoff": { "label": "Heading to recipient", "short": "To point B" },
+    "at_dropoff": { "label": "Arrived at point B", "short": "On site" },
+    "delivered": { "label": "Delivered", "short": "Done" },
+    "cancelled": { "label": "Cancelled", "short": "Cancelled" }
+  },
+  "timeline": {
+    "created": { "label": "Order created" },
+    "accepted": { "label": "Courier assigned" },
+    "to_pickup": { "label": "Courier heading to point A" },
+    "at_pickup": { "label": "Courier arrived at point A" },
+    "picked_up": { "label": "Package picked up" },
+    "to_dropoff": { "label": "Courier heading to recipient" },
+    "at_dropoff": { "label": "Courier arrived at recipient" },
+    "delivered": { "label": "Delivered" }
+  },
+  "scooterStatus": {
+    "active": { "label": "Rented" },
+    "free": { "label": "Available" },
+    "maintenance": { "label": "In service" },
+    "blocked": { "label": "Blocked" }
+  },
+  "tariffs": {
+    "express": { "label": "Express", "time": "up to 60 min", "description": "Priority courier assignment" },
+    "standard": { "label": "Standard", "time": "up to 3 hours", "description": "Best balance of price and speed" },
+    "planned": { "label": "Scheduled", "time": "within the day", "description": "Morning or evening slots" }
+  },
+  "kpi": {
+    "activeCouriers": { "caption": "of 250 in fleet" },
+    "scootersInUse": { "caption": "of 189 active" },
+    "revenueWeek": { "caption": "rentals + delivery" },
+    "activeDeliveries": { "caption": "on the road now" },
+    "batterySwaps": { "caption": "today, avg 42/hr" },
+    "overdue": { "caption": "rentals overdue" }
+  },
+  "days": {
+    "mon": "Mon", "tue": "Tue", "wed": "Wed", "thu": "Thu", "fri": "Fri", "sat": "Sat", "sun": "Sun"
+  },
+  "months": {
+    "aug": "Aug"
+  },
+  "alerts": {
+    "1": { "title": "Anti-fraud alert at ST-02", "text": "Courier SC-1088 attempted to insert a battery that isn't theirs", "time": "2 min ago" },
+    "2": { "title": "Station ST-04 is empty", "text": "All cells are discharging, none charged", "time": "18 min ago" },
+    "3": { "title": "Overdue payment", "text": "Courier Mirlan S. — 2 days without payment", "time": "1 hr ago" },
+    "4": { "title": "ST-03 is unstable", "text": "Cell #7 is not responding to commands", "time": "3 hr ago" }
+  },
+  "recentDeliveries": {
+    "ORD-24891": { "time": "just now" },
+    "ORD-24890": { "time": "4 min ago" },
+    "ORD-24889": { "time": "12 min ago" },
+    "ORD-24888": { "time": "18 min ago" },
+    "ORD-24887": { "time": "25 min ago" }
+  },
+  "relativeTime": {
+    "min": "{{value}} min",
+    "hour": "{{value}} hr",
+    "sec": "{{value}} sec",
+    "day": "{{value}} d"
+  },
+  "cargo": {
+    "types": { "groceries": "Groceries" },
+    "sizes": { "mediumPackage": "Medium package" }
+  },
+  "units": {
+    "kgShort": "kg",
+    "som": "som"
+  },
+  "points": {
+    "pickup": "Pick up",
+    "dropoff": "Deliver"
+  },
+  "contactRole": {
+    "logisticsManager": "Logistics Manager"
+  },
+  "cancelReasons": {
+    "cancelledBySender": "Cancelled by sender"
+  }
+}

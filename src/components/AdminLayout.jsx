@@ -1,26 +1,29 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import {
   LayoutDashboard, Users, Zap, MapPin, Battery,
   Package, Building2, Wallet, Warehouse, BarChart3,
   Search, Bell, Settings, ArrowLeft, ChevronDown
 } from 'lucide-react';
+import LanguageSwitcher from './LanguageSwitcher';
 
 const NAV_ITEMS = [
-  { key: 'dashboard', label: 'Дашборд',      icon: LayoutDashboard },
-  { key: 'couriers',  label: 'Курьеры',      icon: Users,      count: 189 },
-  { key: 'scooters',  label: 'Скутеры',      icon: Zap,        count: 250 },
-  { key: 'stations',  label: 'Станции',      icon: MapPin,     count: 6 },
-  { key: 'batteries', label: 'Аккумуляторы', icon: Battery },
-  { key: 'deliveries',label: 'Доставки',     icon: Package,    badge: 42 },
-  { key: 'partners',  label: 'Партнёры',     icon: Building2 },
-  { key: 'payments',  label: 'Оплаты',       icon: Wallet },
-  { key: 'storage',   label: 'Склад',        icon: Warehouse },
-  { key: 'analytics', label: 'Аналитика',    icon: BarChart3 },
+  { key: 'dashboard', icon: LayoutDashboard },
+  { key: 'couriers',  icon: Users,      count: 189 },
+  { key: 'scooters',  icon: Zap,        count: 250 },
+  { key: 'stations',  icon: MapPin,     count: 6 },
+  { key: 'batteries', icon: Battery },
+  { key: 'deliveries',icon: Package,    badge: 42 },
+  { key: 'partners',  icon: Building2 },
+  { key: 'payments',  icon: Wallet },
+  { key: 'storage',   icon: Warehouse },
+  { key: 'analytics', icon: BarChart3 },
 ];
 
 export default function AdminLayout({ children, active, onNav, pageTitle, pageSubtitle }) {
+  const { t } = useTranslation('admin');
   return (
     <div className="min-h-screen flex bg-surface-soft">
       {/* Sidebar */}
@@ -33,7 +36,7 @@ export default function AdminLayout({ children, active, onNav, pageTitle, pageSu
         {/* Panel label */}
         <div className="px-5 pt-4 pb-2">
           <div className="text-[10px] uppercase tracking-wider text-white/40 font-semibold">
-            Панель управления
+            {t('panelLabel')}
           </div>
         </div>
 
@@ -55,7 +58,7 @@ export default function AdminLayout({ children, active, onNav, pageTitle, pageSu
                 }`}
               >
                 <Icon size={17} className="flex-shrink-0" />
-                <span className="flex-1 text-left">{item.label}</span>
+                <span className="flex-1 text-left">{t(`nav.${item.key}`)}</span>
                 {item.count !== undefined && (
                   <span className={`text-[10px] font-mono ${isActive ? 'text-ink/50' : 'text-white/30'}`}>
                     {item.count}
@@ -78,8 +81,8 @@ export default function AdminLayout({ children, active, onNav, pageTitle, pageSu
               ЭТ
             </div>
             <div className="flex-1 min-w-0">
-              <div className="text-xs font-semibold text-white truncate">Эрбол Ырысбаев</div>
-              <div className="text-[10px] text-white/50">Суперадмин</div>
+              <div className="text-xs font-semibold text-white truncate">{t('userName')}</div>
+              <div className="text-[10px] text-white/50">{t('userRole')}</div>
             </div>
             <button className="w-8 h-8 rounded-lg hover:bg-white/5 flex items-center justify-center">
               <Settings size={14} className="text-white/60" />
@@ -101,7 +104,7 @@ export default function AdminLayout({ children, active, onNav, pageTitle, pageSu
 
           <div className="flex-1">
             <div className="text-xs text-ink-medium">
-              {pageSubtitle || 'Панель управления'}
+              {pageSubtitle || t('panelLabel')}
             </div>
             <div className="text-sm font-semibold text-ink">{pageTitle}</div>
           </div>
@@ -110,10 +113,12 @@ export default function AdminLayout({ children, active, onNav, pageTitle, pageSu
           <div className="relative w-80">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-light" />
             <input
-              placeholder="Поиск: курьер, скутер, заказ..."
+              placeholder={t('searchPlaceholder')}
               className="w-full h-10 pl-9 pr-4 rounded-xl bg-surface-soft text-sm outline-none border border-transparent focus:border-brand focus:bg-white transition-all"
             />
           </div>
+
+          <LanguageSwitcher />
 
           {/* Notifications */}
           <button className="relative w-10 h-10 rounded-xl bg-surface-soft flex items-center justify-center hover:bg-brand-bg transition-colors">

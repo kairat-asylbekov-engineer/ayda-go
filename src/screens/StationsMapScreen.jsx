@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, MapPin, Navigation, Zap, Clock, ChevronUp } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { stations } from '../mocks/data';
 
 const statusColor = (s) => {
@@ -10,6 +11,7 @@ const statusColor = (s) => {
 };
 
 export default function StationsMapScreen({ onNavigate, onBack }) {
+  const { t } = useTranslation('courier');
   const [selected, setSelected] = useState(stations[0]);
 
   return (
@@ -25,7 +27,7 @@ export default function StationsMapScreen({ onNavigate, onBack }) {
           </button>
           <div className="rounded-full bg-white shadow-lg px-4 h-10 flex items-center gap-2">
             <MapPin size={14} className="text-brand-dark" />
-            <span className="text-xs font-semibold text-ink">Бишкек, центр</span>
+            <span className="text-xs font-semibold text-ink">{t('stationsScreen.cityLabel')}</span>
           </div>
           <div className="w-10 h-10" />
         </div>
@@ -96,9 +98,9 @@ export default function StationsMapScreen({ onNavigate, onBack }) {
       {/* Legend */}
       <div className="absolute left-4 z-20" style={{ bottom: 380 }}>
         <div className="rounded-2xl bg-white/95 backdrop-blur shadow-lg px-3 py-2.5 space-y-1.5">
-          <LegendItem color="#27ae60" label="Есть заряженные" />
-          <LegendItem color="#f2994a" label="Мало заряженных" />
-          <LegendItem color="#eb5757" label="Пусто" />
+          <LegendItem color="#27ae60" label={t('stationsScreen.legend.charged')} />
+          <LegendItem color="#f2994a" label={t('stationsScreen.legend.low')} />
+          <LegendItem color="#eb5757" label={t('stationsScreen.legend.empty')} />
         </div>
       </div>
 
@@ -132,26 +134,26 @@ export default function StationsMapScreen({ onNavigate, onBack }) {
               <div className="flex items-center gap-4 mb-4">
                 <div className="flex items-center gap-1.5 text-xs text-ink-medium">
                   <Navigation size={12} />
-                  <span className="font-semibold text-ink">{selected.distance} км</span>
+                  <span className="font-semibold text-ink">{t('stationsScreen.distance', { value: selected.distance })}</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-xs text-ink-medium">
                   <Clock size={12} />
-                  <span className="font-semibold text-ink">{selected.walkMinutes} мин пешком</span>
+                  <span className="font-semibold text-ink">{t('stationsScreen.walkTime', { value: selected.walkMinutes })}</span>
                 </div>
               </div>
 
               {/* Cells summary */}
               <div className="grid grid-cols-3 gap-2 mb-4">
-                <CellStat count={selected.chargedCells} total={selected.totalCells} label="Заряжены" color="#27ae60" />
-                <CellStat count={selected.chargingCells} total={selected.totalCells} label="Заряжаются" color="#f2994a" />
-                <CellStat count={selected.emptyCells} total={selected.totalCells} label="Пустые" color="#999" />
+                <CellStat count={selected.chargedCells} total={selected.totalCells} label={t('stationsScreen.cells.charged')} color="#27ae60" />
+                <CellStat count={selected.chargingCells} total={selected.totalCells} label={t('stationsScreen.cells.charging')} color="#f2994a" />
+                <CellStat count={selected.emptyCells} total={selected.totalCells} label={t('stationsScreen.cells.empty')} color="#999" />
               </div>
 
               {/* CTAs */}
               <div className="flex gap-3">
                 <button className="flex-1 h-12 rounded-2xl border border-surface-border text-sm font-semibold text-ink flex items-center justify-center gap-2">
                   <Navigation size={16} />
-                  Маршрут
+                  {t('stationsScreen.route')}
                 </button>
                 <button
                   onClick={() => onNavigate?.('scan', selected.id)}
@@ -159,7 +161,7 @@ export default function StationsMapScreen({ onNavigate, onBack }) {
                   className="flex-[1.4] h-12 rounded-2xl bg-brand text-ink text-sm font-semibold flex items-center justify-center gap-2 disabled:bg-surface-soft disabled:text-ink-light hover:bg-brand-dark transition-colors"
                 >
                   <Zap size={16} />
-                  Сканировать QR
+                  {t('stationsScreen.scanQr')}
                 </button>
               </div>
             </div>
@@ -180,10 +182,11 @@ function LegendItem({ color, label }) {
 }
 
 function StatusChip({ status }) {
+  const { t } = useTranslation('courier');
   const map = {
-    ok: { bg: 'bg-state-success/10', text: 'text-state-success', label: 'Есть слоты' },
-    warn: { bg: 'bg-state-warning/10', text: 'text-state-warning', label: 'Мало' },
-    empty: { bg: 'bg-state-error/10', text: 'text-state-error', label: 'Пусто' },
+    ok: { bg: 'bg-state-success/10', text: 'text-state-success', label: t('stationsScreen.status.ok') },
+    warn: { bg: 'bg-state-warning/10', text: 'text-state-warning', label: t('stationsScreen.status.warn') },
+    empty: { bg: 'bg-state-error/10', text: 'text-state-error', label: t('stationsScreen.status.empty') },
   };
   const m = map[status];
   return <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${m.bg} ${m.text}`}>{m.label}</span>;

@@ -1,37 +1,27 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import AdminLayout from '../components/AdminLayout';
 import DashboardPage from './admin/DashboardPage';
 import ScootersPage from './admin/ScootersPage';
 import StationsPage from './admin/StationsPage';
 
-const PAGES = {
-  dashboard: {
-    component: DashboardPage,
-    title: 'Обзор системы',
-    subtitle: 'Flow 7 · Дашборд',
-  },
-  scooters: {
-    component: ScootersPage,
-    title: 'Автопарк · 250 скутеров',
-    subtitle: 'Flow 9 · Скутеры и GPS-трекинг',
-  },
-  stations: {
-    component: StationsPage,
-    title: 'Сеть станций замены',
-    subtitle: 'Flow 10 · Мониторинг станций',
-  },
+const PAGE_COMPONENTS = {
+  dashboard: DashboardPage,
+  scooters: ScootersPage,
+  stations: StationsPage,
 };
 
 export default function AdminApp() {
+  const { t } = useTranslation('admin');
   const [active, setActive] = useState('dashboard');
-  const Page = PAGES[active].component;
+  const Page = PAGE_COMPONENTS[active];
 
   return (
     <AdminLayout
       active={active}
       onNav={setActive}
-      pageTitle={PAGES[active].title}
-      pageSubtitle={PAGES[active].subtitle}
+      pageTitle={t(`app.${active}.title`)}
+      pageSubtitle={t(`app.${active}.subtitle`)}
     >
       <Page />
     </AdminLayout>

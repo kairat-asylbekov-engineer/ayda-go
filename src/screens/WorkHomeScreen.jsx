@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bell, MapPin, Wallet, Zap, TrendingUp, Star, Clock, ChevronRight, Package } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { courier, workStats, recentOrders } from '../mocks/data';
 
 export default function WorkHomeScreen({ onNavigate }) {
+  const { t } = useTranslation('courier');
   const [online, setOnline] = useState(false);
   const [waitingForOrder, setWaitingForOrder] = useState(false);
 
@@ -26,10 +28,10 @@ export default function WorkHomeScreen({ onNavigate }) {
             {courier.name.split(' ').map(w => w[0]).join('')}
           </div>
           <div>
-            <div className="text-[11px] text-ink-light font-medium">Режим</div>
+            <div className="text-[11px] text-ink-light font-medium">{t('workHomeScreen.modeLabel')}</div>
             <div className="text-sm font-semibold text-ink flex items-center gap-1.5">
-              Работа
-              <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-brand-bg text-brand-dark">Доставка</span>
+              {t('workHomeScreen.workMode')}
+              <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-brand-bg text-brand-dark">{t('workHomeScreen.deliveryChip')}</span>
             </div>
           </div>
         </div>
@@ -72,12 +74,12 @@ export default function WorkHomeScreen({ onNavigate }) {
 
               <div className="flex-1 min-w-0">
                 <div className={`text-lg font-bold ${online ? 'text-white' : 'text-ink'}`}>
-                  {online ? 'Вы на линии' : 'Не работаю'}
+                  {online ? t('workHomeScreen.online') : t('workHomeScreen.offline')}
                 </div>
                 <div className={`text-xs ${online ? 'text-white/60' : 'text-ink-medium'}`}>
                   {online
-                    ? (waitingForOrder ? 'Ищем для вас заказ...' : 'Готовы принимать заказы')
-                    : 'Тапните иконку, чтобы начать смену'}
+                    ? (waitingForOrder ? t('workHomeScreen.searchingOrder') : t('workHomeScreen.readyForOrders'))
+                    : t('workHomeScreen.tapToStart')}
                 </div>
               </div>
 
@@ -100,7 +102,7 @@ export default function WorkHomeScreen({ onNavigate }) {
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full border-2 border-brand/30 border-t-brand animate-spin" />
                     <div className="text-xs text-white/80">
-                      Сканируем ближайшие точки забора...
+                      {t('workHomeScreen.scanningPickupPoints')}
                     </div>
                   </div>
                 </motion.div>
@@ -112,32 +114,32 @@ export default function WorkHomeScreen({ onNavigate }) {
         {/* Stats */}
         <div className="mx-5 mt-4">
           <div className="flex items-center justify-between mb-3 px-1">
-            <span className="text-[11px] uppercase tracking-wider text-ink-light font-semibold">Сегодня</span>
+            <span className="text-[11px] uppercase tracking-wider text-ink-light font-semibold">{t('workHomeScreen.today')}</span>
             <span className="text-[11px] text-ink-medium">{new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })}</span>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <StatCard
               icon={<Wallet size={16} />}
-              value={`${workStats.earnedToday.toLocaleString('ru-RU')} с`}
-              label="Заработано"
+              value={`${workStats.earnedToday.toLocaleString('ru-RU')} ${t('workHomeScreen.somAbbrev')}`}
+              label={t('workHomeScreen.stats.earned')}
               trend={`+${180}`}
             />
             <StatCard
               icon={<Package size={16} />}
               value={workStats.ordersCompleted}
-              label="Заказов"
+              label={t('workHomeScreen.stats.orders')}
               trend={`+2`}
             />
             <StatCard
               icon={<Clock size={16} />}
-              value={`${workStats.onlineHours}ч`}
-              label="На линии"
+              value={`${workStats.onlineHours}${t('workHomeScreen.hoursAbbrev')}`}
+              label={t('workHomeScreen.stats.onlineTime')}
             />
             <StatCard
               icon={<Star size={16} />}
               value={workStats.rating}
-              label="Рейтинг"
+              label={t('workHomeScreen.stats.rating')}
               gold
             />
           </div>
@@ -146,9 +148,9 @@ export default function WorkHomeScreen({ onNavigate }) {
         {/* Recent orders */}
         <div className="mx-5 mt-4">
           <div className="flex items-center justify-between mb-3 px-1">
-            <span className="text-[11px] uppercase tracking-wider text-ink-light font-semibold">Последние заказы</span>
+            <span className="text-[11px] uppercase tracking-wider text-ink-light font-semibold">{t('workHomeScreen.recentOrders')}</span>
             <button className="text-[11px] font-semibold text-brand-dark flex items-center gap-0.5">
-              Все
+              {t('workHomeScreen.viewAll')}
               <ChevronRight size={12} />
             </button>
           </div>
@@ -169,7 +171,7 @@ export default function WorkHomeScreen({ onNavigate }) {
                   </div>
                 </div>
                 <div className="text-sm font-bold text-ink">
-                  +{order.payout} с
+                  +{order.payout} {t('workHomeScreen.somAbbrev')}
                 </div>
               </div>
             ))}
@@ -179,10 +181,10 @@ export default function WorkHomeScreen({ onNavigate }) {
 
       {/* Bottom tab bar */}
       <div className="h-20 border-t border-surface-border bg-white flex items-center justify-around px-4 pb-4">
-        <TabItem icon={<Zap size={20} />} label="Аренда" onClick={() => onNavigate?.('rental')} />
-        <TabItem icon={<Package size={20} />} label="Работа" active />
-        <TabItem icon={<MapPin size={20} />} label="Карта" />
-        <TabItem icon={<Bell size={20} />} label="Профиль" />
+        <TabItem icon={<Zap size={20} />} label={t('workHomeScreen.tabRental')} onClick={() => onNavigate?.('rental')} />
+        <TabItem icon={<Package size={20} />} label={t('workHomeScreen.tabWork')} active />
+        <TabItem icon={<MapPin size={20} />} label={t('workHomeScreen.tabMap')} />
+        <TabItem icon={<Bell size={20} />} label={t('workHomeScreen.tabProfile')} />
       </div>
     </div>
   );

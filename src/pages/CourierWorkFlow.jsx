@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation, Trans } from 'react-i18next';
 import { ArrowLeft, Play, RotateCcw } from 'lucide-react';
 import PhoneFrame from '../components/PhoneFrame';
+import LanguageSwitcher from '../components/LanguageSwitcher';
 import WorkHomeScreen from '../screens/WorkHomeScreen';
 import IncomingOrderScreen from '../screens/IncomingOrderScreen';
 import ActiveOrderScreen from '../screens/ActiveOrderScreen';
@@ -10,18 +12,10 @@ import PhotoConfirmScreen from '../screens/PhotoConfirmScreen';
 import PINEntryScreen from '../screens/PINEntryScreen';
 import OrderCompleteScreen from '../screens/OrderCompleteScreen';
 
-const SCREEN_META = {
-  work_home: { title: 'Режим «Работа»', desc: 'Переключатель online/offline, статистика за сегодня, недавние заказы' },
-  incoming:  { title: 'Входящий заказ',  desc: 'Заказ приходит с таймером на принятие: точки А и Б, тариф, дистанция, сумма' },
-  active:    { title: 'Активный заказ',  desc: 'Карта с маршрутом, смена статуса по этапам, связь с партнёром и получателем' },
-  photo:     { title: 'Фото у получателя', desc: 'Обязательное фото товара с автоматической геометкой и таймстемпом' },
-  pin:       { title: 'PIN получателя',  desc: 'Ввод 4-значного кода получателя для товаров с повышенной защитой' },
-  complete:  { title: 'Заказ завершён',  desc: 'Заработок, статистика, оценка получателя. Партнёр получает автоуведомление' },
-};
-
 const SCREEN_ORDER = ['work_home', 'incoming', 'active', 'photo', 'pin', 'complete'];
 
 export default function CourierWorkFlow() {
+  const { t } = useTranslation('courier');
   const [screen, setScreen] = useState('work_home');
 
   const go = (target) => setScreen(target);
@@ -46,7 +40,7 @@ export default function CourierWorkFlow() {
     }
   };
 
-  const meta = SCREEN_META[screen];
+  const meta = { title: t(`workFlow.screens.${screen}.title`), desc: t(`workFlow.screens.${screen}.desc`) };
   const currentIdx = SCREEN_ORDER.indexOf(screen);
 
   return (
@@ -59,11 +53,14 @@ export default function CourierWorkFlow() {
               <ArrowLeft size={16} className="text-ink" />
             </Link>
             <div>
-              <div className="text-[11px] font-semibold text-ink-light uppercase tracking-wider">Мобильное приложение курьера</div>
-              <div className="text-sm font-semibold text-ink">Flow 5 · Режим «Работа» — доставка</div>
+              <div className="text-[11px] font-semibold text-ink-light uppercase tracking-wider">{t('workFlow.headerTag')}</div>
+              <div className="text-sm font-semibold text-ink">{t('workFlow.headerTitle')}</div>
             </div>
           </div>
-          <img src="/logo.png" alt="" className="h-9" />
+          <div className="flex items-center gap-3">
+            <LanguageSwitcher />
+            <img src="/logo.png" alt="" className="h-9" />
+          </div>
         </div>
       </div>
 
@@ -81,7 +78,7 @@ export default function CourierWorkFlow() {
             >
               <div className="inline-flex items-center gap-2 rounded-full bg-brand-bg border border-brand/30 px-3 py-1 mb-3">
                 <span className="text-[11px] font-semibold text-ink uppercase tracking-wider">
-                  Экран {currentIdx + 1} из {SCREEN_ORDER.length}
+                  {t('workFlow.screenCounter', { current: currentIdx + 1, total: SCREEN_ORDER.length })}
                 </span>
               </div>
               <h2 className="text-3xl font-bold text-ink mb-3">{meta.title}</h2>
@@ -91,34 +88,31 @@ export default function CourierWorkFlow() {
 
               {/* Flow steps navigator */}
               <div className="mt-8 space-y-2 max-w-sm lg:ml-auto">
-                {SCREEN_ORDER.map((key, i) => {
-                  const m = SCREEN_META[key];
-                  return (
-                    <button
-                      key={key}
-                      onClick={() => setScreen(key)}
-                      className={`w-full flex items-center gap-3 p-3 rounded-2xl border transition-all text-left ${
-                        screen === key
-                          ? 'bg-ink text-white border-ink'
-                          : 'bg-white border-surface-border hover:border-brand'
-                      }`}
-                    >
-                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0 ${
-                        screen === key ? 'bg-brand text-ink' : 'bg-surface-soft text-ink'
-                      }`}>
-                        {i + 1}
+                {SCREEN_ORDER.map((key, i) => (
+                  <button
+                    key={key}
+                    onClick={() => setScreen(key)}
+                    className={`w-full flex items-center gap-3 p-3 rounded-2xl border transition-all text-left ${
+                      screen === key
+                        ? 'bg-ink text-white border-ink'
+                        : 'bg-white border-surface-border hover:border-brand'
+                    }`}
+                  >
+                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0 ${
+                      screen === key ? 'bg-brand text-ink' : 'bg-surface-soft text-ink'
+                    }`}>
+                      {i + 1}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className={`text-sm font-semibold ${screen === key ? 'text-white' : 'text-ink'}`}>
+                        {t(`workFlow.screens.${key}.title`)}
                       </div>
-                      <div className="flex-1 min-w-0">
-                        <div className={`text-sm font-semibold ${screen === key ? 'text-white' : 'text-ink'}`}>
-                          {m.title}
-                        </div>
-                        <div className={`text-xs truncate ${screen === key ? 'text-white/60' : 'text-ink-medium'}`}>
-                          {m.desc}
-                        </div>
+                      <div className={`text-xs truncate ${screen === key ? 'text-white/60' : 'text-ink-medium'}`}>
+                        {t(`workFlow.screens.${key}.desc`)}
                       </div>
-                    </button>
-                  );
-                })}
+                    </div>
+                  </button>
+                ))}
               </div>
             </motion.div>
           </AnimatePresence>
@@ -149,24 +143,20 @@ export default function CourierWorkFlow() {
               <div className="w-8 h-8 rounded-lg bg-brand-bg flex items-center justify-center">
                 <Play size={14} className="text-brand-dark" fill="currentColor" />
               </div>
-              <div className="text-sm font-semibold text-ink">Как смотреть демо</div>
+              <div className="text-sm font-semibold text-ink">{t('workFlow.howToDemo')}</div>
             </div>
             <ul className="space-y-2 text-sm text-ink-medium">
-              <li className="flex gap-2">
-                <span className="text-brand-dark font-bold">1.</span>
-                Нажмите большую иконку «Не работаю», чтобы выйти на линию
-              </li>
-              <li className="flex gap-2">
-                <span className="text-brand-dark font-bold">2.</span>
-                Через 2 секунды придёт заказ с таймером на принятие
-              </li>
-              <li className="flex gap-2">
-                <span className="text-brand-dark font-bold">3.</span>
-                Пройдите этапы: к точке А → забрал → к точке Б → на месте
-              </li>
+              {t('workFlow.steps', { returnObjects: true }).map((step, i) => (
+                <li key={i} className="flex gap-2">
+                  <span className="text-brand-dark font-bold">{i + 1}.</span>
+                  {step}
+                </li>
+              ))}
               <li className="flex gap-2">
                 <span className="text-brand-dark font-bold">4.</span>
-                Сделайте фото, введите PIN (демо: <span className="font-mono font-semibold">4821</span>) — заказ завершён
+                <Trans i18nKey="courier:workFlow.pinStep">
+                  Take a photo, enter the PIN (demo: <span className="font-mono font-semibold">4821</span>) — order complete
+                </Trans>
               </li>
             </ul>
             <button
@@ -174,19 +164,19 @@ export default function CourierWorkFlow() {
               className="mt-4 w-full py-2.5 rounded-xl border border-surface-border text-sm font-semibold text-ink hover:bg-surface-soft transition-colors flex items-center justify-center gap-2"
             >
               <RotateCcw size={14} />
-              Начать сначала
+              {t('workFlow.restart')}
             </button>
           </div>
 
           <div className="mt-4 rounded-3xl bg-ink text-white p-5 max-w-sm">
-            <div className="text-[11px] uppercase tracking-wider text-brand font-semibold mb-2">Что видит партнёр</div>
-            <div className="text-sm font-semibold mb-2">Автостатусы в партнёрском кабинете</div>
+            <div className="text-[11px] uppercase tracking-wider text-brand font-semibold mb-2">{t('workFlow.partnerViewLabel')}</div>
+            <div className="text-sm font-semibold mb-2">{t('workFlow.partnerViewTitle')}</div>
             <div className="text-xs text-white/70 leading-relaxed mb-3">
-              Каждая смена статуса курьером автоматически меняет статус заказа у партнёра и в публичной ссылке для получателя.
+              {t('workFlow.partnerViewText')}
             </div>
             <div className="space-y-1.5">
-              {['Курьер едет к вам', 'Курьер прибыл', 'Товар забран', 'Едет к получателю', 'Доставлено'].map((s, i) => (
-                <div key={s} className="flex items-center gap-2 text-[11px]">
+              {t('workFlow.partnerViewStatuses', { returnObjects: true }).map((s, i) => (
+                <div key={i} className="flex items-center gap-2 text-[11px]">
                   <span className="w-1 h-1 rounded-full bg-brand" />
                   <span className="text-white/80 font-mono">{s}</span>
                 </div>

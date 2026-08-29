@@ -1,18 +1,13 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import PartnerLayout from '../components/PartnerLayout';
 import PartnerDashboardPage from './partner/PartnerDashboardPage';
 import PartnerOrdersPage from './partner/PartnerOrdersPage';
 import CreateOrderPage from './partner/CreateOrderPage';
 import PartnerBalancePage from './partner/PartnerBalancePage';
 
-const PAGES = {
-  dashboard: { title: 'Обзор', subtitle: 'Партнёрский кабинет · Zoomart' },
-  orders:    { title: 'Мои заказы', subtitle: 'Flow 15 · Мониторинг заказов' },
-  create:    { title: 'Создать заказ', subtitle: 'Flow 14 · Новая доставка' },
-  balance:   { title: 'Баланс и платежи', subtitle: 'Пополнение и история' },
-};
-
 export default function PartnerApp() {
+  const { t } = useTranslation('partner');
   const [active, setActive] = useState('dashboard');
   const [orderIdContext, setOrderIdContext] = useState(null);
 
@@ -44,8 +39,8 @@ export default function PartnerApp() {
     <PartnerLayout
       active={active}
       onNav={handleNav}
-      pageTitle={PAGES[active].title}
-      pageSubtitle={PAGES[active].subtitle}
+      pageTitle={t(`app.${active}.title`)}
+      pageSubtitle={t(`app.${active}.subtitle`)}
     >
       {renderPage()}
     </PartnerLayout>

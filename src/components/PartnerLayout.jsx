@@ -1,24 +1,27 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import {
   LayoutDashboard, Package, PlusCircle, Wallet,
   Code, FileBarChart, Settings, Search, Bell, ArrowLeft,
   ChevronDown, LogOut
 } from 'lucide-react';
 import { partner } from '../mocks/data';
+import LanguageSwitcher from './LanguageSwitcher';
 
 const NAV_ITEMS = [
-  { key: 'dashboard', label: 'Обзор',         icon: LayoutDashboard },
-  { key: 'orders',    label: 'Заказы',        icon: Package,     badge: 3 },
-  { key: 'create',    label: 'Создать заказ', icon: PlusCircle, highlight: true },
-  { key: 'balance',   label: 'Баланс',        icon: Wallet },
-  { key: 'api',       label: 'API и вебхуки', icon: Code },
-  { key: 'reports',   label: 'Отчёты',        icon: FileBarChart },
-  { key: 'settings',  label: 'Настройки',     icon: Settings },
+  { key: 'dashboard', icon: LayoutDashboard },
+  { key: 'orders',    icon: Package,     badge: 3 },
+  { key: 'create',    icon: PlusCircle, highlight: true },
+  { key: 'balance',   icon: Wallet },
+  { key: 'api',       icon: Code },
+  { key: 'reports',   icon: FileBarChart },
+  { key: 'settings',  icon: Settings },
 ];
 
 export default function PartnerLayout({ children, active, onNav, pageTitle, pageSubtitle }) {
+  const { t } = useTranslation('partner');
   return (
     <div className="min-h-screen flex bg-surface-soft">
       {/* Sidebar — light with brand accents */}
@@ -31,7 +34,7 @@ export default function PartnerLayout({ children, active, onNav, pageTitle, page
             </div>
             <div>
               <div className="text-sm font-bold text-ink leading-tight">{partner.name}</div>
-              <div className="text-[10px] text-ink-medium">Партнёрский кабинет</div>
+              <div className="text-[10px] text-ink-medium">{t('cabinetLabel')}</div>
             </div>
           </div>
         </div>
@@ -39,7 +42,7 @@ export default function PartnerLayout({ children, active, onNav, pageTitle, page
         {/* Powered by badge */}
         <div className="px-5 pt-3">
           <div className="rounded-lg bg-surface-soft px-3 py-2 flex items-center justify-between">
-            <div className="text-[10px] text-ink-medium">Работает на</div>
+            <div className="text-[10px] text-ink-medium">{t('poweredBy')}</div>
             <img src="/logo.png" alt="Ayda Go" className="h-4" />
           </div>
         </div>
@@ -69,7 +72,7 @@ export default function PartnerLayout({ children, active, onNav, pageTitle, page
                   }`}
                 >
                   <Icon size={16} className="flex-shrink-0" />
-                  <span className="flex-1 text-left">{item.label}</span>
+                  <span className="flex-1 text-left">{t(`nav.${item.key}`)}</span>
                   {item.badge !== undefined && (
                     <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md ${
                       isActive ? 'bg-brand text-ink' : 'bg-state-error text-white'
@@ -90,15 +93,15 @@ export default function PartnerLayout({ children, active, onNav, pageTitle, page
             className="w-full rounded-2xl bg-gradient-to-br from-ink to-ink-soft p-3 text-left hover:from-ink-soft hover:to-ink transition-all"
           >
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[10px] uppercase tracking-wider text-white/50 font-semibold">Баланс</span>
+              <span className="text-[10px] uppercase tracking-wider text-white/50 font-semibold">{t('balanceLabel')}</span>
               <Wallet size={12} className="text-brand" />
             </div>
             <div className="flex items-baseline gap-1">
               <span className="text-lg font-bold text-white tabular-nums">{partner.balance.toLocaleString('ru-RU')}</span>
-              <span className="text-xs text-white/60">сом</span>
+              <span className="text-xs text-white/60">{t('data:units.som')}</span>
             </div>
             <div className="mt-1.5 text-[10px] text-brand hover:underline">
-              + Пополнить
+              {t('topUp')}
             </div>
           </button>
         </div>
@@ -111,7 +114,7 @@ export default function PartnerLayout({ children, active, onNav, pageTitle, page
             </div>
             <div className="flex-1 min-w-0 text-left">
               <div className="text-xs font-semibold text-ink truncate">{partner.contact}</div>
-              <div className="text-[10px] text-ink-medium">{partner.contactRole}</div>
+              <div className="text-[10px] text-ink-medium">{t(`data:contactRole.${partner.contactRoleKey}`)}</div>
             </div>
             <ChevronDown size={14} className="text-ink-light" />
           </button>
@@ -137,17 +140,19 @@ export default function PartnerLayout({ children, active, onNav, pageTitle, page
           {/* Environment badge */}
           <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-state-success/10 border border-state-success/20">
             <span className="w-1.5 h-1.5 rounded-full bg-state-success" />
-            <span className="text-[10px] font-semibold text-state-success uppercase tracking-wider">Production</span>
+            <span className="text-[10px] font-semibold text-state-success uppercase tracking-wider">{t('environment')}</span>
           </div>
 
           {/* Search */}
           <div className="relative w-72">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-light" />
             <input
-              placeholder="Поиск заказа по ID..."
+              placeholder={t('searchPlaceholder')}
               className="w-full h-10 pl-9 pr-4 rounded-xl bg-surface-soft text-sm outline-none border border-transparent focus:border-brand focus:bg-white transition-all"
             />
           </div>
+
+          <LanguageSwitcher />
 
           {/* Notifications */}
           <button className="relative w-10 h-10 rounded-xl bg-surface-soft flex items-center justify-center hover:bg-brand-bg transition-colors">

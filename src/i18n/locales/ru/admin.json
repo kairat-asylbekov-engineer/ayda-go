@@ -1,0 +1,169 @@
+{
+  "nav": {
+    "dashboard": "Дашборд",
+    "couriers": "Курьеры",
+    "scooters": "Скутеры",
+    "stations": "Станции",
+    "batteries": "Аккумуляторы",
+    "deliveries": "Доставки",
+    "partners": "Партнёры",
+    "payments": "Оплаты",
+    "storage": "Склад",
+    "analytics": "Аналитика"
+  },
+  "panelLabel": "Панель управления",
+  "userName": "Эрбол Ырысбаев",
+  "userRole": "Суперадмин",
+  "searchPlaceholder": "Поиск: курьер, скутер, заказ...",
+  "app": {
+    "dashboard": { "title": "Обзор системы", "subtitle": "Flow 7 · Дашборд" },
+    "scooters": { "title": "Автопарк · 250 скутеров", "subtitle": "Flow 9 · Скутеры и GPS-трекинг" },
+    "stations": { "title": "Сеть станций замены", "subtitle": "Flow 10 · Мониторинг станций" }
+  },
+  "dashboardPage": {
+    "kpi": {
+      "activeCouriers": "Активные курьеры",
+      "scootersInUse": "Скутеры в работе",
+      "revenueWeek": "Выручка за неделю",
+      "activeDeliveries": "Активные доставки",
+      "batterySwaps": "Замен сегодня"
+    },
+    "revenueChart": {
+      "periodLabel": "За последние 7 дней",
+      "title": "Выручка по дням",
+      "legendRental": "Аренда",
+      "legendDelivery": "Доставка"
+    },
+    "fleetMap": {
+      "realtimeLabel": "В реальном времени",
+      "title": "Автопарк",
+      "onMapButton": "На карте",
+      "scooterCount": "174 скутера",
+      "stationCount": "6 станций"
+    },
+    "alerts": {
+      "subtitle": "Требуют внимания",
+      "title": "Оповещения",
+      "criticalCount": "{{count}} критичных"
+    },
+    "deliveries": {
+      "periodLabel": "Последние 30 минут",
+      "title": "Доставки",
+      "allButton": "Все доставки",
+      "columns": {
+        "id": "ID",
+        "partner": "Партнёр",
+        "courier": "Курьер",
+        "status": "Статус",
+        "amount": "Сумма",
+        "time": "Время"
+      }
+    }
+  },
+  "scootersPage": {
+    "filters": {
+      "all": "Все",
+      "active": "В аренде",
+      "free": "Свободны",
+      "maintenance": "На ТО",
+      "blocked": "Блок"
+    },
+    "columns": {
+      "idModel": "ID / Модель",
+      "status": "Статус",
+      "courier": "Курьер",
+      "rental": "Аренда",
+      "battery": "Заряд",
+      "lastSignal": "Последний сигнал"
+    },
+    "notAssigned": "не назначен",
+    "footer": {
+      "shown": "Показано {{shown}} из {{total}} скутеров",
+      "updatedNow": "Обновлено сейчас"
+    },
+    "rentalStatus": {
+      "paid": "{{days}} дн осталось",
+      "expiring": "Истекает завтра",
+      "overdue": "Просрочка {{days}} дн"
+    },
+    "detail": {
+      "sendToServiceButton": "Отправить на ТО",
+      "unblockButton": "Разблокировать",
+      "blockButton": "Заблокировать",
+      "gpsTrackingLabel": "GPS-трекинг",
+      "routeTitle": "Маршрут за сегодня",
+      "legendCourier": "Курьер",
+      "legendRoute": "Маршрут",
+      "last7Hours": "За последние 7 часов",
+      "mapStats": {
+        "distanceLabel": "Пройдено",
+        "distanceValue": "24.3 км",
+        "pointsLabel": "Точек",
+        "avgSpeedLabel": "Средняя",
+        "avgSpeedValue": "18 км/ч",
+        "idleLabel": "Простои",
+        "idleValue": "42 мин"
+      },
+      "batteryLabel": "Аккумулятор",
+      "batteryRangeEstimate": "Хватит на ~{{km}} км хода",
+      "assignedCourierLabel": "Закреплённый курьер",
+      "ratingLabel": "Рейтинг {{rating}} ★",
+      "openButton": "Открыть",
+      "rentalStatusLabel": "Статус аренды",
+      "tariffLabel": "Тариф",
+      "weeklyPriceLabel": "3 000 сом / неделя",
+      "blockedWarningTitle": "Скутер заблокирован",
+      "blockedWarningText": "Курьер попытался вставить чужой аккумулятор в станцию ST-02. Антифрод сработал автоматически."
+    }
+  },
+  "stationsPage": {
+    "subtitle": "Все станции Бишкека",
+    "title": "Сеть замены аккумуляторов",
+    "status": {
+      "ok": "Работает",
+      "warn": "Внимание",
+      "empty": "Пусто"
+    },
+    "listTitle": "Список станций",
+    "detail": {
+      "rebootButton": "Перезагрузить",
+      "onMapButton": "На карте",
+      "summary": {
+        "totalCells": "Всего ячеек",
+        "charged": "Заряжены",
+        "charging": "Заряжаются",
+        "empty": "Пустые"
+      },
+      "cellsSubtitle": "Ячейки станции",
+      "cellsTitle": "Живое состояние",
+      "updatedNow": "Обновлено сейчас",
+      "sendingCommand": "Отправка команды",
+      "openingCellText": "Открытие ячейки №{{number}}",
+      "eventLogTitle": "Журнал событий",
+      "eventLogSubtitle": "Последние действия на станции"
+    },
+    "cellState": {
+      "charged": "Заряжен",
+      "charging": "Заряжается",
+      "empty": "Пусто"
+    },
+    "cellCard": {
+      "cellLabel": "Ячейка",
+      "openButton": "Открыть"
+    },
+    "eventLog": {
+      "events": [
+        "Обмен: SC-1042 сдал BAT-8891, взял BAT-2317",
+        "Курьер SC-1156 открыл ячейку №2",
+        "Обмен: SC-1301 сдал BAT-8104, взял BAT-2308",
+        "Ячейка №7 не отвечает > 5 мин",
+        "Оператор Айсулуу открыла ячейку №4 вручную",
+        "Обмен: SC-1418 сдал BAT-8804, взял BAT-2301",
+        "ПОПЫТКА ПОДМЕНЫ: SC-1088. Ячейка №5 заблокирована",
+        "Обмен: SC-1345 сдал BAT-8712, взял BAT-2320",
+        "Курьер SC-1201 открыл ячейку №1",
+        "Станция запустилась после перезагрузки"
+      ]
+    }
+  }
+}

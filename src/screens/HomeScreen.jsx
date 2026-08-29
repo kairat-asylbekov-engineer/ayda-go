@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Battery, MapPin, Zap, ChevronRight, Bell, Wallet, Power, ArrowRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { courier, scooter } from '../mocks/data';
 
 export default function HomeScreen({ onNavigate }) {
+  const { t } = useTranslation('courier');
   const [isOn, setIsOn] = useState(true);
   const [transitioning, setTransitioning] = useState(false);
   const [ripple, setRipple] = useState(0);
@@ -27,7 +29,7 @@ export default function HomeScreen({ onNavigate }) {
             {courier.name.split(' ').map(w => w[0]).join('')}
           </div>
           <div>
-            <div className="text-[11px] text-ink-light font-medium">Курьер</div>
+            <div className="text-[11px] text-ink-light font-medium">{t('homeScreen.courierLabel')}</div>
             <div className="text-sm font-semibold text-ink">{courier.name}</div>
           </div>
         </div>
@@ -52,20 +54,20 @@ export default function HomeScreen({ onNavigate }) {
           <div className="relative">
             <div className="flex items-center gap-2 mb-1">
               <span className="w-2 h-2 rounded-full bg-state-success animate-pulse" />
-              <span className="text-[11px] uppercase tracking-wider text-white/60 font-semibold">Аренда активна</span>
+              <span className="text-[11px] uppercase tracking-wider text-white/60 font-semibold">{t('homeScreen.rentalActive')}</span>
             </div>
             <div className="flex items-baseline gap-2 mb-3">
               <span className="text-4xl font-bold text-white">{scooter.rental.daysLeft}</span>
-              <span className="text-sm text-white/70">дня осталось</span>
+              <span className="text-sm text-white/70">{t('homeScreen.daysLeft')}</span>
             </div>
-            <div className="text-xs text-white/60 mb-4">До {scooter.rental.endsAt} · {scooter.rental.weeklyPrice.toLocaleString('ru-RU')} сом/неделя</div>
+            <div className="text-xs text-white/60 mb-4">{t('homeScreen.rentalUntil', { date: scooter.rental.endsAt, price: scooter.rental.weeklyPrice.toLocaleString('ru-RU') })}</div>
 
             <button
               onClick={() => onNavigate?.('payment')}
               className="w-full h-11 rounded-xl bg-brand text-ink text-sm font-semibold flex items-center justify-center gap-2 hover:bg-brand-dark transition-colors"
             >
               <Wallet size={16} />
-              Продлить аренду
+              {t('homeScreen.extendRental')}
             </button>
           </div>
         </motion.div>
@@ -73,7 +75,7 @@ export default function HomeScreen({ onNavigate }) {
         {/* Scooter card */}
         <div className="mx-5 mt-4">
           <div className="flex items-center justify-between mb-2 px-1">
-            <span className="text-[11px] uppercase tracking-wider text-ink-light font-semibold">Мой скутер</span>
+            <span className="text-[11px] uppercase tracking-wider text-ink-light font-semibold">{t('homeScreen.myScooter')}</span>
             <span className="text-[11px] text-ink-medium font-mono">{scooter.id}</span>
           </div>
 
@@ -117,10 +119,10 @@ export default function HomeScreen({ onNavigate }) {
 
               <div className="mt-4 text-center">
                 <div className="text-[11px] uppercase tracking-wider text-ink-light font-semibold mb-1">
-                  {transitioning ? 'Отправка команды...' : (isOn ? 'Скутер включён' : 'Скутер выключен')}
+                  {transitioning ? t('homeScreen.sendingCommand') : (isOn ? t('homeScreen.scooterOn') : t('homeScreen.scooterOff'))}
                 </div>
                 <div className="text-xs text-ink-medium">
-                  {isOn ? 'Тапните, чтобы заглушить' : 'Тапните, чтобы завести'}
+                  {isOn ? t('homeScreen.tapToTurnOff') : t('homeScreen.tapToTurnOn')}
                 </div>
               </div>
             </div>
@@ -134,11 +136,11 @@ export default function HomeScreen({ onNavigate }) {
             {/* Meta info */}
             <div className="mt-4 grid grid-cols-2 gap-3">
               <div className="rounded-2xl bg-white p-3">
-                <div className="text-[10px] text-ink-light uppercase font-semibold tracking-wider mb-1">Модель</div>
+                <div className="text-[10px] text-ink-light uppercase font-semibold tracking-wider mb-1">{t('homeScreen.model')}</div>
                 <div className="text-xs font-semibold text-ink">{scooter.model}</div>
               </div>
               <div className="rounded-2xl bg-white p-3">
-                <div className="text-[10px] text-ink-light uppercase font-semibold tracking-wider mb-1">Аккумулятор</div>
+                <div className="text-[10px] text-ink-light uppercase font-semibold tracking-wider mb-1">{t('homeScreen.batteryLabel')}</div>
                 <div className="text-xs font-semibold text-ink font-mono">{scooter.battery.id}</div>
               </div>
             </div>
@@ -155,8 +157,8 @@ export default function HomeScreen({ onNavigate }) {
               <Zap size={22} className="text-brand-dark group-hover:text-ink transition-colors" />
             </div>
             <div className="flex-1 text-left">
-              <div className="text-sm font-semibold text-ink">Заменить аккумулятор</div>
-              <div className="text-xs text-ink-medium">Ближайшая станция в 5 мин</div>
+              <div className="text-sm font-semibold text-ink">{t('homeScreen.replaceBattery')}</div>
+              <div className="text-xs text-ink-medium">{t('homeScreen.nearestStation')}</div>
             </div>
             <ChevronRight size={18} className="text-ink-light" />
           </button>
@@ -166,8 +168,8 @@ export default function HomeScreen({ onNavigate }) {
               <MapPin size={22} className="text-brand-dark group-hover:text-ink transition-colors" />
             </div>
             <div className="flex-1 text-left">
-              <div className="text-sm font-semibold text-ink">Все станции на карте</div>
-              <div className="text-xs text-ink-medium">5 станций в Бишкеке</div>
+              <div className="text-sm font-semibold text-ink">{t('homeScreen.allStations')}</div>
+              <div className="text-xs text-ink-medium">{t('homeScreen.stationsCount')}</div>
             </div>
             <ChevronRight size={18} className="text-ink-light" />
           </button>
@@ -176,10 +178,10 @@ export default function HomeScreen({ onNavigate }) {
 
       {/* Bottom tab bar */}
       <div className="h-20 border-t border-surface-border bg-white flex items-center justify-around px-4 pb-4">
-        <TabItem icon={<Zap size={20} />} label="Главная" active />
-        <TabItem icon={<MapPin size={20} />} label="Станции" onClick={() => onNavigate?.('stations')} />
-        <TabItem icon={<Wallet size={20} />} label="Оплата" />
-        <TabItem icon={<Bell size={20} />} label="Профиль" />
+        <TabItem icon={<Zap size={20} />} label={t('homeScreen.tabHome')} active />
+        <TabItem icon={<MapPin size={20} />} label={t('homeScreen.tabStations')} onClick={() => onNavigate?.('stations')} />
+        <TabItem icon={<Wallet size={20} />} label={t('homeScreen.tabPayment')} />
+        <TabItem icon={<Bell size={20} />} label={t('homeScreen.tabProfile')} />
       </div>
     </div>
   );
@@ -195,13 +197,14 @@ function TabItem({ icon, label, active, onClick }) {
 }
 
 function BatteryIndicator({ charge, range }) {
+  const { t } = useTranslation('courier');
   const color = charge > 40 ? '#f5ca49' : charge > 20 ? '#f2994a' : '#eb5757';
   return (
     <div>
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
           <Battery size={16} className="text-ink-medium" />
-          <span className="text-xs font-semibold text-ink">Заряд аккумулятора</span>
+          <span className="text-xs font-semibold text-ink">{t('homeScreen.batteryCharge')}</span>
         </div>
         <span className="text-lg font-bold text-ink tabular-nums">{charge}%</span>
       </div>
@@ -215,8 +218,8 @@ function BatteryIndicator({ charge, range }) {
         />
       </div>
       <div className="mt-2 flex items-center justify-between text-[11px] text-ink-medium">
-        <span>Хватит на ~{range} км</span>
-        <span className="text-state-success font-medium">Достаточно для смены</span>
+        <span>{t('homeScreen.rangeLeft', { range })}</span>
+        <span className="text-state-success font-medium">{t('homeScreen.enoughForShift')}</span>
       </div>
     </div>
   );

@@ -1,0 +1,214 @@
+{
+  "flow": {
+    "headerTag": "Courier mobile app",
+    "headerTitle": "Flow 2 + Flow 3 · Management + Battery exchange",
+    "screenCounter": "Screen {{current}} of {{total}}",
+    "screens": {
+      "home": { "title": "Home screen", "desc": "Rental status, scooter controls, battery" },
+      "stations": { "title": "Station map", "desc": "All battery-swap stations in Bishkek" },
+      "scan": { "title": "QR scanning", "desc": "Courier scans the QR code on the station body" },
+      "exchange": { "title": "Battery exchange", "desc": "Single-cell swap + anti-fraud check" }
+    },
+    "howToDemo": "How to watch the demo",
+    "steps": [
+      "On the home screen tap \"Replace battery\" or the \"Stations\" tab",
+      "Pick a station on the map, tap \"Scan QR\"",
+      "The scan screen triggers automatically after 2 seconds",
+      "Go through the 5 battery-exchange steps with all animations"
+    ],
+    "restart": "Start over",
+    "keyMechanicLabel": "Key mechanic",
+    "keyMechanicTitle": "Anti-fraud battery pairing",
+    "keyMechanicText": "When a battery is installed, its ID is automatically linked to the scooter's ID. If a courier tries to put someone else's battery into a station, the cell locks, the operator gets an alert, and the courier gets a penalty."
+  },
+  "workFlow": {
+    "headerTag": "Courier mobile app",
+    "headerTitle": "Flow 5 · \"Work\" mode — delivery",
+    "screenCounter": "Screen {{current}} of {{total}}",
+    "screens": {
+      "work_home": { "title": "\"Work\" mode", "desc": "Online/offline toggle, today's stats, recent orders" },
+      "incoming": { "title": "Incoming order", "desc": "Order arrives with an acceptance timer: points A and B, tariff, distance, payout" },
+      "active": { "title": "Active order", "desc": "Route map, status changes by stage, contact with partner and recipient" },
+      "photo": { "title": "Photo at recipient", "desc": "Mandatory item photo with automatic geotag and timestamp" },
+      "pin": { "title": "Recipient PIN", "desc": "4-digit recipient code entry for higher-security items" },
+      "complete": { "title": "Order complete", "desc": "Earnings, stats, recipient rating. Partner gets an auto-notification" }
+    },
+    "howToDemo": "How to watch the demo",
+    "steps": [
+      "Tap the large \"Offline\" icon to go online",
+      "An order with an acceptance timer arrives after 2 seconds",
+      "Go through the stages: to point A → picked up → to point B → on site"
+    ],
+    "pinStep": "Take a photo, enter the PIN (demo: <1>4821</1>) — order complete",
+    "restart": "Start over",
+    "partnerViewLabel": "What the partner sees",
+    "partnerViewTitle": "Auto-statuses in the partner cabinet",
+    "partnerViewText": "Every status change made by the courier automatically updates the order status for the partner and on the public tracking link for the recipient.",
+    "partnerViewStatuses": ["Courier heading to you", "Courier arrived", "Package picked up", "Heading to recipient", "Delivered"]
+  },
+  "homeScreen": {
+    "courierLabel": "Courier",
+    "rentalActive": "Rental active",
+    "daysLeft": "days left",
+    "rentalUntil": "Until {{date}} · {{price}} som/week",
+    "extendRental": "Extend rental",
+    "myScooter": "My scooter",
+    "sendingCommand": "Sending command...",
+    "scooterOn": "Scooter is on",
+    "scooterOff": "Scooter is off",
+    "tapToTurnOff": "Tap to turn off",
+    "tapToTurnOn": "Tap to start",
+    "batteryCharge": "Battery charge",
+    "rangeLeft": "~{{range}} km left",
+    "enoughForShift": "Enough for a shift",
+    "model": "Model",
+    "batteryLabel": "Battery",
+    "replaceBattery": "Replace battery",
+    "nearestStation": "Nearest station 5 min away",
+    "allStations": "All stations on the map",
+    "stationsCount": "5 stations in Bishkek",
+    "tabHome": "Home",
+    "tabStations": "Stations",
+    "tabPayment": "Payment",
+    "tabProfile": "Profile"
+  },
+  "stationsScreen": {
+    "cityLabel": "Bishkek, center",
+    "legend": {
+      "charged": "Charged available",
+      "low": "Few charged",
+      "empty": "Empty"
+    },
+    "status": {
+      "ok": "Slots available",
+      "warn": "Low",
+      "empty": "Empty"
+    },
+    "distance": "{{value}} km",
+    "walkTime": "{{value}} min walk",
+    "cells": {
+      "charged": "Charged",
+      "charging": "Charging",
+      "empty": "Empty"
+    },
+    "route": "Route",
+    "scanQr": "Scan QR"
+  },
+  "qrScreen": {
+    "title": "Scanning",
+    "stationName": "Аюу Плаза",
+    "hint": "Point the camera at the station's QR code",
+    "stationDetected": "Station identified",
+    "checkingCells": "Checking available cells..."
+  },
+  "exchangeScreen": {
+    "title": "Battery exchange",
+    "chargeLabel": "Charge",
+    "step1of2": "Step 1 of 2",
+    "step2of2": "Step 2 of 2",
+    "opening": {
+      "title": "Opening the cell",
+      "subtitle": "Approach the station and wait a couple of seconds"
+    },
+    "insert": {
+      "title": "Insert the depleted one",
+      "subtitle": "Cell #{{cell}} is open. Insert the current battery from your scooter",
+      "cta": "Battery inserted"
+    },
+    "take": {
+      "title": "Take the charged one",
+      "subtitle": "Take the new battery from cell #{{cell}} and install it on your scooter",
+      "cta": "Battery installed on scooter"
+    },
+    "verifying": {
+      "title": "Verifying the pairing",
+      "subtitle": "Matching the battery and scooter IDs. Anti-fraud protection — this will take a second"
+    },
+    "done": {
+      "title": "Done!",
+      "subtitle": "Battery replaced and linked to your scooter",
+      "newBattery": "New battery",
+      "range": "~54 km range",
+      "cta": "Back home"
+    }
+  },
+  "workHomeScreen": {
+    "modeLabel": "Mode",
+    "workMode": "Work",
+    "deliveryChip": "Delivery",
+    "online": "You're online",
+    "offline": "Offline",
+    "searchingOrder": "Finding an order for you...",
+    "readyForOrders": "Ready to accept orders",
+    "tapToStart": "Tap the icon to start your shift",
+    "scanningPickupPoints": "Scanning nearby pickup points...",
+    "today": "Today",
+    "somAbbrev": "s",
+    "hoursAbbrev": "h",
+    "stats": {
+      "earned": "Earned",
+      "orders": "Orders",
+      "onlineTime": "Online time",
+      "rating": "Rating"
+    },
+    "recentOrders": "Recent orders",
+    "viewAll": "All",
+    "tabRental": "Rental",
+    "tabWork": "Work",
+    "tabMap": "Map",
+    "tabProfile": "Profile"
+  },
+  "incomingScreen": {
+    "newOrder": "New order",
+    "youWillReceive": "You'll receive",
+    "distanceKm": "{{value}} km",
+    "minutes": "{{value}} min",
+    "cargoType": "Cargo type",
+    "size": "Size",
+    "confirmation": "Confirmation",
+    "photoPinRequired": "Photo + recipient PIN",
+    "accept": "Accept order"
+  },
+  "activeScreen": {
+    "activeOrder": "Active order",
+    "currentStage": "Current stage",
+    "openRoute": "Open route in 2GIS",
+    "cta": {
+      "to_pickup": "Arrived at point A",
+      "at_pickup": "Package picked up",
+      "picked_up": "Heading to recipient",
+      "to_dropoff": "Arrived at point B",
+      "at_dropoff": "Complete delivery"
+    }
+  },
+  "photoScreen": {
+    "reviewPhoto": "Review photo",
+    "photoAtRecipient": "Photo at recipient",
+    "hint": "Photograph the item in the recipient's frame",
+    "useThisPhoto": "Use this photo",
+    "geoNote": "Geotag and time are recorded automatically"
+  },
+  "pinScreen": {
+    "title": "Delivery confirmation",
+    "heading": "Enter recipient's PIN",
+    "subtitle": "The recipient will tell you 4 digits to confirm the handover",
+    "wrongCode": "Wrong code. Check with the recipient.",
+    "codeAccepted": "Code accepted",
+    "demoHint": "Demo: the correct code is —"
+  },
+  "completeScreen": {
+    "title": "Order complete!",
+    "partnerNotified": "The partner will be notified automatically",
+    "credited": "Credited",
+    "creditedNote": "Credited to your balance. Payout — on schedule every Tuesday.",
+    "stats": {
+      "distance": "Distance",
+      "time": "Time",
+      "experience": "Experience"
+    },
+    "unitKm": "km",
+    "unitMin": "min",
+    "rateRecipient": "Rate the recipient",
+    "continueWork": "Continue working"
+  }
+}

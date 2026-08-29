@@ -1,0 +1,169 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "couriers": "Couriers",
+    "scooters": "Scooters",
+    "stations": "Stations",
+    "batteries": "Batteries",
+    "deliveries": "Deliveries",
+    "partners": "Partners",
+    "payments": "Payments",
+    "storage": "Storage",
+    "analytics": "Analytics"
+  },
+  "panelLabel": "Control panel",
+  "userName": "Эрбол Ырысбаев",
+  "userRole": "Super admin",
+  "searchPlaceholder": "Search: courier, scooter, order...",
+  "app": {
+    "dashboard": { "title": "System overview", "subtitle": "Flow 7 · Dashboard" },
+    "scooters": { "title": "Fleet · 250 scooters", "subtitle": "Flow 9 · Scooters and GPS tracking" },
+    "stations": { "title": "Swap station network", "subtitle": "Flow 10 · Station monitoring" }
+  },
+  "dashboardPage": {
+    "kpi": {
+      "activeCouriers": "Active couriers",
+      "scootersInUse": "Scooters in use",
+      "revenueWeek": "Weekly revenue",
+      "activeDeliveries": "Active deliveries",
+      "batterySwaps": "Swaps today"
+    },
+    "revenueChart": {
+      "periodLabel": "Last 7 days",
+      "title": "Revenue by day",
+      "legendRental": "Rentals",
+      "legendDelivery": "Delivery"
+    },
+    "fleetMap": {
+      "realtimeLabel": "Real-time",
+      "title": "Fleet",
+      "onMapButton": "View map",
+      "scooterCount": "174 scooters",
+      "stationCount": "6 stations"
+    },
+    "alerts": {
+      "subtitle": "Needs attention",
+      "title": "Alerts",
+      "criticalCount": "{{count}} critical"
+    },
+    "deliveries": {
+      "periodLabel": "Last 30 minutes",
+      "title": "Deliveries",
+      "allButton": "All deliveries",
+      "columns": {
+        "id": "ID",
+        "partner": "Partner",
+        "courier": "Courier",
+        "status": "Status",
+        "amount": "Amount",
+        "time": "Time"
+      }
+    }
+  },
+  "scootersPage": {
+    "filters": {
+      "all": "All",
+      "active": "Rented",
+      "free": "Available",
+      "maintenance": "In service",
+      "blocked": "Blocked"
+    },
+    "columns": {
+      "idModel": "ID / Model",
+      "status": "Status",
+      "courier": "Courier",
+      "rental": "Rental",
+      "battery": "Charge",
+      "lastSignal": "Last signal"
+    },
+    "notAssigned": "not assigned",
+    "footer": {
+      "shown": "Showing {{shown}} of {{total}} scooters",
+      "updatedNow": "Updated just now"
+    },
+    "rentalStatus": {
+      "paid": "{{days}} days left",
+      "expiring": "Expires tomorrow",
+      "overdue": "{{days}} days overdue"
+    },
+    "detail": {
+      "sendToServiceButton": "Send to service",
+      "unblockButton": "Unblock",
+      "blockButton": "Block",
+      "gpsTrackingLabel": "GPS tracking",
+      "routeTitle": "Today's route",
+      "legendCourier": "Courier",
+      "legendRoute": "Route",
+      "last7Hours": "Last 7 hours",
+      "mapStats": {
+        "distanceLabel": "Distance",
+        "distanceValue": "24.3 km",
+        "pointsLabel": "Points",
+        "avgSpeedLabel": "Average",
+        "avgSpeedValue": "18 km/h",
+        "idleLabel": "Idle time",
+        "idleValue": "42 min"
+      },
+      "batteryLabel": "Battery",
+      "batteryRangeEstimate": "About ~{{km}} km of range left",
+      "assignedCourierLabel": "Assigned courier",
+      "ratingLabel": "Rating {{rating}} ★",
+      "openButton": "Open",
+      "rentalStatusLabel": "Rental status",
+      "tariffLabel": "Plan",
+      "weeklyPriceLabel": "3,000 som / week",
+      "blockedWarningTitle": "Scooter blocked",
+      "blockedWarningText": "The courier attempted to insert a battery that isn't theirs at station ST-02. Anti-fraud was triggered automatically."
+    }
+  },
+  "stationsPage": {
+    "subtitle": "All stations in Bishkek",
+    "title": "Battery swap network",
+    "status": {
+      "ok": "Online",
+      "warn": "Attention",
+      "empty": "Empty"
+    },
+    "listTitle": "Station list",
+    "detail": {
+      "rebootButton": "Reboot",
+      "onMapButton": "View on map",
+      "summary": {
+        "totalCells": "Total cells",
+        "charged": "Charged",
+        "charging": "Charging",
+        "empty": "Empty"
+      },
+      "cellsSubtitle": "Station cells",
+      "cellsTitle": "Live status",
+      "updatedNow": "Updated just now",
+      "sendingCommand": "Sending command",
+      "openingCellText": "Opening cell #{{number}}",
+      "eventLogTitle": "Event log",
+      "eventLogSubtitle": "Recent activity at the station"
+    },
+    "cellState": {
+      "charged": "Charged",
+      "charging": "Charging",
+      "empty": "Empty"
+    },
+    "cellCard": {
+      "cellLabel": "Cell",
+      "openButton": "Open"
+    },
+    "eventLog": {
+      "events": [
+        "Swap: SC-1042 returned BAT-8891, took BAT-2317",
+        "Courier SC-1156 opened cell #2",
+        "Swap: SC-1301 returned BAT-8104, took BAT-2308",
+        "Cell #7 is not responding > 5 min",
+        "Operator Aisuluu opened cell #4 manually",
+        "Swap: SC-1418 returned BAT-8804, took BAT-2301",
+        "SWAP ATTEMPT DETECTED: SC-1088. Cell #5 blocked",
+        "Swap: SC-1345 returned BAT-8712, took BAT-2320",
+        "Courier SC-1201 opened cell #1",
+        "Station restarted after reboot"
+      ]
+    }
+  }
+}

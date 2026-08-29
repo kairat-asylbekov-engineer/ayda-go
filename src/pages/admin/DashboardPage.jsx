@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import {
   Users, Zap, Wallet, Package, Battery, AlertTriangle,
   TrendingUp, TrendingDown, ArrowUpRight, MapPin, Clock,
@@ -8,15 +9,16 @@ import {
 import { kpi, revenueChart, alerts, recentDeliveries, scooters, stations, ORDER_STATUSES } from '../../mocks/data';
 
 export default function DashboardPage() {
+  const { t } = useTranslation('admin');
   return (
     <div className="space-y-5">
       {/* Top KPIs */}
       <div className="grid grid-cols-6 gap-4">
-        <KpiCard title="Активные курьеры" data={kpi.activeCouriers} icon={Users} />
-        <KpiCard title="Скутеры в работе"  data={kpi.scootersInUse}  icon={Zap} highlight />
-        <KpiCard title="Выручка за неделю" data={kpi.revenueWeek}    icon={Wallet}     unit="сом" span={2} />
-        <KpiCard title="Активные доставки" data={kpi.activeDeliveries} icon={Package} />
-        <KpiCard title="Замен сегодня"     data={kpi.batterySwaps}   icon={Battery} />
+        <KpiCard title={t('dashboardPage.kpi.activeCouriers')} data={kpi.activeCouriers} icon={Users} captionKey="activeCouriers" />
+        <KpiCard title={t('dashboardPage.kpi.scootersInUse')}  data={kpi.scootersInUse}  icon={Zap} captionKey="scootersInUse" highlight />
+        <KpiCard title={t('dashboardPage.kpi.revenueWeek')}    data={kpi.revenueWeek}    icon={Wallet}   captionKey="revenueWeek" span={2} />
+        <KpiCard title={t('dashboardPage.kpi.activeDeliveries')} data={kpi.activeDeliveries} icon={Package} captionKey="activeDeliveries" />
+        <KpiCard title={t('dashboardPage.kpi.batterySwaps')}   data={kpi.batterySwaps}   icon={Battery} captionKey="batterySwaps" />
       </div>
 
       {/* Row 2: chart + map */}
@@ -25,12 +27,12 @@ export default function DashboardPage() {
         <div className="col-span-2 rounded-3xl bg-white border border-surface-border p-5">
           <div className="flex items-center justify-between mb-5">
             <div>
-              <div className="text-xs text-ink-medium mb-0.5">За последние 7 дней</div>
-              <div className="text-lg font-bold text-ink">Выручка по дням</div>
+              <div className="text-xs text-ink-medium mb-0.5">{t('dashboardPage.revenueChart.periodLabel')}</div>
+              <div className="text-lg font-bold text-ink">{t('dashboardPage.revenueChart.title')}</div>
             </div>
             <div className="flex items-center gap-4">
-              <LegendDot color="#f5ca49" label="Аренда" />
-              <LegendDot color="#1a1a1a" label="Доставка" />
+              <LegendDot color="#f5ca49" label={t('dashboardPage.revenueChart.legendRental')} />
+              <LegendDot color="#1a1a1a" label={t('dashboardPage.revenueChart.legendDelivery')} />
             </div>
           </div>
           <RevenueChart />
@@ -40,11 +42,11 @@ export default function DashboardPage() {
         <div className="rounded-3xl bg-white border border-surface-border p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <div className="text-xs text-ink-medium mb-0.5">В реальном времени</div>
-              <div className="text-lg font-bold text-ink">Автопарк</div>
+              <div className="text-xs text-ink-medium mb-0.5">{t('dashboardPage.fleetMap.realtimeLabel')}</div>
+              <div className="text-lg font-bold text-ink">{t('dashboardPage.fleetMap.title')}</div>
             </div>
             <button className="text-xs font-semibold text-brand-dark flex items-center gap-1">
-              На карте
+              {t('dashboardPage.fleetMap.onMapButton')}
               <ArrowUpRight size={12} />
             </button>
           </div>
@@ -58,11 +60,11 @@ export default function DashboardPage() {
         <div className="rounded-3xl bg-white border border-surface-border p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <div className="text-xs text-ink-medium mb-0.5">Требуют внимания</div>
-              <div className="text-lg font-bold text-ink">Оповещения</div>
+              <div className="text-xs text-ink-medium mb-0.5">{t('dashboardPage.alerts.subtitle')}</div>
+              <div className="text-lg font-bold text-ink">{t('dashboardPage.alerts.title')}</div>
             </div>
             <span className="text-[10px] font-bold px-2 py-1 rounded-md bg-state-error/10 text-state-error">
-              {alerts.filter(a => a.severity === 'error').length} критичных
+              {t('dashboardPage.alerts.criticalCount', { count: alerts.filter(a => a.severity === 'error').length })}
             </span>
           </div>
           <div className="space-y-2">
@@ -76,11 +78,11 @@ export default function DashboardPage() {
         <div className="col-span-2 rounded-3xl bg-white border border-surface-border p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <div className="text-xs text-ink-medium mb-0.5">Последние 30 минут</div>
-              <div className="text-lg font-bold text-ink">Доставки</div>
+              <div className="text-xs text-ink-medium mb-0.5">{t('dashboardPage.deliveries.periodLabel')}</div>
+              <div className="text-lg font-bold text-ink">{t('dashboardPage.deliveries.title')}</div>
             </div>
             <button className="text-xs font-semibold text-brand-dark flex items-center gap-1">
-              Все доставки
+              {t('dashboardPage.deliveries.allButton')}
               <ArrowUpRight size={12} />
             </button>
           </div>
@@ -88,12 +90,12 @@ export default function DashboardPage() {
             <table className="w-full text-sm">
               <thead className="bg-surface-soft">
                 <tr>
-                  <Th>ID</Th>
-                  <Th>Партнёр</Th>
-                  <Th>Курьер</Th>
-                  <Th>Статус</Th>
-                  <Th align="right">Сумма</Th>
-                  <Th align="right">Время</Th>
+                  <Th>{t('dashboardPage.deliveries.columns.id')}</Th>
+                  <Th>{t('dashboardPage.deliveries.columns.partner')}</Th>
+                  <Th>{t('dashboardPage.deliveries.columns.courier')}</Th>
+                  <Th>{t('dashboardPage.deliveries.columns.status')}</Th>
+                  <Th align="right">{t('dashboardPage.deliveries.columns.amount')}</Th>
+                  <Th align="right">{t('dashboardPage.deliveries.columns.time')}</Th>
                 </tr>
               </thead>
               <tbody>
@@ -103,8 +105,8 @@ export default function DashboardPage() {
                     <Td><span className="font-semibold text-ink">{d.partner}</span></Td>
                     <Td>{d.courier}</Td>
                     <Td><DeliveryStatusChip status={d.status} /></Td>
-                    <Td align="right"><span className="font-semibold text-ink tabular-nums">{d.payout} с</span></Td>
-                    <Td align="right"><span className="text-xs text-ink-medium">{d.time}</span></Td>
+                    <Td align="right"><span className="font-semibold text-ink tabular-nums">{d.payout} {t('data:units.som')}</span></Td>
+                    <Td align="right"><span className="text-xs text-ink-medium">{t(`data:recentDeliveries.${d.id}.time`)}</span></Td>
                   </tr>
                 ))}
               </tbody>
@@ -117,8 +119,10 @@ export default function DashboardPage() {
 }
 
 // ─── KPI Card ───
-function KpiCard({ title, data, icon: Icon, unit, highlight, span }) {
+function KpiCard({ title, data, icon: Icon, captionKey, highlight, span }) {
+  const { t } = useTranslation('admin');
   const isDown = data.trend === 'down';
+  const unit = data.unitKey ? t(`data:units.${data.unitKey}`) : null;
   return (
     <motion.div
       whileHover={{ y: -2 }}
@@ -149,13 +153,13 @@ function KpiCard({ title, data, icon: Icon, unit, highlight, span }) {
             ? data.value.toLocaleString('ru-RU')
             : data.value}
         </span>
-        {(unit || data.unit) && (
+        {unit && (
           <span className={`text-xs font-semibold ${highlight ? 'text-white/60' : 'text-ink-medium'}`}>
-            {unit || data.unit}
+            {unit}
           </span>
         )}
       </div>
-      <div className={`text-[10px] mt-1 ${highlight ? 'text-white/40' : 'text-ink-light'}`}>{data.caption}</div>
+      <div className={`text-[10px] mt-1 ${highlight ? 'text-white/40' : 'text-ink-light'}`}>{t(`data:kpi.${captionKey}.caption`)}</div>
     </motion.div>
   );
 }
@@ -172,6 +176,7 @@ function LegendDot({ color, label }) {
 
 // ─── Chart ───
 function RevenueChart() {
+  const { t } = useTranslation('admin');
   const max = Math.max(...revenueChart.map(d => d.rental + d.delivery));
   return (
     <div className="flex items-end justify-between h-52 gap-3">
@@ -200,7 +205,7 @@ function RevenueChart() {
                 className={`w-full ${isToday ? 'bg-brand' : 'bg-brand/70'}`}
               />
             </div>
-            <div className={`text-xs font-semibold ${isToday ? 'text-ink' : 'text-ink-medium'}`}>{d.day}</div>
+            <div className={`text-xs font-semibold ${isToday ? 'text-ink' : 'text-ink-medium'}`}>{t(`data:days.${d.day}`)}</div>
           </div>
         );
       })}
@@ -210,6 +215,7 @@ function RevenueChart() {
 
 // ─── Mini map ───
 function MiniMap() {
+  const { t } = useTranslation('admin');
   return (
     <div className="relative h-52 rounded-2xl map-grid overflow-hidden">
       {/* Road lines */}
@@ -253,12 +259,12 @@ function MiniMap() {
       <div className="absolute bottom-2 left-2 right-2 flex items-center justify-center gap-3 bg-white/90 backdrop-blur rounded-lg px-2 py-1.5">
         <div className="flex items-center gap-1">
           <span className="w-2 h-2 rounded-full bg-state-info" />
-          <span className="text-[10px] font-medium text-ink-medium">174 скутера</span>
+          <span className="text-[10px] font-medium text-ink-medium">{t('dashboardPage.fleetMap.scooterCount')}</span>
         </div>
         <div className="w-px h-3 bg-surface-border" />
         <div className="flex items-center gap-1">
           <span className="w-2 h-2 rounded-full bg-brand" />
-          <span className="text-[10px] font-medium text-ink-medium">6 станций</span>
+          <span className="text-[10px] font-medium text-ink-medium">{t('dashboardPage.fleetMap.stationCount')}</span>
         </div>
       </div>
     </div>
@@ -267,6 +273,7 @@ function MiniMap() {
 
 // ─── Alerts ───
 function AlertRow({ alert }) {
+  const { t } = useTranslation('admin');
   const config = {
     error:   { icon: AlertOctagon,  color: '#eb5757', bg: 'rgba(235, 87, 87, 0.08)' },
     warning: { icon: AlertTriangle, color: '#f2994a', bg: 'rgba(242, 153, 74, 0.08)' },
@@ -286,11 +293,11 @@ function AlertRow({ alert }) {
         <Icon size={14} />
       </div>
       <div className="flex-1 min-w-0">
-        <div className="text-xs font-semibold text-ink truncate">{alert.title}</div>
-        <div className="text-[11px] text-ink-medium truncate">{alert.text}</div>
+        <div className="text-xs font-semibold text-ink truncate">{t(`data:alerts.${alert.id}.title`)}</div>
+        <div className="text-[11px] text-ink-medium truncate">{t(`data:alerts.${alert.id}.text`)}</div>
         <div className="text-[10px] text-ink-light mt-0.5 flex items-center gap-1">
           <Clock size={9} />
-          {alert.time}
+          {t(`data:alerts.${alert.id}.time`)}
         </div>
       </div>
     </motion.div>
@@ -315,17 +322,18 @@ function Td({ children, align }) {
 }
 
 function DeliveryStatusChip({ status }) {
-  const map = {
-    delivered:  { label: 'Доставлено',   color: 'bg-state-success/10 text-state-success' },
-    picked_up:  { label: 'Забран',       color: 'bg-brand/20 text-brand-dark' },
-    to_dropoff: { label: 'К получателю', color: 'bg-state-info/10 text-state-info' },
-    to_pickup:  { label: 'К точке А',    color: 'bg-state-info/10 text-state-info' },
-    accepted:   { label: 'Принят',       color: 'bg-surface-soft text-ink-medium' },
+  const { t } = useTranslation('admin');
+  const colorMap = {
+    delivered:  'bg-state-success/10 text-state-success',
+    picked_up:  'bg-brand/20 text-brand-dark',
+    to_dropoff: 'bg-state-info/10 text-state-info',
+    to_pickup:  'bg-state-info/10 text-state-info',
+    accepted:   'bg-surface-soft text-ink-medium',
   };
-  const c = map[status] || map.accepted;
+  const color = colorMap[status] || colorMap.accepted;
   return (
-    <span className={`inline-flex text-[10px] font-semibold px-2 py-0.5 rounded-md ${c.color}`}>
-      {c.label}
+    <span className={`inline-flex text-[10px] font-semibold px-2 py-0.5 rounded-md ${color}`}>
+      {t(`data:orderStatuses.${status}.short`)}
     </span>
   );
 }
